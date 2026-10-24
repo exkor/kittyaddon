@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Builds src/main/resources/assets/kittyaddon/drop_chances.json (and dungeon_loot.json) from the
+NotEnoughUpdates item repo and the Hypixel SkyBlock wiki.
+
+Maps each droppable item's display name (as it appears in chat) to how rare it is, plus what the item
+looks like (its vanilla item model and, for custom player heads, the skin texture):
+  - "chance": best base drop chance in percent. Mob drops come from the NEU drop tables; dyes that
+    don't drop from mobs (mining, fishing, dice, ...) come from their wiki pages.
+  - "crop": true for Rare Crops (Cropie, Harvest Feast crops like Aggourdian, ...), whose "chance" is per
+    crop broken rather than per kill, from the wiki.
+  - "meter": lowest RNG meter score across Catacombs floors, for dungeon chest loot. Chest odds depend
+    on chest type and score so there's no single chance, but Hypixel scales the meter score by rarity.
+
+Rerun after big SkyBlock updates:
+
+    python3 scripts/gen_drop_chances.py [path/to/NotEnoughUpdates-REPO]
+"""
+import io
+import json
+import re
+import sys
+import tarfile
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+REPO_TARBALL = "https://codeload.github.com/NotEnoughUpdates/NotEnoughUpdates-REPO/tar.gz/refs/heads/master"
+WIKI_API = "https://hypixelskyblock.minecraft.wiki/api.php"
+USER_AGENT = "kittyaddon-datagen/1.0"
+ASSETS = Path(__file__).resolve().parent.parent / "src/main/resources/assets/kittyaddon"
+OUTPUT = ASSETS / "drop_chances.json"
+# Per-floor dungeon chest loot pools ({"M7": {"Necron's Handle": 231566, ...}}) for the case opening reel
+LOOT_OUTPUT = ASSETS / "dungeon_loot.json"
+
+FORMAT_CODE = re.compile("§.")
+PERCENT = re.compile(r"([0-9]*\.?[0-9]+)\s*%")
+ITEM_MODEL = re.compile(r'ItemModel:"([^"]+)"')
+TEXTURE = re.compile(r'textures:\[0:\{[^}]*Value:"([^"]+)"')
+ENCHANTMENTS = re.compile(r"enchantments:\{(\w+):(\d+)")
+WIKI_CHANCE = re.compile(r"\{\{Chance\|\s*([0-9]*\.?[0-9]+)\s*%")
+WIKI_CHANCE_FULL = re.compile(r"\{\{Chance\|\s*([0-9]*\.?[0-9]+)\s*%([^}]*)\}\}")
+WIKI_SLOT = re.compile(r"\{\{Slot\|([^}|]+)")
+# Listed as Rare Crops but only found in the Greenhouse, not from breaking crops
+NOT_CROP_DROPS = {"Ethereal Vine"}
+ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+LOWERCASE_WORDS = {"of", "the"}
+PET_RARITIES = ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"]
+
+
+def load_repo(repo):
+    """Returns (items by id, rngscore constants)."""
+    items = {}
+    if repo:
+        for path in Path(repo, "items").glob("*.json"):
+            items[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+        rngscore = json.loads(Path(repo, "constants/rngscore.json").read_text(encoding="utf-8"))
+        return items, rngscore
+
+    print("Downloading NEU repo...", file=sys.stderr)
+    with urllib.request.urlopen(REPO_TARBALL) as response:
+        data = response.read()
+    rngscore = {}
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+        for member in tar:
+            parts = member.name.split("/")
+            if not member.isfile() or len(parts) != 3:
+                continue
+            if parts[1] == "items" and parts[2].endswith(".json"):
+                items[parts[2][:-5]] = json.load(tar.extractfile(member))
+            elif parts[1] == "constants" and parts[2] == "rngscore.json":
+                rngscore = json.load(tar.extractfile(member))
+    return items, rngscore
+
+
+def fetch_wiki_pages(titles):
+    """Returns {requested title: wikitext} for the pages that exist, following redirects."""
+    pages = {}
+    titles = list(titles)
+    for start in range(0, len(titles), 50):
+        batch = titles[start:start + 50]
+        query = urllib.parse.urlencode({
+            "action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+            "redirects": 1, "format": "json", "formatversion": 2, "titles": "|".join(batch),
+        })
+        request = urllib.request.Request(f"{WIKI_API}?{query}", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request) as response:
+            result = json.load(response)["query"]
+
+        # Map each requested title through normalization and redirects to the final page title
+        aliases = {t: t for t in batch}
+        for step in ("normalized", "redirects"):
+            for entry in result.get(step, []):
+                for original, current in aliases.items():
+                    if current == entry["from"]:
+                        aliases[original] = entry["to"]
+        content = {
+            page["title"]: page["revisions"][0]["slots"]["main"]["content"]
+            for page in result.get("pages", []) if "revisions" in page
+        }
+        for original, final in aliases.items():
+            if final in content:
+                pages[original] = content[final]
+    return pages
+
+
+def parse_chance(raw):
+    text = FORMAT_CODE.sub("", str(raw))
+    # "5% per Hit" is a per-hit roll, not an odds-per-kill figure
+    if "per hit" in text.lower():
+        return None
+    match = PERCENT.search(text)
+    return float(match.group(1)) if match else None
+
+
+def display_names(item):
+    """Names the item can show up as in chat. Every enchanted book is just "Enchanted Book" in the
+    repo, so books are keyed by their enchantment instead, e.g. "Smite VI" and "Enchanted Book (Smite VI)".
+    Pets get a rarity-specific key too ("LEGENDARY Ender Dragon"), matching "PET DROP! LEGENDARY Ender Dragon",
+    since each rarity has its own odds."""
+    raw = FORMAT_CODE.sub("", item.get("displayname", "")).strip()
+    name = re.sub(r"^\[Lvl \{LVL\}\]\s*", "", raw)
+    if name != raw:
+        rarity = item.get("internalname", "").rpartition(";")[2]
+        if rarity.isdigit() and int(rarity) < len(PET_RARITIES):
+            return [name, f"{PET_RARITIES[int(rarity)]} {name}"]
+        return [name]
+    if name != "Enchanted Book":
+        return [name] if name else []
+
+    enchant = ENCHANTMENTS.search(item.get("nbttag", ""))
+    if not enchant:
+        return []
+    words = enchant.group(1).removeprefix("ultimate_").split("_")
+    title = " ".join(w if i and w in LOWERCASE_WORDS else w.capitalize() for i, w in enumerate(words))
+    level = int(enchant.group(2))
+    book = f"{title} {ROMAN[level] if level < len(ROMAN) else level}"
+    return [book, f"Enchanted Book ({book})"]
+
+
+def visuals(item):
+    nbt = item.get("nbttag", "")
+    model = ITEM_MODEL.search(nbt)
+    texture = TEXTURE.search(nbt)
+    # "id" is the SkyBlock item id, used to look up live prices in game
+    result = {"id": item.get("internalname", ""), "item": model.group(1) if model else "minecraft:paper"}
+    if texture and result["item"] == "minecraft:player_head":
+        result["texture"] = texture.group(1)
+    return result
+
+
+def add_wiki_dyes(items, chances):
+    """Most dyes don't come from mobs, so their odds aren't in the NEU drop tables. Use their wiki pages.
+    Dyes without a chance on the wiki (shop or event rewards) aren't drops and are left out."""
+    missing = {}
+    for item_id, item in items.items():
+        if item_id.startswith("DYE_"):
+            for name in display_names(item):
+                if name not in chances:
+                    missing[name] = item
+    if not missing:
+        return
+
+    print(f"Fetching {len(missing)} dye pages from the wiki...", file=sys.stderr)
+    try:
+        pages = fetch_wiki_pages(missing)
+    except Exception as e:
+        print(f"Wiki unavailable, skipping dyes: {e}", file=sys.stderr)
+        return
+    for name, item in missing.items():
+        found = [float(c) for c in WIKI_CHANCE.findall(pages.get(name, ""))]
+        if found:
+            chances[name] = {"chance": max(found), **visuals(item)}
+
+
+def crop_chance(wikitext):
+    """Per-crop chance from a rare crop's wiki page. Only the farming part counts (not Greenhouse bounties or
+    mob drops). Chances tagged "crops" are per crop broken; with armor piece tiers we take the best (4/4)."""
+    start = wikitext.find("== Obtaining")
+    if start < 0:
+        return None
+    section = wikitext[start:]
+    end = section.find("\n== ", 4)
+    section = section[:end] if end > 0 else section
+    farming = section.find("=== Farming")
+    if farming >= 0:
+        section = section[farming:]
+        next_sub = section.find("\n===", 4)
+        section = section[:next_sub] if next_sub > 0 else section
+
+    found = [(float(c), params) for c, params in WIKI_CHANCE_FULL.findall(section)]
+    per_crop = [c for c, params in found if "crop" in params and c > 0]
+    if per_crop:
+        return max(per_crop)
+    positive = [c for c, _ in found if c > 0]
+    return positive[0] if positive else None
+
+
+def add_rare_crops(items, chances):
+    """Rare Crops (farming drops) aren't in the NEU drop tables; their per-crop odds come from the wiki."""
+    by_name = {}
+    for item in items.values():
+        for name in display_names(item):
+            by_name.setdefault(name, item)
+
+    try:
+        listing = fetch_wiki_pages(["Rare Crops"]).get("Rare Crops", "")
+        names = sorted(set(WIKI_SLOT.findall(listing)) - NOT_CROP_DROPS)
+        print(f"Fetching {len(names)} rare crop pages from the wiki...", file=sys.stderr)
+        pages = fetch_wiki_pages(names)
+    except Exception as e:
+        print(f"Wiki unavailable, skipping rare crops: {e}", file=sys.stderr)
+        return
+
+    for name in names:
+        chance = crop_chance(pages.get(name, ""))
+        item = by_name.get(name)
+        if chance is None or item is None:
+            print(f"  no crop data for {name}", file=sys.stderr)
+            continue
+        # Crop odds replace any mob drop odds: the chat message for these is a CROP! message
+        entry = chances.setdefault(name, visuals(item))
+        entry.update(chance=chance, crop=True)
+
+
+def add_dungeon_loot(items, rngscore, chances):
+    for floor in rngscore.get("catacombs", {}).values():
+        for item_id, score in floor.items():
+            item = items.get(item_id)
+            if item is None:
+                continue
+            for name in display_names(item):
+                entry = chances.setdefault(name, visuals(item))
+                entry["meter"] = min(score, entry.get("meter", score))
+
+
+def main():
+    items, rngscore = load_repo(sys.argv[1] if len(sys.argv) > 1 else None)
+    chances = {}
+
+    for mob in items.values():
+        for recipe in mob.get("recipes") or []:
+            if recipe.get("type") != "drops":
+                continue
+            for drop in recipe.get("drops", []):
+                chance = parse_chance(drop.get("chance"))
+                item = items.get(drop["id"].split(":")[0])
+                if chance is None or item is None:
+                    continue
+                for name in display_names(item):
+                    if chance > chances.get(name, {}).get("chance", 0.0):
+                        chances[name] = {"chance": chance, **visuals(item)}
+
+    add_wiki_dyes(items, chances)
+    add_rare_crops(items, chances)
+    add_dungeon_loot(items, rngscore, chances)
+
+    loot = {}
+    for floor, pool in rngscore.get("catacombs", {}).items():
+        names = {}
+        for item_id, score in pool.items():
+            item = items.get(item_id)
+            found = display_names(item) if item else []
+            if found:
+                names[found[0]] = score
+        loot[floor] = dict(sorted(names.items(), key=lambda entry: entry[1]))
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    LOOT_OUTPUT.write_text(json.dumps(loot, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(dict(sorted(chances.items())), indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {len(chances)} items to {OUTPUT}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

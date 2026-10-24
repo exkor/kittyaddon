@@ -1,0 +1,102 @@
+package com.exkor.kittyaddon.skyblock;
+
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import com.exkor.kittyaddon.KittyAddon;
+import com.google.common.collect.ImmutableMultimap;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.properties.Property;
+import com.mojang.authlib.properties.PropertyMap;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
+
+/**
+ * How rare each drop is, plus item visuals, keyed by item display name. Generated from the NEU repo and
+ * the SkyBlock wiki by {@code scripts/gen_drop_chances.py}.
+ */
+public final class DropChances {
+	private static final String RESOURCE = "/assets/kittyaddon/drop_chances.json";
+	private static final Map<String, DropInfo> DROPS = load();
+
+	/**
+	 * @param chance  best base drop chance in percent, or {@code null} for loot that only comes from chests
+	 * @param meter   lowest Catacombs RNG meter score, or {@code null} if it isn't dungeon chest loot
+	 * @param crop    whether {@code chance} is per crop broken (Rare Crops) rather than per kill
+	 * @param id      SkyBlock item id, for price lookups
+	 * @param texture base64 skin texture for custom player heads, or {@code null}
+	 */
+	public record DropInfo(Double chance, Long meter, boolean crop, String id, String item, String texture) {
+	}
+
+	private DropChances() {
+	}
+
+	/** Returns what's known about the drop, or {@code null} if the item isn't in any mob drop table. */
+	public static DropInfo get(String itemName) {
+		return DROPS.get(itemName);
+	}
+
+	/** The SkyBlock item id for a drop, or {@code null} if it isn't in the table. */
+	public static String id(String itemName) {
+		DropInfo info = DROPS.get(itemName);
+		return info != null ? info.id() : null;
+	}
+
+	/** Builds an item stack that looks like the SkyBlock item, falling back to a nether star. */
+	public static ItemStack createStack(String itemName) {
+		DropInfo info = DROPS.get(itemName);
+		if (info == null) {
+			return new ItemStack(Items.NETHER_STAR);
+		}
+
+		Identifier id = Identifier.tryParse(info.item());
+		Item item = id == null ? Items.NETHER_STAR : BuiltInRegistries.ITEM.getOptional(id).orElse(Items.NETHER_STAR);
+		ItemStack stack = new ItemStack(item);
+		if (info.texture() != null && item == Items.PLAYER_HEAD) {
+			PropertyMap properties = new PropertyMap(ImmutableMultimap.of("textures", new Property("textures", info.texture())));
+			// Stable UUID per texture so the skin cache can reuse it between drops
+			UUID uuid = UUID.nameUUIDFromBytes(info.texture().getBytes(StandardCharsets.UTF_8));
+			stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(new GameProfile(uuid, "", properties)));
+		}
+		return stack;
+	}
+
+	private static Map<String, DropInfo> load() {
+		Map<String, DropInfo> drops = new HashMap<>();
+		try (InputStream in = DropChances.class.getResourceAsStream(RESOURCE)) {
+			if (in == null) {
+				KittyAddon.LOGGER.warn("Missing {}, drop tiers will use Hypixel's message prefix only", RESOURCE);
+				return drops;
+			}
+			JsonObject json = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+			for (Map.Entry<String, JsonElement> entry : json.entrySet()) {
+				JsonObject drop = entry.getValue().getAsJsonObject();
+				drops.put(entry.getKey(), new DropInfo(
+						drop.has("chance") ? drop.get("chance").getAsDouble() : null,
+						drop.has("meter") ? drop.get("meter").getAsLong() : null,
+						drop.has("crop") && drop.get("crop").getAsBoolean(),
+						drop.get("id").getAsString(),
+						drop.get("item").getAsString(),
+						drop.has("texture") ? drop.get("texture").getAsString() : null));
+			}
+			KittyAddon.LOGGER.info("Loaded drop chances for {} items", drops.size());
+		} catch (Exception e) {
+			KittyAddon.LOGGER.error("Failed to load {}", RESOURCE, e);
+		}
+		return drops;
+	}
+}

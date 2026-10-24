@@ -1,0 +1,30 @@
+package com.exkor.kittyaddon.hud;
+
+import com.exkor.kittyaddon.skyblock.RareDropTracker;
+import com.exkor.kittyaddon.skyblock.SkyBlockState;
+
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+
+public final class InfoHud {
+	private InfoHud() {
+	}
+
+	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+		Minecraft client = Minecraft.getInstance();
+		if (!SkyBlockState.isOnSkyBlock() || client.options.hideGui) {
+			return;
+		}
+
+		int x = 4;
+		int y = 4;
+		String area = SkyBlockState.getArea().isEmpty() ? "Unknown" : SkyBlockState.getArea();
+		graphics.text(client.font, "Area: " + area, x, y, 0xFF55FFFF, true);
+
+		String drop = RareDropTracker.getLastDrop();
+		if (drop != null) {
+			graphics.text(client.font, "Last drop: " + drop, x, y + 10, 0xFFFFAA00, true);
+		}
+	}
+}

@@ -1,0 +1,47 @@
+package com.exkor.kittyaddon.animation;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+import com.exkor.kittyaddon.skyblock.DropChances;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.resources.sounds.SoundInstance;
+
+/** Plays drop animations one at a time; extra drops wait in a short queue. */
+public final class DropAnimations {
+	private static final int MAX_QUEUED = 3;
+
+	private static final Deque<DropAnimation> queue = new ArrayDeque<>();
+	private static DropAnimation current;
+
+	private DropAnimations() {
+	}
+
+	/** @param priceId SkyBlock item id to show the current price for, or {@code null} */
+	public static void play(DropTier tier, String itemName, int itemColor, String subtitle, String priceId) {
+		if (queue.size() >= MAX_QUEUED) {
+			queue.pollFirst();
+		}
+		queue.addLast(new DropAnimation(tier, itemName, itemColor, subtitle, priceId));
+	}
+
+	static void render(GuiGraphicsExtractor graphics) {
+		if (current == null || current.isFinished()) {
+			current = queue.pollFirst();
+			if (current == null) {
+				return;
+			}
+			current = current.restarted();
+			Minecraft client = Minecraft.getInstance();
+			for (SoundInstance sound : current.tier().sounds()) {
+				client.getSoundManager().play(sound);
+			}
+			if (current.tier().itemPopup) {
+				client.gameRenderer.displayItemActivation(DropChances.createStack(current.itemName()));
+			}
+		}
+		current.render(graphics);
+	}
+}
