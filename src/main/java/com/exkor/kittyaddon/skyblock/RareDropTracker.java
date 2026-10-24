@@ -12,6 +12,7 @@ import com.exkor.kittyaddon.animation.CaseOpening;
 import com.exkor.kittyaddon.animation.ChestReveal;
 import com.exkor.kittyaddon.animation.DropAnimations;
 import com.exkor.kittyaddon.animation.DropTier;
+import com.exkor.kittyaddon.config.KittyConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -40,6 +41,8 @@ public final class RareDropTracker {
 	private static final Pattern REWARD = Pattern.compile("^RARE REWARD!\\s+(?:\\(?\\d+x\\)?\\s+)?(?<item>.+)$");
 
 	private static String lastDrop;
+	/** Set while /kittyaddon simulate runs, so fake drops aren't logged. */
+	private static boolean simulating;
 
 	private RareDropTracker() {
 	}
@@ -88,16 +91,26 @@ public final class RareDropTracker {
 		return false;
 	}
 
-	/**
-	 * Picks the tier from real odds where known: the drop chance for mob drops, the RNG meter score for chest
-	 * loot (some items, like Necron's Handle, are both). Hypixel's prefix is only a fallback.
-	 */
+	/** Runs a fake message through detection without logging it. */
+	public static boolean simulate(Component message) {
+		simulating = true;
+		try {
+			return handle(message);
+		} finally {
+			simulating = false;
+		}
+	}
+
 	/** Whether this is a "RARE REWARD!" line for our own chest. */
 	public static boolean isOwnReward(Component message) {
 		String text = SkyBlockState.clean(message.getString());
 		return !OTHERS_REWARD.matcher(text).matches() && REWARD.matcher(text).matches();
 	}
 
+	/**
+	 * Picks the tier from real odds where known: the drop chance for mob drops, the RNG meter score for chest
+	 * loot (some items, like Necron's Handle, are both). Hypixel's prefix is only a fallback.
+	 */
 	private static void play(Component message, String item, String key, DropTier fallback, boolean chest) {
 		DropChances.DropInfo info = DropChances.get(key);
 		Double chance = info != null ? info.chance() : null;
@@ -121,7 +134,11 @@ public final class RareDropTracker {
 		KittyAddon.LOGGER.info("{} drop: {} ({})", tier, item, subtitle);
 		int color = findColor(message, item, tier.color);
 		String priceId = info != null ? info.id() : null;
-		if (chest && meter != null) {
+		if (!simulating) {
+			String source = chest ? "chest" : info != null && info.crop() ? "crop" : !key.equals(item) ? "pet" : "drop";
+			DropLog.record(item, tier, source, chance, meter, priceId);
+		}
+		if (chest && meter != null && KittyConfig.get().caseOpening) {
 			// Dungeon chest loot gets a case opening that lands on the item, then the drop animation
 			CaseOpening.open(DungeonLoot.currentFloor(), item, tier, color, subtitle, priceId);
 		} else {
@@ -129,7 +146,7 @@ public final class RareDropTracker {
 		}
 	}
 
-	static String formatChance(double percent) {
+	public static String formatChance(double percent) {
 		String number = new BigDecimal(percent).round(new MathContext(3)).stripTrailingZeros().toPlainString();
 		if (percent >= 1) {
 			return number + "%";

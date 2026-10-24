@@ -1,15 +1,17 @@
 package com.exkor.kittyaddon.animation;
 
+import com.exkor.kittyaddon.config.KittyConfig;
+
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundEvents;
 
 /** How hyped the animation gets, keyed off the prefix of Hypixel's drop message. */
 public enum DropTier {
-	RARE("RARE DROP!", 0xFFAA00, 2500, 24, false, false, false),
-	VERY_RARE("VERY RARE DROP!", 0x5555FF, 3000, 40, false, true, false),
-	CRAZY_RARE("CRAZY RARE DROP!", 0xFF55FF, 3500, 70, true, true, false),
-	RNGESUS("PRAY TO RNGESUS!", 0xFF5555, 4500, 120, true, true, true);
+	RARE("RARE DROP!", 0xFFAA00, 2500, 24, false, false),
+	VERY_RARE("VERY RARE DROP!", 0x5555FF, 3000, 40, false, true),
+	CRAZY_RARE("CRAZY RARE DROP!", 0xFF55FF, 3500, 70, true, true),
+	RNGESUS("PRAY TO RNGESUS!", 0xFF5555, 4500, 120, true, true);
 
 	public final String title;
 	public final int color;
@@ -17,17 +19,14 @@ public enum DropTier {
 	public final int particles;
 	public final boolean flash;
 	public final boolean rays;
-	/** Pops the item up in your face like a totem of undying. */
-	public final boolean itemPopup;
 
-	DropTier(String title, int color, long durationMs, int particles, boolean flash, boolean rays, boolean itemPopup) {
+	DropTier(String title, int color, long durationMs, int particles, boolean flash, boolean rays) {
 		this.title = title;
 		this.color = color;
 		this.durationMs = durationMs;
 		this.particles = particles;
 		this.flash = flash;
 		this.rays = rays;
-		this.itemPopup = itemPopup;
 	}
 
 	/** Tier by base drop chance in percent: >=1% rare, >=0.1% very rare, >=0.01% crazy rare, below that RNGesus. */
@@ -43,11 +42,12 @@ public enum DropTier {
 	}
 
 	/**
-	 * Tier for a Rare Crop by its per-crop chance. Farmers break crops ~100x faster than they kill mobs, so a
-	 * 1 in 18,000 crop drop is about as exciting as a 1 in 180 mob drop. Ray of Helios (1 in 500M) is still RNGesus.
+	 * Tier for a Rare Crop by its per-crop chance. Farmers break crops ~100x faster than they kill mobs, so by
+	 * default a 1 in 18,000 crop drop is about as exciting as a 1 in 180 mob drop (the multiplier is configurable).
+	 * Ray of Helios (1 in 500M) is still RNGesus.
 	 */
 	public static DropTier fromCropChance(double percent) {
-		return fromChance(percent * 100);
+		return fromChance(percent * KittyConfig.get().cropMultiplier);
 	}
 
 	/**

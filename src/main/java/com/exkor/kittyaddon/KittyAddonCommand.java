@@ -3,14 +3,24 @@ package com.exkor.kittyaddon;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 
 import com.exkor.kittyaddon.animation.CaseOpening;
 import com.exkor.kittyaddon.animation.DropAnimations;
 import com.exkor.kittyaddon.animation.DropTier;
+import com.exkor.kittyaddon.config.ConfigScreen;
+import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
+import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.skyblock.DungeonLoot;
+import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -22,6 +32,8 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
 /**
+ * /kittyaddon [config] — settings screen.
+ * /kittyaddon drops [all] — rare drop history.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
  * /kittyaddon simulate &lt;chat line&gt; — runs a fake drop message through detection, using &amp; for color codes.
@@ -32,6 +44,11 @@ final class KittyAddonCommand {
 
 	static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
 		dispatcher.register(literal("kittyaddon")
+				.executes(KittyAddonCommand::openConfig)
+				.then(literal("config").executes(KittyAddonCommand::openConfig))
+				.then(literal("drops")
+						.executes(ctx -> drops(ctx, false))
+						.then(literal("all").executes(ctx -> drops(ctx, true))))
 				.then(literal("simulate")
 						.then(argument("message", StringArgumentType.greedyString())
 								.executes(KittyAddonCommand::simulate)))
@@ -57,11 +74,68 @@ final class KittyAddonCommand {
 	/** Feeds a fake chat line (§ codes allowed) through the real drop detection, e.g. "RARE DROP! §5Judgement Core". */
 	private static int simulate(CommandContext<FabricClientCommandSource> ctx) {
 		String message = StringArgumentType.getString(ctx, "message").replace('&', '§');
-		if (!RareDropTracker.handle(Component.literal(message))) {
+		if (!RareDropTracker.simulate(Component.literal(message))) {
 			ctx.getSource().sendError(Component.literal("Not recognised as a drop message"));
 			return 0;
 		}
 		return 1;
+	}
+
+	private static int openConfig(CommandContext<FabricClientCommandSource> ctx) {
+		KittyAddon.openNextTick(new ConfigScreen(null));
+		return 1;
+	}
+
+	/** Your rare drop history: totals, the luckiest drop, and the most recent drops. */
+	private static int drops(CommandContext<FabricClientCommandSource> ctx, boolean all) {
+		List<DropLog.Entry> entries = DropLog.read();
+		FabricClientCommandSource source = ctx.getSource();
+		if (entries.isEmpty()) {
+			source.sendFeedback(Component.literal("No drops logged yet. Go get some!").withStyle(ChatFormatting.GRAY));
+			return 1;
+		}
+
+		double total = entries.stream().mapToDouble(e -> e.price() != null ? e.price() : 0).sum();
+		source.sendFeedback(Component.literal("KittyAddon drop log: ").withStyle(ChatFormatting.GOLD)
+				.append(Component.literal(entries.size() + " drops, worth ~" + Prices.formatCoins(total) + " coins").withStyle(ChatFormatting.YELLOW)));
+
+		// Luckiest: lowest chance among mob/crop drops (crops scaled like their tier), else highest RNG meter score
+		entries.stream()
+				.filter(e -> e.chance() != null && !"chest".equals(e.source()))
+				.min(Comparator.comparingDouble(e -> "crop".equals(e.source()) ? e.chance() * KittyConfig.get().cropMultiplier : e.chance()))
+				.ifPresent(e -> source.sendFeedback(Component.literal(" Luckiest drop: ").withStyle(ChatFormatting.GRAY)
+						.append(entryLine(e))));
+		entries.stream()
+				.filter(e -> e.meter() != null && "chest".equals(e.source()))
+				.max(Comparator.comparingLong(DropLog.Entry::meter))
+				.ifPresent(e -> source.sendFeedback(Component.literal(" Best chest: ").withStyle(ChatFormatting.GRAY)
+						.append(entryLine(e))));
+
+		int shown = all ? entries.size() : Math.min(10, entries.size());
+		source.sendFeedback(Component.literal(all ? " All drops:" : " Last " + shown + " (/kittyaddon drops all for everything):")
+				.withStyle(ChatFormatting.GRAY));
+		for (int i = entries.size() - 1; i >= entries.size() - shown; i--) {
+			DropLog.Entry e = entries.get(i);
+			String date = LocalDateTime.ofInstant(Instant.parse(e.time()), ZoneId.systemDefault()).format(DATE);
+			source.sendFeedback(Component.literal("  " + date + "  ").withStyle(ChatFormatting.DARK_GRAY).append(entryLine(e)));
+		}
+		return 1;
+	}
+
+	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMM d HH:mm", Locale.ROOT);
+
+	private static Component entryLine(DropLog.Entry e) {
+		var line = Component.literal(e.item()).withColor(e.tier().color);
+		if (e.chance() != null && !"chest".equals(e.source())) {
+			line.append(Component.literal(" " + RareDropTracker.formatChance(e.chance()) + ("crop".equals(e.source()) ? " per crop" : ""))
+					.withStyle(ChatFormatting.GRAY));
+		} else if (e.meter() != null) {
+			line.append(Component.literal(" meter " + String.format(Locale.ROOT, "%,d", e.meter())).withStyle(ChatFormatting.GRAY));
+		}
+		if (e.price() != null) {
+			line.append(Component.literal(" ~" + Prices.formatCoins(e.price())).withStyle(ChatFormatting.GOLD));
+		}
+		return line;
 	}
 
 	/** Runs a case opening for a floor that lands on the given item, e.g. "/kittyaddon testcase M7 Dark Claymore". */

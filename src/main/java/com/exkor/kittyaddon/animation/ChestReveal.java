@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
+import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
+import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.skyblock.DungeonLoot;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
@@ -95,6 +97,10 @@ public final class ChestReveal {
 	}
 
 	private static boolean isEnabled(Minecraft client) {
+		KittyConfig config = KittyConfig.get();
+		if (!config.caseOpening || !config.hideChestRewards) {
+			return false;
+		}
 		// Singleplayer too, so it can be tried with a chest renamed "Bedrock Chest"
 		return SkyBlockState.isOnSkyBlock() || client.hasSingleplayerServer();
 	}
@@ -174,6 +180,8 @@ public final class ChestReveal {
 		String subtitle = "RNG meter: " + String.format(Locale.ROOT, "%,d", bestScore) + " score";
 		int color = RareDropTracker.findColor(bestComponent, SkyBlockState.clean(bestComponent.getString()), tier.color);
 		winner = bestName;
+		DropChances.DropInfo info = DropChances.get(bestName);
+		DropLog.record(bestName, tier, "chest", info.chance(), bestScore, info.id());
 		opening = CaseOpening.open(DungeonLoot.currentFloor(), bestName, tier, color, subtitle, DropChances.id(bestName));
 		phase = Phase.SPINNING;
 	}

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DungeonLoot;
 
@@ -30,7 +31,6 @@ public final class CaseOpening {
 	private static final int CARD_WIDTH = 50;
 	private static final int CARD_HEIGHT = 58;
 	private static final int STRIDE = CARD_WIDTH + 4;
-	private static final long SPIN_MS = 5500;
 	private static final long SETTLE_MS = 300;
 	private static final long HOLD_MS = 2200;
 	private static final long CLOSE_MS = 350;
@@ -48,6 +48,7 @@ public final class CaseOpening {
 	private final List<Card> cards = new ArrayList<>();
 	/** Where in the winning card the reel stops before snapping to center, like CS:GO's off-center landings. */
 	private final float landingJitter;
+	private final long spinMs = (long) (KittyConfig.get().spinSeconds * 1000);
 	private long startMs;
 	private int lastTickIndex = -1;
 	private boolean landed;
@@ -82,8 +83,8 @@ public final class CaseOpening {
 	/** Jumps straight to the landing if the reel is spinning. */
 	public void skip() {
 		long elapsed = Util.getMillis() - startMs;
-		if (startMs != 0 && !landed && elapsed < SPIN_MS + SETTLE_MS) {
-			startMs = Util.getMillis() - SPIN_MS - SETTLE_MS;
+		if (startMs != 0 && !landed && elapsed < spinMs + SETTLE_MS) {
+			startMs = Util.getMillis() - spinMs - SETTLE_MS;
 			lastTickIndex = -1;
 		}
 	}
@@ -128,7 +129,7 @@ public final class CaseOpening {
 	}
 
 	private boolean isFinished() {
-		return Util.getMillis() - startMs > SPIN_MS + SETTLE_MS + HOLD_MS + CLOSE_MS;
+		return Util.getMillis() - startMs > spinMs + SETTLE_MS + HOLD_MS + CLOSE_MS;
 	}
 
 	private void draw(GuiGraphicsExtractor graphics) {
@@ -148,24 +149,24 @@ public final class CaseOpening {
 		// Reel position: offset of the winner card's center from the marker, easing to 0
 		float winnerTravel = WINNER_INDEX * STRIDE;
 		float offset;
-		if (t < SPIN_MS) {
-			float p = t / (float) SPIN_MS;
+		if (t < spinMs) {
+			float p = t / (float) spinMs;
 			offset = (winnerTravel + landingJitter) * (1F - easeOutQuint(p)) - landingJitter;
 		} else {
-			float p = Math.min((t - SPIN_MS) / (float) SETTLE_MS, 1F);
+			float p = Math.min((t - spinMs) / (float) SETTLE_MS, 1F);
 			offset = -landingJitter * (1F - easeOutCubic(p));
 		}
 		// x of card i's center = marker + (i - WINNER_INDEX) * STRIDE + offset
 		float firstCardCenter = centerX - winnerTravel + offset;
 
 		playTick(centerX, firstCardCenter);
-		if (!landed && t >= SPIN_MS + SETTLE_MS) {
+		if (!landed && t >= spinMs + SETTLE_MS) {
 			landed = true;
 			DropAnimations.play(tier, winnerName, itemColor, subtitle, priceId);
 		}
 
-		float open = t > SPIN_MS + SETTLE_MS + HOLD_MS
-				? 1F - Math.min((t - SPIN_MS - SETTLE_MS - HOLD_MS) / (float) CLOSE_MS, 1F)
+		float open = t > spinMs + SETTLE_MS + HOLD_MS
+				? 1F - Math.min((t - spinMs - SETTLE_MS - HOLD_MS) / (float) CLOSE_MS, 1F)
 				: Math.min(t / 200F, 1F);
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
@@ -229,7 +230,7 @@ public final class CaseOpening {
 	/** Clicks each time a card edge passes the marker, which naturally slows down with the reel. */
 	private void playTick(int markerX, float firstCardCenter) {
 		int index = (int) Math.floor((markerX - firstCardCenter + STRIDE / 2F) / STRIDE);
-		if (lastTickIndex != -1 && index != lastTickIndex && !landed) {
+		if (lastTickIndex != -1 && index != lastTickIndex && !landed && KittyConfig.get().sounds) {
 			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.8F, 0.25F));
 		}
 		lastTickIndex = index;

@@ -3,6 +3,7 @@ package com.exkor.kittyaddon.animation;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 
 import net.minecraft.client.Minecraft;
@@ -21,6 +22,10 @@ public final class DropAnimations {
 
 	/** @param priceId SkyBlock item id to show the current price for, or {@code null} */
 	public static void play(DropTier tier, String itemName, int itemColor, String subtitle, String priceId) {
+		KittyConfig config = KittyConfig.get();
+		if (!config.dropAnimations || tier.ordinal() < config.minimumTier.ordinal()) {
+			return;
+		}
 		if (queue.size() >= MAX_QUEUED) {
 			queue.pollFirst();
 		}
@@ -35,10 +40,13 @@ public final class DropAnimations {
 			}
 			current = current.restarted();
 			Minecraft client = Minecraft.getInstance();
-			for (SoundInstance sound : current.tier().sounds()) {
-				client.getSoundManager().play(sound);
+			KittyConfig config = KittyConfig.get();
+			if (config.sounds) {
+				for (SoundInstance sound : current.tier().sounds()) {
+					client.getSoundManager().play(sound);
+				}
 			}
-			if (current.tier().itemPopup) {
+			if (config.shouldPopup(current.tier())) {
 				client.gameRenderer.displayItemActivation(DropChances.createStack(current.itemName()));
 			}
 		}

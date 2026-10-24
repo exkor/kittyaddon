@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
+import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.Prices;
 
 import net.minecraft.client.Minecraft;
@@ -110,11 +111,11 @@ final class DropAnimation {
 			pose.popMatrix();
 
 			int lineY = (int) (cy + 36 + (1F - progress) * 12F);
-			if (subtitle != null) {
+			if (subtitle != null && KittyConfig.get().showOdds) {
 				graphics.centeredText(font, subtitle, (int) cx, lineY, argb(progress * fade * 0.8F, 0xAAAAAA));
 				lineY += 11;
 			}
-			Double price = Prices.get(priceId);
+			Double price = KittyConfig.get().showPrice ? Prices.get(priceId) : null;
 			if (price != null) {
 				graphics.centeredText(font, "Worth ~" + Prices.formatCoins(price) + " coins", (int) cx, lineY, argb(progress * fade, 0xFFAA00));
 			}

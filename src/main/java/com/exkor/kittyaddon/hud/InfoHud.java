@@ -1,5 +1,6 @@
 package com.exkor.kittyaddon.hud;
 
+import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
 
@@ -13,7 +14,7 @@ public final class InfoHud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
-		if (!SkyBlockState.isOnSkyBlock() || client.options.hideGui) {
+		if (!KittyConfig.get().infoHud || !SkyBlockState.isOnSkyBlock() || client.options.hideGui) {
 			return;
 		}
 

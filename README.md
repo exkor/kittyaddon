@@ -20,6 +20,8 @@ NotEnoughUpdates repo and the Hypixel SkyBlock wiki. Rerun after big SkyBlock up
 
 ## Commands
 
+- `/kittyaddon` or `/kittyaddon config` - settings (saved to `config/kittyaddon.json`)
+- `/kittyaddon drops [all]` - rare drop history (`config/kittyaddon/drops.jsonl`)
 - `/kittyaddon testdrop [tier] [item]` - preview a drop animation
 - `/kittyaddon testcase [floor item]` - preview a dungeon case opening
 - `/kittyaddon simulate <chat line>` - run a fake chat message through drop detection (`&` for colors)
