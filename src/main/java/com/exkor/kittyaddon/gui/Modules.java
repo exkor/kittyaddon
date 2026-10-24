@@ -1,0 +1,70 @@
+package com.exkor.kittyaddon.gui;
+
+import java.util.List;
+import java.util.Locale;
+
+import com.exkor.kittyaddon.animation.DropTier;
+import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.config.KittyConfig.Accent;
+import com.exkor.kittyaddon.config.KittyConfig.Popup;
+import com.exkor.kittyaddon.gui.Module.Category;
+
+/** Every module in the click GUI. */
+public final class Modules {
+
+	public static final List<Module> ALL = List.of(
+			new Module("DropAnimation", Category.DROPS, "Animations when a rare drop is announced",
+					() -> cfg().dropAnimations, v -> cfg().dropAnimations = v, List.of(
+							new Setting.Choice<>("MinTier", "Drops below this tier are only logged",
+									List.of(DropTier.values()), () -> cfg().minimumTier, v -> cfg().minimumTier = v, Modules::tierName),
+							new Setting.Bool("Sounds", "Tier sounds and case opening clicks", () -> cfg().sounds, v -> cfg().sounds = v),
+							new Setting.Choice<>("Popup", "Totem-style item popup", List.of(Popup.values()),
+									() -> cfg().itemPopup, v -> cfg().itemPopup = v, p -> switch (p) {
+										case OFF -> "Off";
+										case RNGESUS -> "RNGesus";
+										case CRAZY_RARE_AND_UP -> "Crazy+";
+									}),
+							new Setting.Bool("Odds", "Drop chance or RNG meter score under the item", () -> cfg().showOdds, v -> cfg().showOdds = v),
+							new Setting.Bool("Price", "Live bazaar / lowest BIN price under the item", () -> cfg().showPrice, v -> cfg().showPrice = v))),
+
+			new Module("CaseOpening", Category.DUNGEONS, "CS:GO style reel for dungeon chest rewards",
+					() -> cfg().caseOpening, v -> cfg().caseOpening = v, List.of(
+							new Setting.Bool("HideRewards", "Cover reward chests until the reel lands", () -> cfg().hideChestRewards, v -> cfg().hideChestRewards = v),
+							new Setting.Number("SpinTime", "How long the reel spins", 2, 10, 0.5,
+									() -> cfg().spinSeconds, v -> cfg().spinSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)))),
+
+			new Module("CropDrops", Category.FARMING, "Animations for Rare Crops like Harvest Feast drops",
+					() -> cfg().cropAnimations, v -> cfg().cropAnimations = v, List.of(
+							new Setting.Choice<>("Multiplier", "Crop odds x this before picking a tier (higher = less hype)",
+									List.of(10, 30, 100, 300, 1000), () -> cfg().cropMultiplier, v -> cfg().cropMultiplier = v, v -> v + "x"))),
+
+			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
+			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),
+			new Module("InfoHUD", Category.HUD, "SkyBlock area and last drop", () -> cfg().infoHud, v -> cfg().infoHud = v, List.of()),
+
+			new Module("ClickGUI", Category.CLIENT, "This menu. Open with Right Shift or /kittyaddon",
+					() -> true, null, List.of(
+							new Setting.Choice<>("Color", "Accent color", List.of(Accent.values()),
+									() -> cfg().accent, v -> cfg().accent = v, a -> a.label),
+							new Setting.Number("RainbowSpeed", "Seconds per rainbow cycle", 1, 10, 0.5,
+									() -> cfg().rainbowSeconds, v -> cfg().rainbowSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)))),
+			new Module("DropLog", Category.CLIENT, "Keep a history of drops, see /kittyaddon drops",
+					() -> cfg().logDrops, v -> cfg().logDrops = v, List.of()));
+
+	private Modules() {
+	}
+
+	/** The config instance is replaced on load, so always go through get(). */
+	private static KittyConfig cfg() {
+		return KittyConfig.get();
+	}
+
+	private static String tierName(DropTier tier) {
+		return switch (tier) {
+			case RARE -> "Rare";
+			case VERY_RARE -> "VeryRare";
+			case CRAZY_RARE -> "CrazyRare";
+			case RNGESUS -> "RNGesus";
+		};
+	}
+}

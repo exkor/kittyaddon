@@ -4,6 +4,8 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 
 import com.exkor.kittyaddon.KittyAddon;
 import com.exkor.kittyaddon.animation.DropTier;
@@ -12,7 +14,7 @@ import com.google.gson.GsonBuilder;
 
 import net.fabricmc.loader.api.FabricLoader;
 
-/** Settings, saved to config/kittyaddon.json. Edited in game with /kittyaddon config. */
+/** Settings, saved to config/kittyaddon.json. Edited in game with the click GUI (Right Shift or /kittyaddon). */
 public final class KittyConfig {
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("kittyaddon.json");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -21,6 +23,38 @@ public final class KittyConfig {
 	/** Which tiers pop the item up in your face like a totem. */
 	public enum Popup { OFF, RNGESUS, CRAZY_RARE_AND_UP }
 
+	/** Click GUI and HUD accent color. */
+	public enum Accent {
+		RED("Red", 0xE0303A),
+		PINK("Pink", 0xFF5FA8),
+		PURPLE("Purple", 0x9B59F5),
+		BLUE("Blue", 0x3F8CFF),
+		CYAN("Cyan", 0x2ED3D9),
+		GREEN("Green", 0x3BD16F),
+		ORANGE("Orange", 0xFF8A2A),
+		RAINBOW("Rainbow", 0);
+
+		public final String label;
+		public final int rgb;
+
+		Accent(String label, int rgb) {
+			this.label = label;
+			this.rgb = rgb;
+		}
+	}
+
+	/** Click GUI panel position and whether it's collapsed. */
+	public static final class PanelState {
+		public int x;
+		public int y;
+		public boolean collapsed;
+
+		public PanelState(int x, int y) {
+			this.x = x;
+			this.y = y;
+		}
+	}
+
 	// Drop animations
 	public boolean dropAnimations = true;
 	public DropTier minimumTier = DropTier.RARE;
@@ -28,6 +62,7 @@ public final class KittyConfig {
 	public Popup itemPopup = Popup.RNGESUS;
 	public boolean showOdds = true;
 	public boolean showPrice = true;
+	public boolean cropAnimations = true;
 	/** Rare Crop chances are multiplied by this before tiering, since crops break far faster than mobs die. */
 	public int cropMultiplier = 100;
 
@@ -36,8 +71,15 @@ public final class KittyConfig {
 	public boolean hideChestRewards = true;
 	public float spinSeconds = 5.5F;
 
-	// Other
+	// HUD
+	public boolean watermark = true;
+	public boolean arrayList = true;
 	public boolean infoHud = true;
+
+	// Client
+	public Accent accent = Accent.RED;
+	public float rainbowSeconds = 4F;
+	public Map<String, PanelState> panels = new HashMap<>();
 	public boolean logDrops = true;
 
 	public static KittyConfig get() {
@@ -63,6 +105,12 @@ public final class KittyConfig {
 		}
 		if (instance.itemPopup == null) {
 			instance.itemPopup = Popup.RNGESUS;
+		}
+		if (instance.accent == null) {
+			instance.accent = Accent.RED;
+		}
+		if (instance.panels == null) {
+			instance.panels = new HashMap<>();
 		}
 	}
 

@@ -5,6 +5,7 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: n
 - Tiered rare drop animations (rare → RNGesus) with real odds, item popup and live price
 - Pet drops tiered per rarity, Rare Crops (Harvest Feast, Cropie, ...) on a per-crop scale
 - CS:GO style case opening that hides dungeon reward chests until the reel lands
+- Click GUI (Right Shift) with draggable category panels, accent colors / rainbow, watermark and ArrayList HUD
 
 ## Building
 
@@ -20,7 +21,7 @@ NotEnoughUpdates repo and the Hypixel SkyBlock wiki. Rerun after big SkyBlock up
 
 ## Commands
 
-- `/kittyaddon` or `/kittyaddon config` - settings (saved to `config/kittyaddon.json`)
+- `/kittyaddon` or `/kittyaddon config` - click GUI, same as Right Shift (saved to `config/kittyaddon.json`)
 - `/kittyaddon drops [all]` - rare drop history (`config/kittyaddon/drops.jsonl`)
 - `/kittyaddon testdrop [tier] [item]` - preview a drop animation
 - `/kittyaddon testcase [floor item]` - preview a dungeon case opening

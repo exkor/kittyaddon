@@ -3,7 +3,10 @@ package com.exkor.kittyaddon;
 import com.exkor.kittyaddon.animation.ChestReveal;
 import com.exkor.kittyaddon.animation.Overlay;
 import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.gui.ClickGui;
+import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.hud.InfoHud;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
@@ -11,8 +14,10 @@ import com.exkor.kittyaddon.skyblock.SkyBlockState;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -30,6 +35,10 @@ public class KittyAddon implements ClientModInitializer {
 		pendingScreen = screen;
 	}
 
+	private static final KeyMapping CLICK_GUI = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+			"key.kittyaddon.click_gui", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT,
+			KeyMapping.Category.register(id("main"))));
+
 	@Override
 	public void onInitializeClient() {
 		KittyConfig.load();
@@ -37,6 +46,11 @@ public class KittyAddon implements ClientModInitializer {
 			if (pendingScreen != null) {
 				client.setScreen(pendingScreen);
 				pendingScreen = null;
+			}
+			while (CLICK_GUI.consumeClick()) {
+				if (client.screen == null) {
+					client.setScreen(new ClickGui());
+				}
 			}
 			// The sidebar only changes about once a second, no need to rescan every tick
 			if (++ticks % 20 == 0) {
@@ -51,6 +65,7 @@ public class KittyAddon implements ClientModInitializer {
 
 		ClientReceiveMessageEvents.GAME.register(RareDropTracker::onGameMessage);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> KittyAddonCommand.register(dispatcher));
+		HudElementRegistry.addLast(id("client_hud"), ClientHud::render);
 		HudElementRegistry.addLast(id("info_hud"), InfoHud::render);
 		HudElementRegistry.addLast(id("drop_animation"), Overlay::renderHud);
 		Overlay.register();

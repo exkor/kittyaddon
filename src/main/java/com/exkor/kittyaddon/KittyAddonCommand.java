@@ -15,10 +15,10 @@ import java.util.Locale;
 import com.exkor.kittyaddon.animation.CaseOpening;
 import com.exkor.kittyaddon.animation.DropAnimations;
 import com.exkor.kittyaddon.animation.DropTier;
-import com.exkor.kittyaddon.config.ConfigScreen;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
+import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.skyblock.DungeonLoot;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
@@ -32,7 +32,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 
 /**
- * /kittyaddon [config] — settings screen.
+ * /kittyaddon [config] — click GUI (also Right Shift).
  * /kittyaddon drops [all] — rare drop history.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
@@ -82,7 +82,7 @@ final class KittyAddonCommand {
 	}
 
 	private static int openConfig(CommandContext<FabricClientCommandSource> ctx) {
-		KittyAddon.openNextTick(new ConfigScreen(null));
+		KittyAddon.openNextTick(new ClickGui());
 		return 1;
 	}
 

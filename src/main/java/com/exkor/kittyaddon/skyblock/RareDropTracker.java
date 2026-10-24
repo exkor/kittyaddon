@@ -138,6 +138,9 @@ public final class RareDropTracker {
 			String source = chest ? "chest" : info != null && info.crop() ? "crop" : !key.equals(item) ? "pet" : "drop";
 			DropLog.record(item, tier, source, chance, meter, priceId);
 		}
+		if (info != null && info.crop() && !KittyConfig.get().cropAnimations) {
+			return;
+		}
 		if (chest && meter != null && KittyConfig.get().caseOpening) {
 			// Dungeon chest loot gets a case opening that lands on the item, then the drop animation
 			CaseOpening.open(DungeonLoot.currentFloor(), item, tier, color, subtitle, priceId);
