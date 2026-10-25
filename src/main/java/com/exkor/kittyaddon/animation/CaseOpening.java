@@ -66,6 +66,10 @@ public final class CaseOpening {
 	private static final int PINK = 0xD32CE6;
 	private static final int RED = 0xEB4B4B;
 	private static final int GOLD = 0xFFC233;
+	/** Case and reel theme: black with pink. */
+	private static final int THEME_PINK = 0xFF4FA3;
+	private static final int THEME_PINK_DARK = 0x9C1F5E;
+	private static final int THEME_PINK_PALE = 0xFFB3D9;
 	/** Gold ("rare special") is for loot worth 100M+, or the very rarest by meter when prices aren't loaded. */
 	private static final double GOLD_PRICE = 100_000_000;
 	private static final long GOLD_METER = 800_000;
@@ -289,39 +293,39 @@ public final class CaseOpening {
 		}
 
 		// Body
-		chamfer(graphics, -w, -h + lidH, w, h, 6, a(alpha, 0x2E3542), a(alpha, 0x181C24));
-		graphics.fill(-w + 3, -h + lidH + 2, w - 3, -h + lidH + 3, a(alpha * 0.5F, 0x56617A));
+		chamfer(graphics, -w, -h + lidH, w, h, 6, a(alpha, 0x1E1B21), a(alpha, 0x09080A));
+		graphics.fill(-w + 3, -h + lidH + 2, w - 3, -h + lidH + 3, a(alpha * 0.5F, 0x3C3642));
 		// Orange stripe
-		graphics.fill(-w, 0, w, 7, a(alpha, 0xE8892B));
-		graphics.fill(-w, 7, w, 8, a(alpha, 0x8A4A12));
+		graphics.fill(-w, 0, w, 7, a(alpha, THEME_PINK));
+		graphics.fill(-w, 7, w, 8, a(alpha, THEME_PINK_DARK));
 		// Corner bumpers
 		for (int bx : new int[] {-w, w - 9}) {
 			for (int by : new int[] {-h + lidH, h - 9}) {
-				graphics.fill(bx, by, bx + 9, by + 9, a(alpha, 0x101318));
+				graphics.fill(bx, by, bx + 9, by + 9, a(alpha, THEME_PINK));
 			}
 		}
 		// Side latches
 		for (int lx : new int[] {-w - 3, w - 3}) {
-			graphics.fill(lx, -4, lx + 6, 12, a(alpha, 0x9AA3AE));
-			graphics.fill(lx + 2, -1, lx + 4, 9, a(alpha, 0x4A525E));
+			graphics.fill(lx, -4, lx + 6, 12, a(alpha, THEME_PINK_PALE));
+			graphics.fill(lx + 2, -1, lx + 4, 9, a(alpha, THEME_PINK_DARK));
 		}
 		// Emblem with the floor
-		chamfer(graphics, -17, -17, 17, 17, 4, a(alpha, 0x12151B), a(alpha, 0x0B0D11));
-		graphics.outline(-17, -13, 34, 26, a(alpha, 0xE8892B));
+		chamfer(graphics, -17, -17, 17, 17, 4, a(alpha, 0x0B0A0C), a(alpha, 0x050405));
+		graphics.outline(-17, -13, 34, 26, a(alpha, THEME_PINK));
 		String emblem = floor != null ? floor : "?";
 		pose.pushMatrix();
 		pose.scale(2F, 2F);
-		graphics.centeredText(font, emblem, 0, -4, a(alpha, 0xE8892B));
+		graphics.centeredText(font, emblem, 0, -4, a(alpha, THEME_PINK));
 		pose.popMatrix();
 		pose.pushMatrix();
 		pose.translate(-w + 14, -h + lidH + 8);
 		pose.scale(0.75F, 0.75F);
-		graphics.text(font, "KITTY CASE", 0, 0, a(alpha * 0.7F, 0xAAB3C2), false);
+		graphics.text(font, "KITTY CASE", 0, 0, a(alpha * 0.7F, THEME_PINK_PALE), false);
 		pose.popMatrix();
 
 		// Lock plate
-		graphics.fill(lockX - 8, lockY - 8, lockX + 8, lockY + 8, a(alpha, 0xB8BEC8));
-		graphics.outline(lockX - 8, lockY - 8, 16, 16, a(alpha, 0x5A616E));
+		graphics.fill(lockX - 8, lockY - 8, lockX + 8, lockY + 8, a(alpha, 0x3A3440));
+		graphics.outline(lockX - 8, lockY - 8, 16, 16, a(alpha, THEME_PINK));
 
 		// Key: slides in over the plate until its tip reaches the keyhole, then makes a quarter turn around its own
 		// length (the head flattens as it turns edge-on)
@@ -331,10 +335,10 @@ public final class CaseOpening {
 			pose.pushMatrix();
 			pose.translate(lockX + (1F - slide) * 120F, lockY);
 			pose.scale(1F, Math.max(Mth.cos(turn * Mth.HALF_PI), 0.22F));
-			graphics.fill(0, -1, 22, 2, a(alpha, 0xF4C542));
-			graphics.fill(16, 2, 18, 4, a(alpha, 0xF4C542));
-			graphics.fill(22, -6, 34, 6, a(alpha, 0xF4C542));
-			graphics.fill(26, -2, 30, 2, a(alpha, 0x23262B));
+			graphics.fill(0, -1, 22, 2, a(alpha, THEME_PINK));
+			graphics.fill(16, 2, 18, 4, a(alpha, THEME_PINK));
+			graphics.fill(22, -6, 34, 6, a(alpha, THEME_PINK));
+			graphics.fill(26, -2, 30, 2, a(alpha, 0x09080A));
 			pose.popMatrix();
 		}
 
@@ -345,17 +349,17 @@ public final class CaseOpening {
 		// Lid lifting off the top, with the carry handle
 		pose.pushMatrix();
 		pose.translate(0, -lid * 26);
-		chamfer(graphics, -w, -h, w, -h + lidH, 6, a(alpha, 0x3A4352), a(alpha, 0x262C37));
-		graphics.fill(-w + 6, -h + lidH - 1, w - 6, -h + lidH, a(alpha, 0x0E1116));
-		graphics.fill(-22, -h - 7, 22, -h - 3, a(alpha, 0x14171D));
-		graphics.fill(-22, -h - 3, -18, -h, a(alpha, 0x14171D));
-		graphics.fill(18, -h - 3, 22, -h, a(alpha, 0x14171D));
+		chamfer(graphics, -w, -h, w, -h + lidH, 6, a(alpha, 0x29252D), a(alpha, 0x141216));
+		graphics.fill(-w + 6, -h + lidH - 1, w - 6, -h + lidH, a(alpha, THEME_PINK_DARK));
+		graphics.fill(-22, -h - 7, 22, -h - 3, a(alpha, THEME_PINK));
+		graphics.fill(-22, -h - 3, -18, -h, a(alpha, THEME_PINK));
+		graphics.fill(18, -h - 3, 22, -h, a(alpha, THEME_PINK));
 		pose.popMatrix();
 
 		pose.popMatrix();
 
 		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
-		graphics.centeredText(font, title, (int) cx, (int) (cy - 84), a(alpha * 0.8F, 0xB0B0B8));
+		graphics.centeredText(font, title, (int) cx, (int) (cy - 84), a(alpha * 0.8F, THEME_PINK_PALE));
 
 		if (!keyClicked && t >= 700) {
 			keyClicked = true;
@@ -429,13 +433,13 @@ public final class CaseOpening {
 		pose.scale(1F, easeOutCubic(open) * fade);
 		pose.translate(-centerX, -centerY);
 
-		graphics.fill(0, top - 14, width, top + panelHeight + 2, 0xE8101014);
-		graphics.fill(0, top - 15, width, top - 14, 0xFF3A3A44);
-		graphics.fill(0, top + panelHeight + 2, width, top + panelHeight + 3, 0xFF3A3A44);
+		graphics.fill(0, top - 14, width, top + panelHeight + 2, 0xEE08070A);
+		graphics.fill(0, top - 15, width, top - 14, 0xFF000000 | THEME_PINK);
+		graphics.fill(0, top + panelHeight + 2, width, top + panelHeight + 3, 0xFF000000 | THEME_PINK);
 		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
-		graphics.centeredText(font, title, centerX, top - 11, 0xFFB0B0B8);
+		graphics.centeredText(font, title, centerX, top - 11, 0xFF000000 | THEME_PINK_PALE);
 		if (!landed && client.screen != null) {
-			graphics.centeredText(font, "Click to skip", centerX, top + panelHeight + 6, 0xFF707078);
+			graphics.centeredText(font, "Click to skip", centerX, top + panelHeight + 6, 0xFF8A5C74);
 		}
 
 		graphics.enableScissor(left, top, left + panelWidth, top + panelHeight);
@@ -462,12 +466,12 @@ public final class CaseOpening {
 		int falloff = width / 5;
 		for (int i = 0; i < falloff; i += 2) {
 			int alpha = (int) (0xE0 * Math.pow(1F - i / (float) falloff, 1.8));
-			graphics.fill(left + i, top, left + i + 2, top + panelHeight, alpha << 24 | 0x101014);
-			graphics.fill(left + panelWidth - i - 2, top, left + panelWidth - i, top + panelHeight, alpha << 24 | 0x101014);
+			graphics.fill(left + i, top, left + i + 2, top + panelHeight, alpha << 24 | 0x08070A);
+			graphics.fill(left + panelWidth - i - 2, top, left + panelWidth - i, top + panelHeight, alpha << 24 | 0x08070A);
 		}
 
 		// Center marker
-		int marker = 0xFFFFD34D;
+		int marker = 0xFF000000 | THEME_PINK;
 		graphics.fill(centerX - 1, top - 2, centerX + 1, top + panelHeight + 2, marker);
 		for (int i = 0; i < 4; i++) {
 			graphics.fill(centerX - 4 + i, top - 2 + i, centerX + 4 - i, top - 1 + i, marker);
@@ -478,7 +482,7 @@ public final class CaseOpening {
 
 	private static void drawCard(GuiGraphicsExtractor graphics, Card card, int x, int y, boolean winner, long t, float speed, float flash) {
 		int color = card.color();
-		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, card.gold() ? 0xFF2E2716 : 0xFF24242C);
+		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, card.gold() ? 0xFF2E2716 : 0xFF141216);
 		graphics.fillGradient(x, y + CARD_HEIGHT / 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0x00000000, 0x60000000 | color & 0xFFFFFF);
 		graphics.fill(x, y + CARD_HEIGHT - 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0xFF000000 | color);
 
@@ -506,8 +510,8 @@ public final class CaseOpening {
 		}
 		if (winner) {
 			int glow = (int) (0x80 + 0x7F * (0.5F + 0.5F * Mth.sin(t / 120F)));
-			graphics.outline(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, glow << 24 | 0xFFD34D);
-			graphics.outline(x, y, CARD_WIDTH, CARD_HEIGHT, glow << 24 | 0xFFD34D);
+			graphics.outline(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, glow << 24 | THEME_PINK);
+			graphics.outline(x, y, CARD_WIDTH, CARD_HEIGHT, glow << 24 | THEME_PINK);
 		}
 	}
 
