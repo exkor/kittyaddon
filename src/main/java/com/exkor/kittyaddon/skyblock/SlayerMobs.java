@@ -114,9 +114,23 @@ public final class SlayerMobs {
 		}
 	}
 
+	/** Your slayer boss, or {@code null} if it isn't spawned (or not in render distance). */
+	public static LivingEntity boss() {
+		Minecraft client = Minecraft.getInstance();
+		if (bossId < 0 || client.level == null) {
+			return null;
+		}
+		return client.level.getEntity(bossId) instanceof LivingEntity living ? living : null;
+	}
+
 	/** Outline color for an entity, or -1 if it shouldn't be outlined. */
 	public static int outlineColor(Entity entity) {
 		KittyConfig config = KittyConfig.get();
+		// Mechanics first: the blaze boss takes its attunement's color
+		int mechanic = config.bossHelper ? BossMechanics.outlineColor(entity) : -1;
+		if (mechanic != -1) {
+			return mechanic;
+		}
 		if (config.bossHighlight && entity.getId() == bossId) {
 			return BOSS_COLOR;
 		}

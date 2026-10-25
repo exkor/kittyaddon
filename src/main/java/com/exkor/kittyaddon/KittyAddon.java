@@ -6,15 +6,18 @@ import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
+import com.exkor.kittyaddon.hud.BossHelperHud;
 import com.exkor.kittyaddon.hud.InfoHud;
 import com.exkor.kittyaddon.hud.OverdueHud;
 import com.exkor.kittyaddon.hud.SlayerHud;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.exkor.kittyaddon.skyblock.BossMechanics;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
 import com.exkor.kittyaddon.skyblock.Slayer;
+import com.exkor.kittyaddon.skyblock.TrophyFish;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -76,6 +79,7 @@ public class KittyAddon implements ClientModInitializer {
 					Prices.refreshIfStale();
 				}
 			}
+			BossMechanics.tick();
 			ChestReveal.tick();
 			OverdueTracker.tick();
 		});
@@ -86,11 +90,13 @@ public class KittyAddon implements ClientModInitializer {
 		HudElementRegistry.addLast(id("info_hud"), InfoHud::render);
 		HudElementRegistry.addLast(id("slayer_hud"), SlayerHud::render);
 		HudElementRegistry.addLast(id("overdue_hud"), OverdueHud::render);
+		HudElementRegistry.addLast(id("boss_helper"), BossHelperHud::render);
 		HudElementRegistry.addLast(id("drop_animation"), Overlay::renderHud);
 		Overlay.register();
 		ChestReveal.register();
 		OverdueTracker.register();
 		Slayer.register();
+		TrophyFish.register();
 
 		LOGGER.info("KittyAddon loaded");
 	}

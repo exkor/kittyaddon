@@ -55,6 +55,7 @@ public final class RareDropTracker {
 		OverdueTracker.onChat(text);
 		Slayer.onChat(text);
 		SeaCreatures.onChat(text);
+		TrophyFish.onChat(text);
 		handle(message);
 	}
 

@@ -103,11 +103,15 @@ public final class KittyConfig {
 	public boolean bossHighlight = true;
 	public boolean minibossHighlight = true;
 	public boolean minibossAlerts = true;
+	/** Voidgloom, Inferno Demonlord and Riftstalker mechanic helpers. */
+	public boolean bossHelper = true;
 
 	// Fishing
 	/** Drop animation when you catch a rare sea creature. */
 	public boolean seaCreatureAlerts = true;
 	public boolean mythicOnly = false;
+	/** Drop animation for Gold and Diamond trophy fish. */
+	public boolean trophyAlerts = true;
 
 	public static KittyConfig get() {
 		return instance;

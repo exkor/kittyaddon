@@ -41,6 +41,9 @@ KUUDRA_TIERS = ["Basic", "Hot", "Burning", "Fiery", "Infernal"]
 IDS_OUTPUT = ASSETS / "item_ids.json"
 # Sea creatures: catch message, rarity, icon and drops, for fishing alerts and the overdue tracker
 SEA_OUTPUT = ASSETS / "sea_creatures.json"
+# Trophy fish: name to id and per-tier icons, for the trophy fish tracker
+TROPHY_OUTPUT = ASSETS / "trophy_fish.json"
+TROPHY_TIERS = ["BRONZE", "SILVER", "GOLD", "DIAMOND"]
 SEA_CREATURES_URL = "https://raw.githubusercontent.com/hannibal002/SkyHanni-REPO/main/constants/SeaCreatures.json"
 SLAYER_BOSS = re.compile(r"^(Revenant Horror|Tarantula Broodfather|Sven Packmaster|Voidgloom Seraph|Inferno Demonlord|"
                          r"Riftstalker Bloodfiend) [IVX]+$")
@@ -69,20 +72,22 @@ def shard_ids(attribute_shards):
 
 
 def load_repo(repo):
-    """Returns (items by id, rngscore constants, attribute shard bazaar ids)."""
+    """Returns (items by id, rngscore constants, attribute shard bazaar ids, trophy fish ids)."""
     items = {}
     if repo:
         for path in Path(repo, "items").glob("*.json"):
             items[path.stem] = json.loads(path.read_text(encoding="utf-8"))
         rngscore = json.loads(Path(repo, "constants/rngscore.json").read_text(encoding="utf-8"))
         shards = json.loads(Path(repo, "constants/attribute_shards.json").read_text(encoding="utf-8"))
-        return items, rngscore, shard_ids(shards)
+        trophy = json.loads(Path(repo, "constants/trophyfish.json").read_text(encoding="utf-8"))
+        return items, rngscore, shard_ids(shards), list(trophy)
 
     print("Downloading NEU repo...", file=sys.stderr)
     with urllib.request.urlopen(REPO_TARBALL) as response:
         data = response.read()
     rngscore = {}
     shards = {}
+    trophy = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
         for member in tar:
             parts = member.name.split("/")
@@ -94,7 +99,9 @@ def load_repo(repo):
                 rngscore = json.load(tar.extractfile(member))
             elif parts[1] == "constants" and parts[2] == "attribute_shards.json":
                 shards = json.load(tar.extractfile(member))
-    return items, rngscore, shard_ids(shards)
+            elif parts[1] == "constants" and parts[2] == "trophyfish.json":
+                trophy = json.load(tar.extractfile(member))
+    return items, rngscore, shard_ids(shards), list(trophy)
 
 
 def fetch_wiki_pages(titles):
@@ -398,8 +405,30 @@ def sea_creatures(items, chances):
     return creatures
 
 
+def trophy_fish(items, trophy_ids):
+    """Each trophy fish ("Lavahorse") with its id and an icon per tier."""
+    fish = {}
+    for fish_id in trophy_ids:
+        tiers = {}
+        name = None
+        for tier in TROPHY_TIERS:
+            item = items.get(f"{fish_id}_{tier}")
+            if item is None:
+                continue
+            name = FORMAT_CODE.sub("", item.get("displayname", "")).removesuffix(tier).strip()
+            look = visuals(item)
+            tiers[tier] = {k: v for k, v in look.items() if k in ("item", "model", "texture")}
+            # Trophy fish are paper with Hypixel's model; without their resource pack, a fish looks better
+            if tiers[tier]["item"] == "minecraft:paper":
+                tiers[tier]["item"] = "minecraft:tropical_fish"
+        if name and tiers:
+            fish[name] = {"id": fish_id, "tiers": tiers}
+    print(f"Trophy fish: {len(fish)}", file=sys.stderr)
+    return fish
+
+
 def main():
-    items, rngscore, shards = load_repo(sys.argv[1] if len(sys.argv) > 1 else None)
+    items, rngscore, shards, trophy_ids = load_repo(sys.argv[1] if len(sys.argv) > 1 else None)
     SHARD_IDS.update(shards)
     chances = {}
 
@@ -452,6 +481,7 @@ def main():
     OUTPUT.write_text(json.dumps(dict(sorted(chances.items())), indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     # Compact: thousands of entries only looked up by name
     IDS_OUTPUT.write_text(json.dumps(item_ids(items, shards), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    TROPHY_OUTPUT.write_text(json.dumps(trophy_fish(items, trophy_ids), indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     if creatures is not None:
         SEA_OUTPUT.write_text(json.dumps(creatures, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(chances)} items to {OUTPUT}", file=sys.stderr)

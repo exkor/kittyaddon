@@ -22,11 +22,14 @@ import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.gui.KillStatsScreen;
 import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
+import com.exkor.kittyaddon.gui.TrophyFishScreen;
 import com.exkor.kittyaddon.skyblock.LootSource;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SeaCreatures;
+import com.exkor.kittyaddon.skyblock.SkyBlockState;
+import com.exkor.kittyaddon.skyblock.TrophyFish;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -43,6 +46,7 @@ import net.minecraft.network.chat.Component;
  * /kittyaddon slayers — slayer drop collection.
  * /kittyaddon kills — slayer kill time stats.
  * /kittyaddon fishing — sea creatures caught, and catches since each rare one.
+ * /kittyaddon trophy — trophy fish collection with Gold / Diamond pity.
  * /kittyaddon testcatch [double] &lt;sea creature&gt; — previews a rare sea creature alert.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
@@ -58,6 +62,10 @@ final class KittyAddonCommand {
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("fishing").executes(KittyAddonCommand::fishing))
+				.then(literal("trophy").executes(ctx -> {
+					KittyAddon.openNextTick(new TrophyFishScreen());
+					return 1;
+				}))
 				.then(literal("testcatch")
 						.executes(ctx -> testCatch(ctx, "Lord Jawbus"))
 						.then(argument("creature", StringArgumentType.greedyString())
@@ -105,7 +113,7 @@ final class KittyAddonCommand {
 	/** Feeds a fake chat line (§ codes allowed) through the real drop detection, e.g. "RARE DROP! §5Judgement Core". */
 	private static int simulate(CommandContext<FabricClientCommandSource> ctx) {
 		String message = StringArgumentType.getString(ctx, "message").replace('&', '§');
-		if (!RareDropTracker.simulate(Component.literal(message))) {
+		if (!RareDropTracker.simulate(Component.literal(message)) && !TrophyFish.handle(SkyBlockState.clean(message), true)) {
 			ctx.getSource().sendError(Component.literal("Not recognised as a drop message"));
 			return 0;
 		}

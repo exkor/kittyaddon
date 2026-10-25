@@ -1,0 +1,380 @@
+{
+	"Sulphur Skitter": {
+		"id": "SULPHUR_SKITTER",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/sulphur_skitter_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/sulphur_skitter_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/sulphur_skitter_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/sulphur_skitter_diamond"
+			}
+		}
+	},
+	"Obfuscated-1": {
+		"id": "OBFUSCATED_FISH_1",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_1_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_1_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_1_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_1_diamond"
+			}
+		}
+	},
+	"Obfuscated-2": {
+		"id": "OBFUSCATED_FISH_2",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_2_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_2_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_2_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_2_diamond"
+			}
+		}
+	},
+	"Obfuscated-3": {
+		"id": "OBFUSCATED_FISH_3",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_3_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_3_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_3_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/obfuscated_fish_3_diamond"
+			}
+		}
+	},
+	"Gusher": {
+		"id": "GUSHER",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/gusher_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/gusher_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/gusher_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/gusher_diamond"
+			}
+		}
+	},
+	"Blobfish": {
+		"id": "BLOBFISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/blobfish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/blobfish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/blobfish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/blobfish_diamond"
+			}
+		}
+	},
+	"Steaming-Hot Flounder": {
+		"id": "STEAMING_HOT_FLOUNDER",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/steaming_hot_flounder_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/steaming_hot_flounder_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/steaming_hot_flounder_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/steaming_hot_flounder_diamond"
+			}
+		}
+	},
+	"Slugfish": {
+		"id": "SLUGFISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/slugfish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/slugfish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/slugfish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/slugfish_diamond"
+			}
+		}
+	},
+	"Flyfish": {
+		"id": "FLYFISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/flyfish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/flyfish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/flyfish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/flyfish_diamond"
+			}
+		}
+	},
+	"Lavahorse": {
+		"id": "LAVA_HORSE",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/lava_horse_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/lava_horse_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/lava_horse_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/lava_horse_diamond"
+			}
+		}
+	},
+	"Mana Ray": {
+		"id": "MANA_RAY",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/mana_ray_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/mana_ray_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/mana_ray_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/mana_ray_diamond"
+			}
+		}
+	},
+	"Volcanic Stonefish": {
+		"id": "VOLCANIC_STONEFISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/volcanic_stonefish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/volcanic_stonefish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/volcanic_stonefish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/volcanic_stonefish_diamond"
+			}
+		}
+	},
+	"Vanille": {
+		"id": "VANILLE",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/vanille_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/vanille_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/vanille_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/vanille_diamond"
+			}
+		}
+	},
+	"Skeleton Fish": {
+		"id": "SKELETON_FISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/skeleton_fish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/skeleton_fish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/skeleton_fish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/skeleton_fish_diamond"
+			}
+		}
+	},
+	"Moldfin": {
+		"id": "MOLDFIN",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/moldfin_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/moldfin_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/moldfin_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/moldfin_diamond"
+			}
+		}
+	},
+	"Soul Fish": {
+		"id": "SOUL_FISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/soul_fish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/soul_fish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/soul_fish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/soul_fish_diamond"
+			}
+		}
+	},
+	"Karate Fish": {
+		"id": "KARATE_FISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/karate_fish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/karate_fish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/karate_fish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/karate_fish_diamond"
+			}
+		}
+	},
+	"Golden Fish": {
+		"id": "GOLDEN_FISH",
+		"tiers": {
+			"BRONZE": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/golden_fish_bronze"
+			},
+			"SILVER": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/golden_fish_silver"
+			},
+			"GOLD": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/golden_fish_gold"
+			},
+			"DIAMOND": {
+				"item": "minecraft:tropical_fish",
+				"model": "hypixel_skyblock:item/fishing/trophy/lava/golden_fish_diamond"
+			}
+		}
+	}
+}

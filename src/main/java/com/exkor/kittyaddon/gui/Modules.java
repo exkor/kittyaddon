@@ -59,6 +59,8 @@ public final class Modules {
 					v -> { cfg().bossHighlight = v; cfg().minibossHighlight = v; }, List.of(
 							new Setting.Bool("Boss", "Outline your own boss", () -> cfg().bossHighlight, v -> cfg().bossHighlight = v),
 							new Setting.Bool("Minibosses", "Outline slayer minibosses", () -> cfg().minibossHighlight, v -> cfg().minibossHighlight = v))),
+			new Module("BossHelper", Category.SLAYER, "Voidgloom beacons/heads/hits, Blaze attunement + dagger, Rift twinclaws/steak/ichor",
+					() -> cfg().bossHelper, v -> cfg().bossHelper = v, List.of()),
 			new Module("RngMeter", Category.SLAYER, "Progress toward your selected slayer RNG meter drop",
 					() -> cfg().rngMeterHud, v -> cfg().rngMeterHud = v, List.of(
 							new Setting.Bool("CaseOpening", "Case opening when the meter pays out", () -> cfg().rngCase, v -> cfg().rngCase = v))),
@@ -67,6 +69,9 @@ public final class Modules {
 					() -> cfg().seaCreatureAlerts, v -> cfg().seaCreatureAlerts = v, List.of(
 							new Setting.Bool("MythicOnly", "Only Mythic creatures like Lord Jawbus and Thunder",
 									() -> cfg().mythicOnly, v -> cfg().mythicOnly = v))),
+
+			new Module("TrophyFish", Category.FISHING, "Animation for Gold and Diamond trophy fish, collection and pity (/kittyaddon trophy)",
+					() -> cfg().trophyAlerts, v -> cfg().trophyAlerts = v, List.of()),
 
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),
