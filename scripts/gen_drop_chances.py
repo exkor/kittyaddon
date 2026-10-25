@@ -137,14 +137,50 @@ def display_names(item):
     return [book, f"Enchanted Book ({book})"]
 
 
+# 1.8 item ids with damage values that were split into separate items ("the flattening")
+LEGACY_ITEMS = {
+    "skull": ["skeleton_skull", "wither_skeleton_skull", "zombie_head", "player_head", "creeper_head", "dragon_head"],
+    "dye": ["ink_sac", "red_dye", "green_dye", "cocoa_beans", "lapis_lazuli", "purple_dye", "cyan_dye",
+            "light_gray_dye", "gray_dye", "pink_dye", "lime_dye", "yellow_dye", "light_blue_dye", "magenta_dye",
+            "orange_dye", "bone_meal"],
+    "red_flower": ["poppy", "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip", "white_tulip",
+                   "pink_tulip", "oxeye_daisy"],
+    "double_plant": ["sunflower", "lilac", "tall_grass", "large_fern", "rose_bush", "peony"],
+}
+LEATHER_COLOR = re.compile(r"\bcolor:(\d+)")
+LEGACY_RENAMES = {"yellow_flower": "dandelion", "deadbush": "dead_bush", "fireworks": "firework_rocket",
+                  "speckled_melon": "glistering_melon_slice", "reeds": "sugar_cane", "melon": "melon_slice",
+                  "web": "cobweb", "golden_rail": "powered_rail", "boat": "oak_boat", "snow_ball": "snowball"}
+
+
+def legacy_item(item):
+    """The item's own base item (e.g. Dark Claymore is a stone sword), translated from 1.8 ids to modern ones."""
+    name = item.get("itemid", "minecraft:paper").removeprefix("minecraft:")
+    damage = item.get("damage") or 0
+    if name in LEGACY_ITEMS:
+        variants = LEGACY_ITEMS[name]
+        name = variants[damage] if 0 <= damage < len(variants) else variants[0]
+    return "minecraft:" + LEGACY_RENAMES.get(name, name)
+
+
 def visuals(item):
+    """How to draw the item: "item" is a vanilla item to show, "model" is Hypixel's own item model (from their
+    server resource pack) when the item has one, used in game when that pack is loaded."""
     nbt = item.get("nbttag", "")
     model = ITEM_MODEL.search(nbt)
     texture = TEXTURE.search(nbt)
     # "id" is the SkyBlock item id, used to look up live prices in game
-    result = {"id": item.get("internalname", ""), "item": model.group(1) if model else "minecraft:paper"}
+    result = {"id": item.get("internalname", "")}
+    if model and not model.group(1).startswith("minecraft:"):
+        result["item"] = legacy_item(item)
+        result["model"] = model.group(1)
+    else:
+        result["item"] = model.group(1) if model else legacy_item(item)
     if texture and result["item"] == "minecraft:player_head":
         result["texture"] = texture.group(1)
+    color = LEATHER_COLOR.search(nbt)
+    if color and result["item"].startswith("minecraft:leather_"):
+        result["color"] = int(color.group(1))
     return result
 
 

@@ -16,12 +16,14 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import com.mojang.authlib.properties.PropertyMap;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 /**
@@ -37,9 +39,13 @@ public final class DropChances {
 	 * @param meter   lowest Catacombs RNG meter score, or {@code null} if it isn't dungeon chest loot
 	 * @param crop    whether {@code chance} is per crop broken (Rare Crops) rather than per kill
 	 * @param id      SkyBlock item id, for price lookups
+	 * @param item    vanilla item to draw it as
+	 * @param model   Hypixel's own item model from their server resource pack, or {@code null}
 	 * @param texture base64 skin texture for custom player heads, or {@code null}
+	 * @param color   dye color for leather armor, or {@code null}
 	 */
-	public record DropInfo(Double chance, Long meter, boolean crop, String id, String item, String texture) {
+	public record DropInfo(Double chance, Long meter, boolean crop, String id, String item, String model, String texture,
+			Integer color) {
 	}
 
 	private DropChances() {
@@ -66,6 +72,14 @@ public final class DropChances {
 		Identifier id = Identifier.tryParse(info.item());
 		Item item = id == null ? Items.NETHER_STAR : BuiltInRegistries.ITEM.getOptional(id).orElse(Items.NETHER_STAR);
 		ItemStack stack = new ItemStack(item);
+		// Hypixel's custom model when their resource pack is loaded (on the server), so it looks like in game
+		Identifier model = info.model() != null ? Identifier.tryParse(info.model()) : null;
+		if (model != null && hasItemModel(model)) {
+			stack.set(DataComponents.ITEM_MODEL, model);
+		}
+		if (info.color() != null) {
+			stack.set(DataComponents.DYED_COLOR, new DyedItemColor(info.color()));
+		}
 		if (info.texture() != null && item == Items.PLAYER_HEAD) {
 			PropertyMap properties = new PropertyMap(ImmutableMultimap.of("textures", new Property("textures", info.texture())));
 			// Stable UUID per texture so the skin cache can reuse it between drops
@@ -73,6 +87,12 @@ public final class DropChances {
 			stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(new GameProfile(uuid, "", properties)));
 		}
 		return stack;
+	}
+
+	/** Whether a resource pack provides this item model definition (assets/ns/items/path.json). */
+	private static boolean hasItemModel(Identifier model) {
+		Identifier definition = Identifier.fromNamespaceAndPath(model.getNamespace(), "items/" + model.getPath() + ".json");
+		return Minecraft.getInstance().getResourceManager().getResource(definition).isPresent();
 	}
 
 	private static Map<String, DropInfo> load() {
@@ -91,7 +111,9 @@ public final class DropChances {
 						drop.has("crop") && drop.get("crop").getAsBoolean(),
 						drop.get("id").getAsString(),
 						drop.get("item").getAsString(),
-						drop.has("texture") ? drop.get("texture").getAsString() : null));
+						drop.has("model") ? drop.get("model").getAsString() : null,
+						drop.has("texture") ? drop.get("texture").getAsString() : null,
+						drop.has("color") ? drop.get("color").getAsInt() : null));
 			}
 			KittyAddon.LOGGER.info("Loaded drop chances for {} items", drops.size());
 		} catch (Exception e) {

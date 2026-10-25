@@ -7,25 +7,29 @@
 	"Adaptive Belt": {
 		"chance": 4.839,
 		"id": "ADAPTIVE_BELT",
-		"item": "hypixel_skyblock:item/island_relevant/dungeons/adaptive_belt",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/dungeons/adaptive_belt",
 		"meter": 6199
 	},
 	"Adaptive Blade": {
 		"chance": 3.226,
 		"id": "STONE_BLADE",
-		"item": "hypixel_skyblock:item/uncategorized/adaptive_blade",
+		"item": "minecraft:stone_sword",
+		"model": "hypixel_skyblock:item/uncategorized/adaptive_blade",
 		"meter": 9300
 	},
 	"Adaptive Boots": {
 		"chance": 5.08,
 		"id": "ADAPTIVE_BOOTS",
 		"item": "minecraft:leather_boots",
+		"color": 12565682,
 		"meter": 11850
 	},
 	"Adaptive Chestplate": {
 		"chance": 1.3,
 		"id": "ADAPTIVE_CHESTPLATE",
 		"item": "minecraft:leather_chestplate",
+		"color": 12565682,
 		"meter": 23700
 	},
 	"Adaptive Helmet": {
@@ -39,6 +43,7 @@
 		"chance": 2.39,
 		"id": "ADAPTIVE_LEGGINGS",
 		"item": "minecraft:leather_leggings",
+		"color": 12565682,
 		"meter": 23700
 	},
 	"Agarimoo Tongue": {
@@ -70,7 +75,8 @@
 	"Alligator Skin": {
 		"chance": 100.0,
 		"id": "ALLIGATOR_SKIN",
-		"item": "hypixel_skyblock:item/fishing/misc/alligator_skin"
+		"item": "minecraft:green_dye",
+		"model": "hypixel_skyblock:item/fishing/misc/alligator_skin"
 	},
 	"Ancient Claw": {
 		"chance": 100.0,
@@ -80,7 +86,8 @@
 	"Ancient Rose": {
 		"chance": 4.0,
 		"id": "GOLEM_POPPY",
-		"item": "hypixel_skyblock:item/uncategorized/ancient_rose"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/ancient_rose"
 	},
 	"Angler VI": {
 		"chance": 2.0,
@@ -107,42 +114,50 @@
 	"Arachne Fragment": {
 		"chance": 100.0,
 		"id": "ARACHNE_FRAGMENT",
-		"item": "hypixel_skyblock:item/combat_1/arachne_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachne_fragment"
 	},
 	"Arachne's Belt": {
 		"chance": 2.5,
 		"id": "ARACHNE_BELT",
-		"item": "hypixel_skyblock:item/combat_1/arachne_belt"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachne_belt"
 	},
 	"Arachne's Boots": {
 		"chance": 25.0,
 		"id": "ARACHNE_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 9109504
 	},
 	"Arachne's Calling": {
 		"chance": 100.0,
 		"id": "ARACHNE_KEEPER_FRAGMENT",
-		"item": "hypixel_skyblock:item/combat_1/arachnes_calling"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachnes_calling"
 	},
 	"Arachne's Chestplate": {
 		"chance": 25.0,
 		"id": "ARACHNE_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 9109504
 	},
 	"Arachne's Cloak": {
 		"chance": 2.5,
 		"id": "ARACHNE_CLOAK",
-		"item": "hypixel_skyblock:item/combat_1/arachne_cloak"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachne_cloak"
 	},
 	"Arachne's Fang": {
 		"chance": 10.0,
 		"id": "ARACHNE_FANG",
-		"item": "hypixel_skyblock:item/combat_1/arachnes_fang"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachnes_fang"
 	},
 	"Arachne's Gloves": {
 		"chance": 2.5,
 		"id": "ARACHNE_GLOVES",
-		"item": "hypixel_skyblock:item/combat_1/arachne_gloves"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachne_gloves"
 	},
 	"Arachne's Helmet": {
 		"chance": 25.0,
@@ -153,17 +168,20 @@
 	"Arachne's Leggings": {
 		"chance": 25.0,
 		"id": "ARACHNE_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 9109504
 	},
 	"Arachne's Necklace": {
 		"chance": 2.5,
 		"id": "ARACHNE_NECKLACE",
-		"item": "hypixel_skyblock:item/combat_1/arachne_necklace"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/arachne_necklace"
 	},
 	"Arack": {
 		"chance": 25.0,
 		"id": "ARACK",
-		"item": "hypixel_skyblock:item/combat_1/arack"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/combat_1/arack"
 	},
 	"Arcane VI": {
 		"chance": 0.1,
@@ -185,7 +203,8 @@
 	"Aspect of the Dragons": {
 		"chance": 3.0,
 		"id": "ASPECT_OF_THE_DRAGON",
-		"item": "hypixel_skyblock:item/uncategorized/aspect_of_the_dragon"
+		"item": "minecraft:diamond_sword",
+		"model": "hypixel_skyblock:item/uncategorized/aspect_of_the_dragon"
 	},
 	"Atmospheric Filter": {
 		"chance": 0.25,
@@ -215,7 +234,8 @@
 	"Balloon Snake": {
 		"chance": 3.774,
 		"id": "BALLOON_SNAKE",
-		"item": "hypixel_skyblock:item/island_relevant/dungeons/balloon_snake",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/dungeons/balloon_snake",
 		"meter": 7950
 	},
 	"Bambuleaf Shard": {
@@ -269,12 +289,14 @@
 	"Beady Eyes": {
 		"chance": 1.5,
 		"id": "BEADY_EYES",
-		"item": "hypixel_skyblock:item/reforge_stones/beady_eyes"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/beady_eyes"
 	},
 	"Beating Heart": {
 		"chance": 0.2,
 		"id": "BEATING_HEART",
-		"item": "hypixel_skyblock:item/power_stones/beating_heart"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/beating_heart"
 	},
 	"Beeheemoth Shard": {
 		"chance": 100.0,
@@ -291,12 +313,14 @@
 	"Behemoth Pot of Honeycomb": {
 		"chance": 1.0,
 		"id": "BEHEMOTH_POT_OF_HONEYCOMB",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_behemoth"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_behemoth"
 	},
 	"Bezos": {
 		"chance": 10.0,
 		"id": "BEZOS",
-		"item": "hypixel_skyblock:item/uncategorized/bezos"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/bezos"
 	},
 	"Birch Log": {
 		"chance": 15.0,
@@ -312,7 +336,8 @@
 	"Blade of the Volcano": {
 		"chance": 5.0,
 		"id": "BLADE_OF_THE_VOLCANO",
-		"item": "hypixel_skyblock:item/uncategorized/blade_of_the_volcano"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/blade_of_the_volcano"
 	},
 	"Blast o' Lantern": {
 		"chance": 100.0,
@@ -323,7 +348,8 @@
 	"Blaze Ashes": {
 		"chance": 20.0,
 		"id": "BLAZE_ASHES",
-		"item": "hypixel_skyblock:item/uncategorized/blaze_ashes"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/blaze_ashes"
 	},
 	"Blaze Rod": {
 		"chance": 100.0,
@@ -333,17 +359,20 @@
 	"Blaze Rod Distillate": {
 		"chance": 3.933,
 		"id": "BLAZE_ROD_DISTILLATE",
-		"item": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/blaze_rod_distillate"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/blaze_rod_distillate"
 	},
 	"Blazen Sphere": {
 		"chance": 1.0,
 		"id": "BLAZEN_SPHERE",
-		"item": "hypixel_skyblock:item/reforge_stones/blazen_sphere"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/blazen_sphere"
 	},
 	"Blessed Bait": {
 		"chance": 5.5555,
 		"id": "BLESSED_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/blessed_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/blessed_bait"
 	},
 	"Blessing VI": {
 		"chance": 0.1,
@@ -359,7 +388,8 @@
 	"Blue Goblin Egg": {
 		"chance": 4.88,
 		"id": "GOBLIN_EGG_BLUE",
-		"item": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/blue_goblin_egg"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/blue_goblin_egg"
 	},
 	"Blue Jay Shard": {
 		"chance": 100.0,
@@ -376,17 +406,20 @@
 	"Blue Ring": {
 		"chance": 100.0,
 		"id": "BLUE_RING",
-		"item": "hypixel_skyblock:item/fishing/misc/blue_ring"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/blue_ring"
 	},
 	"Blue Shark Tooth": {
 		"chance": 10.0,
 		"id": "BLUE_SHARK_TOOTH",
-		"item": "hypixel_skyblock:item/community_center/mayor/marina/blue_shark_tooth"
+		"item": "minecraft:ghast_tear",
+		"model": "hypixel_skyblock:item/community_center/mayor/marina/blue_shark_tooth"
 	},
 	"Bobbin' Scriptures": {
 		"chance": 1.0,
 		"id": "BOBBIN_SCRIPTURES",
-		"item": "hypixel_skyblock:item/island_relevant/crimson_isle/bobbin_time/bobbin_scriptures"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/crimson_isle/bobbin_time/bobbin_scriptures"
 	},
 	"Bogged Shard": {
 		"chance": 100.0,
@@ -415,7 +448,8 @@
 	"Bonzo's Staff": {
 		"chance": 1.163,
 		"id": "BONZO_STAFF",
-		"item": "hypixel_skyblock:item/island_relevant/dungeons/bonzos_staff",
+		"item": "minecraft:blaze_rod",
+		"model": "hypixel_skyblock:item/island_relevant/dungeons/bonzos_staff",
 		"meter": 25800
 	},
 	"Bookworm's Favorite Book": {
@@ -432,27 +466,32 @@
 	"Bottled Mischief": {
 		"chance": 5.0,
 		"id": "BOTTLED_MISCHIEF",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/bottled_mischief"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/bottled_mischief"
 	},
 	"Bouncy Boots": {
 		"chance": 3.0,
 		"id": "BOUNCY_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 11403055
 	},
 	"Bouncy Chestplate": {
 		"chance": 3.0,
 		"id": "BOUNCY_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 11403055
 	},
 	"Bouncy Helmet": {
 		"chance": 3.0,
 		"id": "BOUNCY_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 11403055
 	},
 	"Bouncy Leggings": {
 		"chance": 3.0,
 		"id": "BOUNCY_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 11403055
 	},
 	"Brain Food": {
 		"chance": 0.5,
@@ -469,7 +508,8 @@
 	"Brimstone Handle": {
 		"chance": 0.5,
 		"id": "BRIMSTONE_HANDLE",
-		"item": "hypixel_skyblock:item/fishing/misc/brimstone_handle"
+		"item": "minecraft:stick",
+		"model": "hypixel_skyblock:item/fishing/misc/brimstone_handle"
 	},
 	"Brineling Shard": {
 		"chance": 100.0,
@@ -480,17 +520,20 @@
 	"Broken Radar": {
 		"chance": 1.0,
 		"id": "BROKEN_RADAR",
-		"item": "hypixel_skyblock:item/fishing/misc/broken_radar"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/broken_radar"
 	},
 	"Bronze Bowl": {
 		"chance": 4.5,
 		"id": "BRONZE_BOWL",
-		"item": "hypixel_skyblock:item/fishing/misc/bronze_bowl"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/bronze_bowl"
 	},
 	"Bubba Blister": {
 		"chance": 10.0,
 		"id": "BUBBA_BLISTER",
-		"item": "hypixel_skyblock:item/power_stones/bubba_blister"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/bubba_blister"
 	},
 	"Bunbun Shard": {
 		"chance": 100.0,
@@ -501,12 +544,14 @@
 	"Bundle of Magma Arrows": {
 		"chance": 8.427,
 		"id": "ARROW_BUNDLE_MAGMA",
-		"item": "hypixel_skyblock:item/slayer/blaze/arrows/bundle_of_magma_arrows"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/arrows/bundle_of_magma_arrows"
 	},
 	"Burning Eye": {
 		"chance": 20.0,
 		"id": "BURNING_EYE",
-		"item": "hypixel_skyblock:item/uncategorized/burning_eye"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/burning_eye"
 	},
 	"Burnt Texts": {
 		"chance": 0.25,
@@ -516,7 +561,8 @@
 	},
 	"Burrowing Spores": {
 		"id": "BURROWING_SPORES",
-		"item": "hypixel_skyblock:item/reforge_stones/burrowing_spores",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/burrowing_spores",
 		"chance": 0.0003,
 		"crop": true
 	},
@@ -558,12 +604,14 @@
 	"Calcified Heart": {
 		"chance": 0.1,
 		"id": "CALCIFIED_HEART",
-		"item": "hypixel_skyblock:item/reforge_stones/calcified_heart"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/calcified_heart"
 	},
 	"Can of Worms": {
 		"chance": 20.0,
 		"id": "CAN_OF_WORMS",
-		"item": "hypixel_skyblock:item/fishing/misc/can_of_worms"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/can_of_worms"
 	},
 	"Cane Knot": {
 		"id": "CANE_KNOT",
@@ -653,7 +701,8 @@
 	"Chirping Stereo": {
 		"chance": 0.5,
 		"id": "CHIRPING_STEREO",
-		"item": "hypixel_skyblock:item/island_relevant/garden/pests/chirping_stereo"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/pests/chirping_stereo"
 	},
 	"Cicada Symphony Vinyl": {
 		"chance": 2.0,
@@ -674,7 +723,8 @@
 	"Clipped Wings": {
 		"chance": 1.0,
 		"id": "CLIPPED_WINGS",
-		"item": "hypixel_skyblock:item/reforge_stones/clipped_wings"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/clipped_wings"
 	},
 	"Coal": {
 		"chance": 100.0,
@@ -705,52 +755,62 @@
 	"Common Foraging Wisdom Booster": {
 		"chance": 0.5,
 		"id": "FORAGING_WISDOM_BOOSTER",
-		"item": "hypixel_skyblock:item/boosters/common/booster_foraging_wisdom"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/boosters/common/booster_foraging_wisdom"
 	},
 	"Common Sweep Booster": {
 		"chance": 1.0,
 		"id": "SWEEP_BOOSTER",
-		"item": "hypixel_skyblock:item/boosters/common/booster_sweep"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/boosters/common/booster_sweep"
 	},
 	"Compact Ooze": {
 		"chance": 100.0,
 		"id": "COMPACT_OOZE",
-		"item": "hypixel_skyblock:item/uncategorized/compact_ooze"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/compact_ooze"
 	},
 	"Compacted Moonflower": {
 		"chance": 0.5,
 		"id": "COMPACTED_MOONFLOWER",
-		"item": "hypixel_skyblock:item/island_relevant/garden/greenhouse/moonflower/compacted_moonflower"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/greenhouse/moonflower/compacted_moonflower"
 	},
 	"Compacted Sunflower": {
 		"chance": 0.5,
 		"id": "COMPACTED_SUNFLOWER",
-		"item": "hypixel_skyblock:item/island_relevant/garden/greenhouse/sunflower/compacted_sunflower"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/greenhouse/sunflower/compacted_sunflower"
 	},
 	"Compacted Wild Rose": {
 		"chance": 0.5,
 		"id": "COMPACTED_WILD_ROSE",
-		"item": "hypixel_skyblock:item/island_relevant/garden/greenhouse/wild_rose/compacted_wild_rose"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/greenhouse/wild_rose/compacted_wild_rose"
 	},
 	"Compost": {
 		"chance": 100.0,
 		"id": "COMPOST",
-		"item": "hypixel_skyblock:item/island_relevant/garden/compost"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/compost"
 	},
 	"Condensed Lily Pad": {
 		"chance": 1.0,
 		"id": "CONDENSED_WATER_LILY",
-		"item": "hypixel_skyblock:item/collections/lily_pad/condensed_lily_pad"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/lily_pad/condensed_lily_pad"
 	},
 	"Conjuring": {
 		"chance": 2.0,
 		"id": "CONJURING_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/conjuring"
+		"item": "minecraft:stone_sword",
+		"model": "hypixel_skyblock:item/uncategorized/conjuring"
 	},
 	"Control Switch": {
 		"chance": 2.0,
 		"id": "CONTROL_SWITCH",
-		"item": "hypixel_skyblock:item/uncategorized/control_switch"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/control_switch"
 	},
 	"Copper Dye": {
 		"chance": 0.2,
@@ -767,7 +827,8 @@
 	"Corleonite": {
 		"chance": 25.0,
 		"id": "CORLEONITE",
-		"item": "hypixel_skyblock:item/uncategorized/corleonite"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/corleonite"
 	},
 	"Cornucopia": {
 		"id": "CORNUCOPIA",
@@ -794,7 +855,8 @@
 	"Crimson Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_CRIMSON",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NDc4ODQzMzE5NSwKICAicHJvZmlsZUlkIiA6ICIxZjEyNTNhYTVkYTQ0ZjU5YWU1YWI1NmFhZjRlNTYxNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RNaUt5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzY3YzQxOTMwZjhmZjBmMmIwNDMwZTE2OWFlNWYzOGU5ODRkZjEyNDQyMTU3MDVjNmYxNzM4NjI4NDQ1NDNlOWQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
 	},
 	"Critical VI": {
 		"chance": 0.82,
@@ -809,7 +871,9 @@
 	},
 	"Cropie": {
 		"id": "CROPIE",
-		"item": "hypixel_skyblock:item/island_relevant/garden/cropie",
+		"item": "minecraft:player_head",
+		"model": "hypixel_skyblock:item/island_relevant/garden/cropie",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY2MjUwMjkyOTIyNCwKICAicHJvZmlsZUlkIiA6ICJjOWRlZTM4MDUzYjg0YzI5YjZlZjA5YjJlMDM5OTc0ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJTQVJfRGVjZW1iZXI1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2RkMDFjYmEyM2VkZTJjZDI4OTUxMDdmMGMwMjU4ZTk3MWQyNDg1NTM4ZmU5NjQ5ZWYyODUzYmQyNmU2MjMyZGMiCiAgICB9CiAgfQp9",
 		"chance": 0.05,
 		"crop": true
 	},
@@ -821,18 +885,21 @@
 	"Crystal Fragment": {
 		"chance": 100.0,
 		"id": "CRYSTAL_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/crystal_fragment"
+		"item": "minecraft:quartz",
+		"model": "hypixel_skyblock:item/uncategorized/crystal_fragment"
 	},
 	"Crystalized Moonlight": {
 		"id": "CRYSTALIZED_MOONLIGHT",
-		"item": "hypixel_skyblock:item/community_center/mayor/finnegan/crystalized_moonlight",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/community_center/mayor/finnegan/crystalized_moonlight",
 		"chance": 0.006,
 		"crop": true
 	},
 	"Cup of Blood": {
 		"chance": 100.0,
 		"id": "CUP_OF_BLOOD",
-		"item": "hypixel_skyblock:item/uncategorized/cup_of_blood"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/cup_of_blood"
 	},
 	"Cyclamen Dye": {
 		"chance": 0.0004,
@@ -848,12 +915,14 @@
 	"Dark Bait": {
 		"chance": 50.0,
 		"id": "DARK_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/dark_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/dark_bait"
 	},
 	"Dark Claymore": {
 		"chance": 0.08,
 		"id": "DARK_CLAYMORE",
-		"item": "hypixel_skyblock:item/uncategorized/dark_claymore",
+		"item": "minecraft:stone_sword",
+		"model": "hypixel_skyblock:item/uncategorized/dark_claymore",
 		"meter": 416820
 	},
 	"Dark Oak Log": {
@@ -864,7 +933,8 @@
 	"Dark Orb": {
 		"chance": 9.231,
 		"id": "DARK_ORB",
-		"item": "hypixel_skyblock:item/power_stones/dark_orb",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/dark_orb",
 		"meter": 3260
 	},
 	"Dark Purple Dye": {
@@ -886,23 +956,27 @@
 	"Deep Root": {
 		"chance": 4.0,
 		"id": "DEEP_ROOT",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/resources/deep_root"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/resources/deep_root"
 	},
 	"Deep Sea Orb": {
 		"chance": 1.0,
 		"id": "DEEP_SEA_ORB",
-		"item": "hypixel_skyblock:item/reforge_stones/deep_sea_orb"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/deep_sea_orb"
 	},
 	"Deepfries": {
 		"id": "DEEPFRIES",
-		"item": "hypixel_skyblock:item/uncategorized/deepfries",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/deepfries",
 		"chance": 0.006,
 		"crop": true
 	},
 	"Derelict Ashe": {
 		"chance": 100.0,
 		"id": "DERELICT_ASHE",
-		"item": "hypixel_skyblock:item/slayer/blaze/tokens/derelict_ashe"
+		"item": "minecraft:gunpowder",
+		"model": "hypixel_skyblock:item/slayer/blaze/tokens/derelict_ashe"
 	},
 	"Desert Whispers": {
 		"chance": 100.0,
@@ -918,12 +992,14 @@
 	"Diamond Atom": {
 		"chance": 0.2,
 		"id": "DIAMOND_ATOM",
-		"item": "hypixel_skyblock:item/reforge_stones/diamond_atom"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/diamond_atom"
 	},
 	"Diamond Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_DIAMOND",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTY0ZjI1Y2ZmZjc1NGYyODdhOTgzOGQ4ZWZlMDM5OTgwNzNjMjJkZjdhOWQzMDI1YzQyNWUzZWQ3ZmY1MmMyMCJ9fX0="
 	},
 	"Digested Mosquito": {
 		"chance": 0.071,
@@ -933,37 +1009,44 @@
 	"Digested Mushrooms": {
 		"chance": 20.0,
 		"id": "DIGESTED_MUSHROOMS",
-		"item": "hypixel_skyblock:item/uncategorized/digested_mushrooms"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/digested_mushrooms"
 	},
 	"Distant Echo": {
 		"chance": 1.0,
 		"id": "DISTANT_ECHO",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/distant_echo"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/distant_echo"
 	},
 	"Dragon Claw": {
 		"chance": 2.0,
 		"id": "DRAGON_CLAW",
-		"item": "hypixel_skyblock:item/reforge_stones/dragon_claw"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/dragon_claw"
 	},
 	"Dragon Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_DRAGON",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzNmZjQxNmFhOGJlYzE2NjViOTI3MDFmYmU2OGE0ZWZmZmYzZDA2ZWQ5MTQ3NDU0ZmE3NzcxMmRkNjA3OWIzMyJ9fX0K"
 	},
 	"Dragon Horn": {
 		"chance": 30.0,
 		"id": "DRAGON_HORN",
-		"item": "hypixel_skyblock:item/reforge_stones/dragon_horn"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/dragon_horn"
 	},
 	"Dragon Scale": {
 		"chance": 0.1,
 		"id": "DRAGON_SCALE",
-		"item": "hypixel_skyblock:item/reforge_stones/dragon_scale"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/dragon_scale"
 	},
 	"Dreadlord Sword": {
 		"chance": 5.0,
 		"id": "CRYPT_DREADLORD_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/dreadlord_sword"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/dreadlord_sword"
 	},
 	"Dreadwing (Monster)": {
 		"chance": 1.2,
@@ -992,7 +1075,8 @@
 	"Dung": {
 		"chance": 100.0,
 		"id": "DUNG",
-		"item": "hypixel_skyblock:item/island_relevant/garden/pests/dung"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/pests/dung"
 	},
 	"Dung Dye": {
 		"chance": 0.002,
@@ -1104,7 +1188,8 @@
 	"Earthen Blade": {
 		"chance": 1.0,
 		"id": "EARTH_SHARD",
-		"item": "hypixel_skyblock:item/uncategorized/earth_shard"
+		"item": "minecraft:stone_sword",
+		"model": "hypixel_skyblock:item/uncategorized/earth_shard"
 	},
 	"Earthworm Ensemble Vinyl": {
 		"chance": 2.0,
@@ -1130,7 +1215,8 @@
 	"Electron Transmitter": {
 		"chance": 2.0,
 		"id": "ELECTRON_TRANSMITTER",
-		"item": "hypixel_skyblock:item/uncategorized/electron_transmitter"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/electron_transmitter"
 	},
 	"Ember Shard": {
 		"chance": 100.0,
@@ -1147,7 +1233,8 @@
 	"Emperor's Skull": {
 		"chance": 20.0,
 		"id": "DIVER_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/emperors_skull"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/emperors_skull"
 	},
 	"Enchanted Ancient Claw": {
 		"chance": 50.0,
@@ -1610,7 +1697,8 @@
 	"Enchanted Glacite": {
 		"chance": 100.0,
 		"id": "ENCHANTED_GLACITE",
-		"item": "hypixel_skyblock:item/glacite/glacite/glacite"
+		"item": "minecraft:packed_ice",
+		"model": "hypixel_skyblock:item/glacite/glacite/glacite"
 	},
 	"Enchanted Glowstone": {
 		"chance": 0.5,
@@ -1705,7 +1793,8 @@
 	"Enchanted Mithril": {
 		"chance": 20.0,
 		"id": "ENCHANTED_MITHRIL",
-		"item": "hypixel_skyblock:item/uncategorized/mithril"
+		"item": "minecraft:prismarine_crystals",
+		"model": "hypixel_skyblock:item/uncategorized/mithril"
 	},
 	"Enchanted Moonflower": {
 		"chance": 100.0,
@@ -1805,12 +1894,14 @@
 	"Enchanted Ruby Veilshroom": {
 		"chance": 100.0,
 		"id": "ENCHANTED_RUBY_VEILSHROOM",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom"
 	},
 	"Enchanted Sea Lumies": {
 		"chance": 100.0,
 		"id": "ENCHANTED_SEA_LUMIES",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/resources/sea_lumies"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/resources/sea_lumies"
 	},
 	"Enchanted Slime Block": {
 		"chance": 0.05,
@@ -1860,12 +1951,14 @@
 	"Enchanted Tungsten": {
 		"chance": 2.98,
 		"id": "ENCHANTED_TUNGSTEN",
-		"item": "hypixel_skyblock:item/glacite/tungsten/tungsten"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/tungsten/tungsten"
 	},
 	"Enchanted Umber": {
 		"chance": 2.98,
 		"id": "ENCHANTED_UMBER",
-		"item": "hypixel_skyblock:item/glacite/umber/umber"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/umber/umber"
 	},
 	"Enchanted Wheat": {
 		"chance": 100.0,
@@ -1885,7 +1978,8 @@
 	"End Stone Bow": {
 		"chance": 0.1,
 		"id": "END_STONE_BOW",
-		"item": "hypixel_skyblock:item/island_relevant/combat_3/weapons/end_stone_bow"
+		"item": "minecraft:bow",
+		"model": "hypixel_skyblock:item/island_relevant/combat_3/weapons/end_stone_bow"
 	},
 	"End Stone Idol": {
 		"chance": 0.0141,
@@ -1907,7 +2001,8 @@
 	"Ender Belt": {
 		"chance": 1.0,
 		"id": "ENDER_BELT",
-		"item": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_belt"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_belt"
 	},
 	"Ender Boots": {
 		"chance": 1.0,
@@ -1922,7 +2017,8 @@
 	"Ender Cloak": {
 		"chance": 1.0,
 		"id": "ENDER_CLOAK",
-		"item": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_cloak"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_cloak"
 	},
 	"Ender Dragon": {
 		"chance": 0.05,
@@ -1944,12 +2040,14 @@
 	"Ender Monocle": {
 		"chance": 0.5,
 		"id": "ENDER_MONOCLE",
-		"item": "hypixel_skyblock:item/power_stones/ender_monocle"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/ender_monocle"
 	},
 	"Ender Necklace": {
 		"chance": 0.5,
 		"id": "ENDER_NECKLACE",
-		"item": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_necklace"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_necklace"
 	},
 	"Ender Pearl": {
 		"chance": 100.0,
@@ -2000,37 +2098,44 @@
 	"FTX 3070": {
 		"chance": 2.0,
 		"id": "FTX_3070",
-		"item": "hypixel_skyblock:item/uncategorized/ftx_3070"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/ftx_3070"
 	},
 	"Fairy's Fedora": {
 		"chance": 5.0,
 		"id": "FAIRY_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 16724889
 	},
 	"Fairy's Galoshes": {
 		"chance": 5.0,
 		"id": "FAIRY_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 16764133
 	},
 	"Fairy's Polo": {
 		"chance": 5.0,
 		"id": "FAIRY_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 16737970
 	},
 	"Fairy's Trousers": {
 		"chance": 5.0,
 		"id": "FAIRY_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 16751052
 	},
 	"Family-Sized Pot of Honeycomb": {
 		"chance": 25.0,
 		"id": "FAMILY_SIZED_POT_OF_HONEYCOMB",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_family_sized"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_family_sized"
 	},
 	"Fang-tastic Chocolate Chip": {
 		"chance": 10.0,
 		"id": "CHOCOLATE_CHIP",
-		"item": "hypixel_skyblock:item/power_stones/chocolate_chip"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/chocolate_chip"
 	},
 	"Farming for Dummies": {
 		"chance": 4.8054,
@@ -2045,7 +2150,8 @@
 	},
 	"Feastfungus": {
 		"id": "FEASTFUNGUS",
-		"item": "hypixel_skyblock:item/uncategorized/feastfungus",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/feastfungus",
 		"chance": 0.006,
 		"crop": true
 	},
@@ -2073,7 +2179,9 @@
 	},
 	"Fermento": {
 		"id": "FERMENTO",
-		"item": "hypixel_skyblock:item/island_relevant/garden/fermento",
+		"item": "minecraft:player_head",
+		"model": "hypixel_skyblock:item/island_relevant/garden/fermento",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY2MjUwMjkxNjU1MiwKICAicHJvZmlsZUlkIiA6ICIwOTZkYWUzZWY1MmU0YWU4ODk3ODY2N2EyOGIwZWFhNCIsCiAgInByb2ZpbGVOYW1lIiA6ICJHd0FiaXlCZ2dnIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NiNDFkYWViNTdkMmFlNjJjNjZlNThlYjZkZWJiMmE3ZDQ0NmUzNDU0MWE3NzEzNTA3MjhjOWRiMTViZWFmYmEiCiAgICB9CiAgfQp9",
 		"chance": 0.007,
 		"crop": true
 	},
@@ -2110,12 +2218,14 @@
 	"Fire Freeze Staff": {
 		"chance": 0.5,
 		"id": "FIRE_FREEZE_STAFF",
-		"item": "hypixel_skyblock:item/uncategorized/fire_freeze_staff"
+		"item": "minecraft:dandelion",
+		"model": "hypixel_skyblock:item/uncategorized/fire_freeze_staff"
 	},
 	"Fire Fury Staff": {
 		"chance": 0.5,
 		"id": "FIRE_FURY_STAFF",
-		"item": "hypixel_skyblock:item/uncategorized/fire_fury_staff"
+		"item": "minecraft:blaze_rod",
+		"model": "hypixel_skyblock:item/uncategorized/fire_fury_staff"
 	},
 	"Fire Protection VI": {
 		"chance": 0.01,
@@ -2125,12 +2235,14 @@
 	"Fire Veil Wand": {
 		"chance": 0.5,
 		"id": "FIRE_VEIL_WAND",
-		"item": "hypixel_skyblock:item/uncategorized/fire_veil_wand"
+		"item": "minecraft:blaze_rod",
+		"model": "hypixel_skyblock:item/uncategorized/fire_veil_wand"
 	},
 	"Fire in a Bottle": {
 		"chance": 1.0,
 		"id": "FIRE_IN_A_BOTTLE",
-		"item": "hypixel_skyblock:item/island_relevant/garden/fire_in_a_bottle"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/fire_in_a_bottle"
 	},
 	"Firefly in the Hole Vinyl": {
 		"chance": 2.0,
@@ -2164,7 +2276,8 @@
 	"Fish Bait": {
 		"chance": 5.5555,
 		"id": "FISH_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/fish_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/fish_bait"
 	},
 	"Fishing Exp Boost": {
 		"chance": 0.5,
@@ -2180,22 +2293,26 @@
 	"Flames": {
 		"chance": 1.0,
 		"id": "FLAMES",
-		"item": "hypixel_skyblock:item/uncategorized/flames"
+		"item": "minecraft:blaze_powder",
+		"model": "hypixel_skyblock:item/uncategorized/flames"
 	},
 	"Flaming Chestplate": {
 		"chance": 2.0,
 		"id": "FLAMING_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 15558162
 	},
 	"Flaming Fist": {
 		"chance": 0.5,
 		"id": "FLAMING_FIST",
-		"item": "hypixel_skyblock:item/uncategorized/flaming_fist"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/flaming_fist"
 	},
 	"Flaming Heart": {
 		"chance": 100.0,
 		"id": "FLAMING_HEART",
-		"item": "hypixel_skyblock:item/uncategorized/flaming_heart"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/flaming_heart"
 	},
 	"Flaming Spider Shard": {
 		"chance": 100.0,
@@ -2206,7 +2323,8 @@
 	"Flaming Sword": {
 		"chance": 1.0,
 		"id": "FLAMING_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/flaming_sword"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/flaming_sword"
 	},
 	"Flare Shard": {
 		"chance": 100.0,
@@ -2227,7 +2345,8 @@
 	"Flint Arrow": {
 		"chance": 100.0,
 		"id": "ARROW",
-		"item": "hypixel_skyblock:item/uncategorized/flint_arrow"
+		"item": "minecraft:arrow",
+		"model": "hypixel_skyblock:item/uncategorized/flint_arrow"
 	},
 	"Flipflopper Shard": {
 		"chance": 100.0,
@@ -2244,7 +2363,8 @@
 	"Fly Swatter": {
 		"chance": 0.214,
 		"id": "FLY_SWATTER",
-		"item": "hypixel_skyblock:item/slayer/spider/fly_swatter"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/spider/fly_swatter"
 	},
 	"Flying Fish": {
 		"chance": 4.0,
@@ -2265,7 +2385,8 @@
 	"Forest Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_FOREST",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMzAzMjM2MTMzOCwKICAicHJvZmlsZUlkIiA6ICJkZGVkNTZlMWVmOGI0MGZlOGFkMTYyOTIwZjdhZWNkYSIsCiAgInByb2ZpbGVOYW1lIiA6ICJEaXNjb3JkQXBwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UwMTllY2UxMjVlYzc5Zjk1MTc4ZTFhZjRkYTJhOGI5ODJkZTcxZWQ0MmMzMWNhYzRiMWQyZjY2NTM1NWRmNWEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
 	},
 	"Forest Whispers": {
 		"chance": 100.0,
@@ -2275,7 +2396,8 @@
 	"Forest's Favor": {
 		"chance": 0.02,
 		"id": "FORESTS_FAVOR",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/forests_favor"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/forests_favor"
 	},
 	"Fossil Dye": {
 		"chance": 0.0002,
@@ -2309,12 +2431,14 @@
 	"Fried Feather": {
 		"chance": 50.0,
 		"id": "FRIED_FEATHER",
-		"item": "hypixel_skyblock:item/fishing/misc/fried_feather"
+		"item": "minecraft:feather",
+		"model": "hypixel_skyblock:item/fishing/misc/fried_feather"
 	},
 	"Frogcoin": {
 		"chance": 5.0,
 		"id": "FROGCOIN",
-		"item": "hypixel_skyblock:item/fishing/misc/frogcoin"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/frogcoin"
 	},
 	"Frostbitten Dye": {
 		"chance": 0.01,
@@ -2342,22 +2466,26 @@
 	"Fun-Sized Pot of Honeycomb": {
 		"chance": 50.0,
 		"id": "FUN_SIZED_POT_OF_HONEYCOMB",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_fun_sized"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_fun_sized"
 	},
 	"Furball": {
 		"chance": 1.62,
 		"id": "FURBALL",
-		"item": "hypixel_skyblock:item/power_stones/furball"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/furball"
 	},
 	"Gabagool Distillate": {
 		"chance": 7.865,
 		"id": "CRUDE_GABAGOOL_DISTILLATE",
-		"item": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/gabagool_distillate"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/gabagool_distillate"
 	},
 	"Gazing Pearl": {
 		"chance": 5.0,
 		"id": "GAZING_PEARL",
-		"item": "hypixel_skyblock:item/uncategorized/gazing_pearl"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/gazing_pearl"
 	},
 	"Ghast Tear": {
 		"chance": 100.0,
@@ -2373,7 +2501,8 @@
 	"Ghostly Boots": {
 		"chance": 0.01,
 		"id": "GHOST_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 8421504
 	},
 	"Ghoul": {
 		"chance": 0.003,
@@ -2390,13 +2519,15 @@
 	"Giant Tooth": {
 		"chance": 1.875,
 		"id": "GIANT_TOOTH",
-		"item": "hypixel_skyblock:item/reforge_stones/giant_tooth",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/giant_tooth",
 		"meter": 16001
 	},
 	"Giant's Sword": {
 		"chance": 0.222,
 		"id": "GIANTS_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/giants_sword",
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/giants_sword",
 		"meter": 135400
 	},
 	"Gift the Fish": {
@@ -2407,7 +2538,8 @@
 	"Gill Membrane": {
 		"chance": 140.0,
 		"id": "GILL_MEMBRANE",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/resources/gill_membrane"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/resources/gill_membrane"
 	},
 	"Gingerbread Man Minion Skin": {
 		"chance": 0.627,
@@ -2418,27 +2550,32 @@
 	"Glacite": {
 		"chance": 100.0,
 		"id": "GLACITE",
-		"item": "hypixel_skyblock:item/glacite/glacite/glacite"
+		"item": "minecraft:packed_ice",
+		"model": "hypixel_skyblock:item/glacite/glacite/glacite"
 	},
 	"Glacite Amalgamation": {
 		"chance": 4.88,
 		"id": "GLACITE_AMALGAMATION",
-		"item": "hypixel_skyblock:item/glacite/glacite/glacite_amalgamation"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/glacite/glacite_amalgamation"
 	},
 	"Glacite Boots": {
 		"chance": 0.5,
 		"id": "GLACITE_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 261368
 	},
 	"Glacite Chestplate": {
 		"chance": 0.5,
 		"id": "GLACITE_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 261368
 	},
 	"Glacite Chunk": {
 		"chance": 0.1,
 		"id": "GLACITE_SHARD",
-		"item": "hypixel_skyblock:item/power_stones/glacite_shard"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/glacite_shard"
 	},
 	"Glacite Helmet": {
 		"chance": 0.5,
@@ -2448,12 +2585,14 @@
 	"Glacite Jewel": {
 		"chance": 4.0,
 		"id": "GLACITE_JEWEL",
-		"item": "hypixel_skyblock:item/uncategorized/glacite_jewel"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/glacite_jewel"
 	},
 	"Glacite Leggings": {
 		"chance": 0.5,
 		"id": "GLACITE_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 261368
 	},
 	"Glacite Powder": {
 		"chance": 100.0,
@@ -2473,7 +2612,8 @@
 	"Glowstone Distillate": {
 		"chance": 3.933,
 		"id": "GLOWSTONE_DUST_DISTILLATE",
-		"item": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/glowstone_distillate"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/glowstone_distillate"
 	},
 	"Glowstone Dust": {
 		"chance": 100.0,
@@ -2483,17 +2623,20 @@
 	"Goblin Boots": {
 		"chance": 0.3,
 		"id": "GOBLIN_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 3649602
 	},
 	"Goblin Chestplate": {
 		"chance": 0.3,
 		"id": "GOBLIN_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 3649602
 	},
 	"Goblin Egg": {
 		"chance": 4.77,
 		"id": "GOBLIN_EGG",
-		"item": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/goblin_egg"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/goblin_egg"
 	},
 	"Goblin Helmet": {
 		"chance": 0.3,
@@ -2504,12 +2647,14 @@
 	"Goblin Leggings": {
 		"chance": 0.3,
 		"id": "GOBLIN_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 3649602
 	},
 	"Gold Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_GOLD",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODgxNjYwNjI2MDc3OWIyM2VkMTVmODdjNTZjOTMyMjQwZGI3NDVmODZmNjgzZDFmNGRlYjgzYTRhMTI1ZmE3YiJ9fX0="
 	},
 	"Gold Ingot": {
 		"chance": 100.0,
@@ -2519,7 +2664,8 @@
 	"Gold Lotus": {
 		"chance": 5.0,
 		"id": "LOTUS_GOLD",
-		"item": "hypixel_skyblock:item/collections/lotus/gold_lotus"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/lotus/gold_lotus"
 	},
 	"Gold Nugget": {
 		"chance": 50.0,
@@ -2529,7 +2675,8 @@
 	"Golden Bait": {
 		"chance": 5.5555,
 		"id": "GOLDEN_BAIT",
-		"item": "hypixel_skyblock:item/uncategorized/golden_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/golden_bait"
 	},
 	"Golden Ghoul Shard": {
 		"chance": 100.0,
@@ -2552,7 +2699,8 @@
 	"Golden Powder": {
 		"chance": 0.05,
 		"id": "GOLDEN_POWDER",
-		"item": "hypixel_skyblock:item/uncategorized/golden_powder"
+		"item": "minecraft:glowstone_dust",
+		"model": "hypixel_skyblock:item/uncategorized/golden_powder"
 	},
 	"Goldolot Shard": {
 		"chance": 100.0,
@@ -2576,7 +2724,8 @@
 	"Great White Shark Tooth": {
 		"chance": 10.0,
 		"id": "GREAT_WHITE_SHARK_TOOTH",
-		"item": "hypixel_skyblock:item/community_center/mayor/marina/great_white_shark_tooth"
+		"item": "minecraft:ghast_tear",
+		"model": "hypixel_skyblock:item/community_center/mayor/marina/great_white_shark_tooth"
 	},
 	"Green Candy": {
 		"chance": 100.0,
@@ -2593,7 +2742,8 @@
 	"Green Goblin Egg": {
 		"chance": 4.17,
 		"id": "GOBLIN_EGG_GREEN",
-		"item": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/green_goblin_egg"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/green_goblin_egg"
 	},
 	"Green Jerry Box": {
 		"chance": 100.0,
@@ -2644,12 +2794,14 @@
 	"Half-Eaten Mushroom": {
 		"chance": 100.0,
 		"id": "HALF_EATEN_MUSHROOM",
-		"item": "hypixel_skyblock:item/fishing/misc/half_eaten_mushroom"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/half_eaten_mushroom"
 	},
 	"Hallowed Skull": {
 		"chance": 100.0,
 		"id": "HALLOWED_SKULL",
-		"item": "hypixel_skyblock:item/uncategorized/hallowed_skull"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/hallowed_skull"
 	},
 	"Hamster Wheel": {
 		"chance": 16.67,
@@ -2675,31 +2827,38 @@
 	"Hazmat Enderman": {
 		"chance": 1.5527,
 		"id": "HAZMAT_ENDERMAN",
-		"item": "hypixel_skyblock:item/power_stones/hazmat_enderman"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/hazmat_enderman"
 	},
 	"Heavy Boots": {
 		"chance": 5.0,
 		"id": "HEAVY_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 16777215
 	},
 	"Heavy Chestplate": {
 		"chance": 5.0,
 		"id": "HEAVY_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 8553090
 	},
 	"Heavy Helmet": {
 		"chance": 5.0,
 		"id": "HEAVY_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 16777215
 	},
 	"Heavy Leggings": {
 		"chance": 5.0,
 		"id": "HEAVY_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 8553090
 	},
 	"Helianthus": {
 		"id": "HELIANTHUS",
-		"item": "hypixel_skyblock:item/island_relevant/garden/helianthus",
+		"item": "minecraft:player_head",
+		"model": "hypixel_skyblock:item/island_relevant/garden/helianthus",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc2MDk4MzE2ODM3NiwKICAicHJvZmlsZUlkIiA6ICI2NmRmYzFmNTRlNTU0ZTZmODJjNTA5ZjM1NTJiYTkwZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJadWFyaWciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTk4YWM5MjI0NDkxYTlkZDQ4MDUzMWJkOTcxNTkxNzI0Y2UyOTkyMWVjOGYxNDE0NjEyNzZmMWJmM2E1OWVkMyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"chance": 0.004,
 		"crop": true
 	},
@@ -2711,7 +2870,8 @@
 	"Helixis": {
 		"chance": 15.0,
 		"id": "HELIXIS",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/logs/helixis"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/logs/helixis"
 	},
 	"Hemovibe": {
 		"chance": 100.0,
@@ -2762,12 +2922,14 @@
 	"Holy Dragon Fragment": {
 		"chance": 100.0,
 		"id": "HOLY_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/holy_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/holy_dragon_fragment"
 	},
 	"Honey Jar": {
 		"chance": 100.0,
 		"id": "HONEY_JAR",
-		"item": "hypixel_skyblock:item/island_relevant/garden/pests/honey_jar"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/pests/honey_jar"
 	},
 	"Honeybuzz Shard": {
 		"chance": 100.0,
@@ -2789,12 +2951,14 @@
 	"Horn of Taurus": {
 		"chance": 100.0,
 		"id": "HORN_OF_TAURUS",
-		"item": "hypixel_skyblock:item/uncategorized/horn_of_taurus"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/horn_of_taurus"
 	},
 	"Hot Bait": {
 		"chance": 5.5555,
 		"id": "HOT_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/hot_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/hot_bait"
 	},
 	"Hot Kuudra Key": {
 		"chance": 6.0,
@@ -2822,12 +2986,14 @@
 	"Hunk of Blue Ice": {
 		"chance": 100.0,
 		"id": "BLUE_ICE_HUNK",
-		"item": "hypixel_skyblock:item/uncategorized/hunk_of_blue_ice"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/hunk_of_blue_ice"
 	},
 	"Hunk of Ice": {
 		"chance": 100.0,
 		"id": "ICE_HUNK",
-		"item": "hypixel_skyblock:item/uncategorized/hunk_of_ice"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/hunk_of_ice"
 	},
 	"Ice": {
 		"chance": 100.0,
@@ -2837,7 +3003,8 @@
 	"Ice Bait": {
 		"chance": 5.5555,
 		"id": "ICE_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/ice_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/ice_bait"
 	},
 	"Ice Cold I": {
 		"chance": 4.88,
@@ -2847,12 +3014,14 @@
 	"Ice Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_ICE",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGRiYTY0MmVmZmZhMTNlYzM3MzBlYWZjNTkxNGFiNjgxMTVjMWY5OTg4MDNmNzQ0NTJlMmUwY2QyNmFmMGI4In19fQ=="
 	},
 	"Ice Spray Wand": {
 		"chance": 0.1,
 		"id": "ICE_SPRAY_WAND",
-		"item": "hypixel_skyblock:item/island_relevant/winter/weapons/ice_spray_wand"
+		"item": "minecraft:stick",
+		"model": "hypixel_skyblock:item/island_relevant/winter/weapons/ice_spray_wand"
 	},
 	"Iceberg Dye": {
 		"chance": 0.002,
@@ -2863,7 +3032,8 @@
 	"Icy Sinker": {
 		"chance": 4.0,
 		"id": "ICY_SINKER",
-		"item": "hypixel_skyblock:item/fishing/rod_part/sinker/icy_sinker"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/rod_part/sinker/icy_sinker"
 	},
 	"Imagine Dragonflies Vinyl": {
 		"chance": 2.0,
@@ -2900,7 +3070,8 @@
 	"Isopod Husk": {
 		"chance": 2.0,
 		"id": "ISOPOD_HUSK",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/isopod_husk"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/isopod_husk"
 	},
 	"Jade Dye": {
 		"chance": 0.0002,
@@ -2911,7 +3082,8 @@
 	"Jelly": {
 		"chance": 100.0,
 		"id": "JELLY",
-		"item": "hypixel_skyblock:item/uncategorized/jelly"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/jelly"
 	},
 	"Jerry I": {
 		"id": "ULTIMATE_JERRY;1",
@@ -2943,12 +3115,14 @@
 	"Jumbo Pot of Honeycomb": {
 		"chance": 10.0,
 		"id": "JUMBO_POT_OF_HONEYCOMB",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_jumbo"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_jumbo"
 	},
 	"Jungle Key": {
 		"chance": 100.0,
 		"id": "JUNGLE_KEY",
-		"item": "hypixel_skyblock:item/uncategorized/jungle_key"
+		"item": "minecraft:tripwire_hook",
+		"model": "hypixel_skyblock:item/uncategorized/jungle_key"
 	},
 	"Jungle Log": {
 		"chance": 100.0,
@@ -2964,12 +3138,14 @@
 	"Kada Lead": {
 		"chance": 20.0,
 		"id": "KADA_LEAD",
-		"item": "hypixel_skyblock:item/uncategorized/kada_lead"
+		"item": "minecraft:lead",
+		"model": "hypixel_skyblock:item/uncategorized/kada_lead"
 	},
 	"Kaleidoscopic Mineral": {
 		"chance": 1.0,
 		"id": "SALMON_OPAL",
-		"item": "hypixel_skyblock:item/reforge_stones/salmon_opal"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/salmon_opal"
 	},
 	"Karma I": {
 		"chance": 0.2,
@@ -2979,7 +3155,8 @@
 	"Kelvin Inverter": {
 		"chance": 2.809,
 		"id": "KELVIN_INVERTER",
-		"item": "hypixel_skyblock:item/slayer/blaze/pets_related/kelvin_inverter"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/kelvin_inverter"
 	},
 	"Krampus Helmet": {
 		"chance": 0.1,
@@ -3081,12 +3258,14 @@
 	"Lapis Armor Boots": {
 		"chance": 1.0,
 		"id": "LAPIS_ARMOR_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 255
 	},
 	"Lapis Armor Chestplate": {
 		"chance": 1.0,
 		"id": "LAPIS_ARMOR_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 255
 	},
 	"Lapis Armor Helmet": {
 		"chance": 1.0,
@@ -3096,12 +3275,14 @@
 	"Lapis Armor Leggings": {
 		"chance": 1.0,
 		"id": "LAPIS_ARMOR_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 255
 	},
 	"Lapis Crystal": {
 		"chance": 1.0,
 		"id": "LAPIS_CRYSTAL",
-		"item": "hypixel_skyblock:item/reforge_stones/lapis_crystal"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/lapis_crystal"
 	},
 	"Lapis Zombie Shard": {
 		"chance": 100.0,
@@ -3116,7 +3297,8 @@
 	"Last Breath": {
 		"chance": 0.308,
 		"id": "LAST_BREATH",
-		"item": "hypixel_skyblock:item/uncategorized/last_breath",
+		"item": "minecraft:bow",
+		"model": "hypixel_skyblock:item/uncategorized/last_breath",
 		"meter": 97800
 	},
 	"Last Stand I": {
@@ -3143,7 +3325,8 @@
 	"Leather Cloth": {
 		"chance": 100.0,
 		"id": "LEATHER_CLOTH",
-		"item": "hypixel_skyblock:item/uncategorized/leather_cloth"
+		"item": "minecraft:leather",
+		"model": "hypixel_skyblock:item/uncategorized/leather_cloth"
 	},
 	"Leech Supreme Fragment": {
 		"chance": 100.0,
@@ -3185,7 +3368,8 @@
 	"Livid Dagger": {
 		"chance": 1.231,
 		"id": "LIVID_DAGGER",
-		"item": "hypixel_skyblock:item/uncategorized/livid_dagger",
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/livid_dagger",
 		"meter": 24450
 	},
 	"Livid Dye": {
@@ -3203,7 +3387,8 @@
 	"Locust Larva": {
 		"chance": 2.0,
 		"id": "LOCUST_LARVA",
-		"item": "hypixel_skyblock:item/community_center/mayor/finnegan/locust_larva"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/community_center/mayor/finnegan/locust_larva"
 	},
 	"Looting IV": {
 		"chance": 1.003,
@@ -3219,7 +3404,7 @@
 	"Lost Bottle of Jyrre": {
 		"chance": 1.504,
 		"id": "BOTTLE_OF_JYRRE",
-		"item": "minecraft:paper"
+		"item": "minecraft:potion"
 	},
 	"Lotum Shard": {
 		"chance": 100.0,
@@ -3230,7 +3415,8 @@
 	"Lotus": {
 		"chance": 100.0,
 		"id": "LOTUS",
-		"item": "hypixel_skyblock:item/collections/lotus/lotus"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/lotus/lotus"
 	},
 	"Lotusfish Shard": {
 		"chance": 100.0,
@@ -3262,7 +3448,8 @@
 	"Lumino Fiber": {
 		"chance": 100.0,
 		"id": "LUMINO_FIBER",
-		"item": "hypixel_skyblock:item/uncategorized/lumino_fiber"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/lumino_fiber"
 	},
 	"Lumisquid Shard": {
 		"chance": 100.0,
@@ -3273,7 +3460,8 @@
 	"Lump of Magma": {
 		"chance": 100.0,
 		"id": "LUMP_OF_MAGMA",
-		"item": "hypixel_skyblock:item/uncategorized/lump_of_magma"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/lump_of_magma"
 	},
 	"Lure VI": {
 		"chance": 2.0,
@@ -3283,22 +3471,26 @@
 	"Luxurious Spool": {
 		"chance": 100.0,
 		"id": "LUXURIOUS_SPOOL",
-		"item": "hypixel_skyblock:item/power_stones/luxurious_spool"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/luxurious_spool"
 	},
 	"Machine Gun Shortbow": {
 		"chance": 5.0,
 		"id": "MACHINE_GUN_BOW",
-		"item": "hypixel_skyblock:item/uncategorized/machine_gun_shortbow"
+		"item": "minecraft:bow",
+		"model": "hypixel_skyblock:item/uncategorized/machine_gun_shortbow"
 	},
 	"Magma Chunk": {
 		"chance": 25.0,
 		"id": "MAGMA_CHUNK",
-		"item": "hypixel_skyblock:item/uncategorized/magma_chunk"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/magma_chunk"
 	},
 	"Magma Core": {
 		"chance": 0.5,
 		"id": "MAGMA_CORE",
-		"item": "hypixel_skyblock:item/uncategorized/magma_core"
+		"item": "minecraft:magma_cream",
+		"model": "hypixel_skyblock:item/uncategorized/magma_core"
 	},
 	"Magma Cream": {
 		"chance": 100.0,
@@ -3308,7 +3500,8 @@
 	"Magma Cream Distillate": {
 		"chance": 3.933,
 		"id": "MAGMA_CREAM_DISTILLATE",
-		"item": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/magma_cream_distillate"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/magma_cream_distillate"
 	},
 	"Magma Cube": {
 		"chance": 1.5,
@@ -3319,7 +3512,8 @@
 	"Magma Lord Fragment": {
 		"chance": 100.0,
 		"id": "MAGMA_LORD_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/magma_lord_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/magma_lord_fragment"
 	},
 	"Magma Slug Shard": {
 		"chance": 100.0,
@@ -3330,17 +3524,20 @@
 	"Magma Urchin": {
 		"chance": 2.0,
 		"id": "MAGMA_URCHIN",
-		"item": "hypixel_skyblock:item/power_stones/magma_urchin"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/magma_urchin"
 	},
 	"Magmafish": {
 		"chance": 100.0,
 		"id": "MAGMA_FISH",
-		"item": "hypixel_skyblock:item/fishing/trophy/lava/magmafish_bronze"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/trophy/lava/magmafish_bronze"
 	},
 	"Magmag": {
 		"chance": 10.0,
 		"id": "MAGMAG",
-		"item": "hypixel_skyblock:item/uncategorized/magmag"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/magmag"
 	},
 	"Magmarizer VI": {
 		"chance": 0.05,
@@ -3366,7 +3563,8 @@
 	"Mangcore": {
 		"chance": 15.0,
 		"id": "MANGCORE",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/logs/stacked/mangcore"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/logs/stacked/mangcore"
 	},
 	"Mango Dye": {
 		"chance": 0.001,
@@ -3388,7 +3586,8 @@
 	"Mantid Claw": {
 		"chance": 1.0,
 		"id": "MANTID_CLAW",
-		"item": "hypixel_skyblock:item/reforge_stones/mantid_claw"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/mantid_claw"
 	},
 	"Master Skull - Tier 1": {
 		"chance": 3.488,
@@ -3428,7 +3627,8 @@
 	"Match-Sticks": {
 		"chance": 100.0,
 		"id": "MATCH_STICKS",
-		"item": "hypixel_skyblock:item/uncategorized/match_sticks"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/match_sticks"
 	},
 	"Matcha Dye": {
 		"chance": 0.0004,
@@ -3452,7 +3652,8 @@
 	"McGrubber's Burger": {
 		"chance": 1.22,
 		"id": "MCGRUBBER_BURGER",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDMzZGRiOTJjYjZiM2E3OTI4MGI4YmRjZWQ4OTc2YWVhYjEzYTRiZmZlYWVmMmQ0NmQ4MjhiZDkxZGVlMGYzZSJ9fX0="
 	},
 	"Megalodon": {
 		"chance": 1.0,
@@ -3469,7 +3670,8 @@
 	"Midas Jewel": {
 		"chance": 1.0,
 		"id": "MIDAS_JEWEL",
-		"item": "hypixel_skyblock:item/reforge_stones/midas_jewel"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/midas_jewel"
 	},
 	"Midnight Dye": {
 		"chance": 0.002,
@@ -3480,12 +3682,14 @@
 	"Millennia-Old Blaze Ashes": {
 		"chance": 4.5,
 		"id": "MILLENIA_OLD_BLAZE_ASHES",
-		"item": "hypixel_skyblock:item/slayer/blaze/millenia_old_blaze_ashes"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/millenia_old_blaze_ashes"
 	},
 	"Mimic Fragment": {
 		"chance": 100.0,
 		"id": "MIMIC_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/mimic_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/mimic_fragment"
 	},
 	"Mimic Shard": {
 		"chance": 100.0,
@@ -3521,7 +3725,8 @@
 	"Minnow Bait": {
 		"chance": 5.5555,
 		"id": "MINNOW_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/minnow_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/minnow_bait"
 	},
 	"Minos Relic": {
 		"chance": 0.03,
@@ -3537,12 +3742,14 @@
 	"Mite Gel": {
 		"chance": 100.0,
 		"id": "MITE_GEL",
-		"item": "hypixel_skyblock:item/island_relevant/combat_3/mite_gel"
+		"item": "minecraft:purple_dye",
+		"model": "hypixel_skyblock:item/island_relevant/combat_3/mite_gel"
 	},
 	"Mithril": {
 		"chance": 100.0,
 		"id": "MITHRIL_ORE",
-		"item": "hypixel_skyblock:item/uncategorized/mithril"
+		"item": "minecraft:prismarine_crystals",
+		"model": "hypixel_skyblock:item/uncategorized/mithril"
 	},
 	"Mithril Powder": {
 		"chance": 100.0,
@@ -3564,17 +3771,20 @@
 	"Molten Cube": {
 		"chance": 0.5,
 		"id": "MOLTEN_CUBE",
-		"item": "hypixel_skyblock:item/reforge_stones/molten_cube"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/molten_cube"
 	},
 	"Moogma Leggings": {
 		"chance": 2.0,
 		"id": "MOOGMA_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 13511724
 	},
 	"Moogma Pelt": {
 		"chance": 100.0,
 		"id": "MOOGMA_PELT",
-		"item": "hypixel_skyblock:item/uncategorized/moogma_pelt"
+		"item": "minecraft:leather",
+		"model": "hypixel_skyblock:item/uncategorized/moogma_pelt"
 	},
 	"Mossybit Shard": {
 		"chance": 100.0,
@@ -3607,12 +3817,14 @@
 	"Mutant Nether Wart": {
 		"chance": 0.5,
 		"id": "MUTANT_NETHER_STALK",
-		"item": "hypixel_skyblock:item/uncategorized/mutant_nether_wart"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/mutant_nether_wart"
 	},
 	"Mutated Blaze Ashes": {
 		"chance": 20.0,
 		"id": "MUTATED_BLAZE_ASHES",
-		"item": "hypixel_skyblock:item/uncategorized/mutated_blaze_ashes"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/mutated_blaze_ashes"
 	},
 	"Muted Bark": {
 		"chance": 100.0,
@@ -3636,12 +3848,14 @@
 		"chance": 2.25,
 		"id": "NECROMANCER_LORD_BOOTS",
 		"item": "minecraft:leather_boots",
+		"color": 4195154,
 		"meter": 13334
 	},
 	"Necromancer Lord Chestplate": {
 		"chance": 0.3,
 		"id": "NECROMANCER_LORD_CHESTPLATE",
 		"item": "minecraft:leather_chestplate",
+		"color": 0,
 		"meter": 100012
 	},
 	"Necromancer Lord Helmet": {
@@ -3655,17 +3869,20 @@
 		"chance": 1.125,
 		"id": "NECROMANCER_LORD_LEGGINGS",
 		"item": "minecraft:leather_leggings",
+		"color": 3604807,
 		"meter": 26669
 	},
 	"Necromancer Sword": {
 		"chance": 0.75,
 		"id": "NECROMANCER_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/necromancers_sword",
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/necromancers_sword",
 		"meter": 40005
 	},
 	"Necromancer's Brooch": {
 		"id": "NECROMANCER_BROOCH",
-		"item": "hypixel_skyblock:item/reforge_stones/necromancer_brooch",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/necromancer_brooch",
 		"meter": 2580
 	},
 	"Necron Dye": {
@@ -3700,7 +3917,8 @@
 	"Nether Wart Distillate": {
 		"chance": 3.933,
 		"id": "NETHER_STALK_DISTILLATE",
-		"item": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/nether_wart_distillate"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/nether_wart_distillate"
 	},
 	"Netherrack-Looking Sunshade": {
 		"chance": 1.0,
@@ -3726,12 +3944,14 @@
 	"Null Atom": {
 		"chance": 4.9404,
 		"id": "NULL_ATOM",
-		"item": "hypixel_skyblock:item/slayer/enderman/crafts/null_atom"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/enderman/crafts/null_atom"
 	},
 	"Null Sphere": {
 		"chance": 100.0,
 		"id": "NULL_SPHERE",
-		"item": "hypixel_skyblock:item/slayer/enderman/null_sphere"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/enderman/null_sphere"
 	},
 	"Nullified Metal": {
 		"chance": 100.0,
@@ -3741,7 +3961,8 @@
 	"Nurse Shark Tooth": {
 		"chance": 10.0,
 		"id": "NURSE_SHARK_TOOTH",
-		"item": "hypixel_skyblock:item/community_center/mayor/marina/nurse_shark_tooth"
+		"item": "minecraft:ghast_tear",
+		"model": "hypixel_skyblock:item/community_center/mayor/marina/nurse_shark_tooth"
 	},
 	"Nutcracker": {
 		"chance": 0.501,
@@ -3768,7 +3989,8 @@
 	"Obsidian Chestplate": {
 		"chance": 0.1,
 		"id": "OBSIDIAN_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 0
 	},
 	"Obsidian Defender Shard": {
 		"chance": 100.0,
@@ -3784,17 +4006,20 @@
 	"Old Dragon Boots": {
 		"chance": 30.0,
 		"id": "OLD_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 15787690
 	},
 	"Old Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "OLD_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 15787690
 	},
 	"Old Dragon Fragment": {
 		"chance": 100.0,
 		"id": "OLD_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/old_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/old_dragon_fragment"
 	},
 	"Old Dragon Helmet": {
 		"chance": 30.0,
@@ -3805,7 +4030,8 @@
 	"Old Dragon Leggings": {
 		"chance": 30.0,
 		"id": "OLD_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 15787690
 	},
 	"One For All I": {
 		"chance": 1.0,
@@ -3816,17 +4042,20 @@
 	"Opal Crystal": {
 		"chance": 3.66,
 		"id": "OPAL_CRYSTAL",
-		"item": "hypixel_skyblock:item/glacite/crystal/opal_crystal"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/crystal/opal_crystal"
 	},
 	"Orb of Energy": {
 		"chance": 100.0,
 		"id": "ORB_OF_ENERGY",
-		"item": "hypixel_skyblock:item/uncategorized/orb_of_energy"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/orb_of_energy"
 	},
 	"Overflowing Trash Can": {
 		"chance": 0.5,
 		"id": "OVERFLOWING_TRASH_CAN",
-		"item": "hypixel_skyblock:item/reforge_stones/overflowing_trash_can"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/overflowing_trash_can"
 	},
 	"Overflux Capacitor": {
 		"chance": 0.04,
@@ -3859,17 +4088,20 @@
 	"Party Cloak": {
 		"chance": 0.896,
 		"id": "PARTY_CLOAK",
-		"item": "hypixel_skyblock:item/uncategorized/party_cloak"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/party_cloak"
 	},
 	"Party Gloves": {
 		"chance": 0.896,
 		"id": "PARTY_GLOVES",
-		"item": "hypixel_skyblock:item/uncategorized/party_gloves"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/party_gloves"
 	},
 	"Party Top Hat": {
 		"chance": 0.298,
 		"id": "PARTY_HAT",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 65280
 	},
 	"Party the Fish": {
 		"chance": 0.179,
@@ -3931,17 +4163,20 @@
 	"Pitchin' Koi": {
 		"chance": 0.4,
 		"id": "PITCHIN_KOI",
-		"item": "hypixel_skyblock:item/reforge_stones/pitchin_koi"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/pitchin_koi"
 	},
 	"Plant Matter": {
 		"chance": 100.0,
 		"id": "PLANT_MATTER",
-		"item": "hypixel_skyblock:item/island_relevant/garden/pests/plant_matter"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/pests/plant_matter"
 	},
 	"Plasma": {
 		"chance": 0.1,
 		"id": "PLASMA",
-		"item": "hypixel_skyblock:item/uncategorized/plasma"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/plasma"
 	},
 	"Pocket Espresso Machine": {
 		"chance": 0.3882,
@@ -3952,7 +4187,8 @@
 	"Poison Sample": {
 		"chance": 5.0,
 		"id": "POISON_SAMPLE",
-		"item": "hypixel_skyblock:item/combat_1/poison_sample"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/poison_sample"
 	},
 	"Poisonous Potato": {
 		"chance": 2.0,
@@ -3962,7 +4198,8 @@
 	"Polished Pumpkin": {
 		"chance": 2.0,
 		"id": "POLISHED_PUMPKIN",
-		"item": "hypixel_skyblock:item/uncategorized/polished_pumpkin"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/polished_pumpkin"
 	},
 	"Pollendart Shard": {
 		"chance": 100.0,
@@ -4002,13 +4239,15 @@
 	"Precursor Gear": {
 		"chance": 17.15,
 		"id": "PRECURSOR_GEAR",
-		"item": "hypixel_skyblock:item/reforge_stones/precursor_gear",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/precursor_gear",
 		"meter": 3426
 	},
 	"Premium Flesh": {
 		"chance": 0.2,
 		"id": "PREMIUM_FLESH",
-		"item": "hypixel_skyblock:item/reforge_stones/premium_flesh"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/premium_flesh"
 	},
 	"Present Stack": {
 		"chance": 0.501,
@@ -4050,17 +4289,20 @@
 	"Protector Dragon Boots": {
 		"chance": 30.0,
 		"id": "PROTECTOR_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 10065803
 	},
 	"Protector Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "PROTECTOR_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 10065803
 	},
 	"Protector Dragon Fragment": {
 		"chance": 100.0,
 		"id": "PROTECTOR_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/protector_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/protector_dragon_fragment"
 	},
 	"Protector Dragon Helmet": {
 		"chance": 30.0,
@@ -4071,7 +4313,8 @@
 	"Protector Dragon Leggings": {
 		"chance": 30.0,
 		"id": "PROTECTOR_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 10065803
 	},
 	"Puck Shard": {
 		"chance": 100.0,
@@ -4082,7 +4325,8 @@
 	"Puddle Jumper BRONZE": {
 		"chance": 73.353,
 		"id": "PUDDLE_JUMPER_BRONZE",
-		"item": "hypixel_skyblock:item/fishing/trophy/frog/puddle_jumper_bronze"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/trophy/frog/puddle_jumper_bronze"
 	},
 	"Puff Crux": {
 		"chance": 10.0,
@@ -4121,7 +4365,8 @@
 	"Pyroclastic Scale": {
 		"chance": 100.0,
 		"id": "PYROCLASTIC_SCALE",
-		"item": "hypixel_skyblock:item/uncategorized/pyroclastic_scale"
+		"item": "minecraft:prismarine_shard",
+		"model": "hypixel_skyblock:item/uncategorized/pyroclastic_scale"
 	},
 	"Queen Ant Shard": {
 		"chance": 100.0,
@@ -4178,7 +4423,8 @@
 	"Ragnarock": {
 		"chance": 0.5,
 		"id": "RAGNAROCK_AXE",
-		"item": "hypixel_skyblock:item/events/april_fools/ragnarock"
+		"item": "minecraft:golden_sword",
+		"model": "hypixel_skyblock:item/events/april_fools/ragnarock"
 	},
 	"Rain Slime Shard": {
 		"chance": 100.0,
@@ -4189,12 +4435,14 @@
 	"Rampart Boots": {
 		"chance": 0.2,
 		"id": "RAMPART_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 14626310
 	},
 	"Rampart Chestplate": {
 		"chance": 0.2,
 		"id": "RAMPART_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 14626310
 	},
 	"Rampart Helmet": {
 		"chance": 0.2,
@@ -4205,7 +4453,8 @@
 	"Rampart Leggings": {
 		"chance": 0.2,
 		"id": "RAMPART_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 14626310
 	},
 	"Random Skill XP": {
 		"chance": 19.2215,
@@ -4279,7 +4528,8 @@
 	"Red Goblin Egg": {
 		"chance": 4.17,
 		"id": "GOBLIN_EGG_RED",
-		"item": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/red_goblin_egg"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/red_goblin_egg"
 	},
 	"Red Mushroom": {
 		"chance": 100.0,
@@ -4289,13 +4539,15 @@
 	"Red Nose": {
 		"chance": 4.651,
 		"id": "RED_NOSE",
-		"item": "hypixel_skyblock:item/reforge_stones/red_nose",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/red_nose",
 		"meter": 6450
 	},
 	"Red Scarf": {
 		"chance": 1.613,
 		"id": "RED_SCARF",
-		"item": "hypixel_skyblock:item/reforge_stones/red_scarf",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/red_scarf",
 		"meter": 18600
 	},
 	"Redstone Dust": {
@@ -4306,12 +4558,14 @@
 	"Refined Umber": {
 		"chance": 4.88,
 		"id": "REFINED_UMBER",
-		"item": "hypixel_skyblock:item/glacite/umber/refined_umber"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/umber/refined_umber"
 	},
 	"Reinforced Netting": {
 		"chance": 1.0,
 		"id": "REINFORCED_NETTING",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/reinforced_netting"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/reinforced_netting"
 	},
 	"Reiterate I": {
 		"chance": 1.769,
@@ -4336,7 +4590,8 @@
 	"Rekindled Ember Fragment": {
 		"chance": 100.0,
 		"id": "REKINDLED_EMBER_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/rekindled_ember_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/rekindled_ember_fragment"
 	},
 	"Rend II": {
 		"id": "ULTIMATE_REND;2",
@@ -4346,22 +4601,26 @@
 	"Revenant Catalyst": {
 		"chance": 1.0101,
 		"id": "REVENANT_CATALYST",
-		"item": "hypixel_skyblock:item/slayer/zombie/catalysts/revenant_catalyst"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/zombie/catalysts/revenant_catalyst"
 	},
 	"Revenant Flesh": {
 		"chance": 100.0,
 		"id": "REVENANT_FLESH",
-		"item": "hypixel_skyblock:item/slayer/zombie/revenant_flesh"
+		"item": "minecraft:rotten_flesh",
+		"model": "hypixel_skyblock:item/slayer/zombie/revenant_flesh"
 	},
 	"Revenant Viscera": {
 		"chance": 13.6082,
 		"id": "REVENANT_VISCERA",
-		"item": "hypixel_skyblock:item/slayer/zombie/revenant_viscera"
+		"item": "minecraft:cooked_porkchop",
+		"model": "hypixel_skyblock:item/slayer/zombie/revenant_viscera"
 	},
 	"Robotron Reflector": {
 		"chance": 2.0,
 		"id": "ROBOTRON_REFLECTOR",
-		"item": "hypixel_skyblock:item/uncategorized/robotron_reflector"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/robotron_reflector"
 	},
 	"Rodent Revolution Vinyl": {
 		"chance": 2.0,
@@ -4371,12 +4630,14 @@
 	"Rotten Boots": {
 		"chance": 5.0,
 		"id": "ROTTEN_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 10383363
 	},
 	"Rotten Chestplate": {
 		"chance": 5.0,
 		"id": "ROTTEN_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 97585
 	},
 	"Rotten Flesh": {
 		"chance": 100.0,
@@ -4386,17 +4647,20 @@
 	"Rotten Helmet": {
 		"chance": 5.0,
 		"id": "ROTTEN_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 10383363
 	},
 	"Rotten Leggings": {
 		"chance": 5.0,
 		"id": "ROTTEN_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 97585
 	},
 	"Ruby Veilshroom": {
 		"chance": 100.0,
 		"id": "RUBY_VEILSHROOM",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/resources/ruby_veilshroom"
 	},
 	"Runeblade Talisman": {
 		"chance": 5.0,
@@ -4407,7 +4671,8 @@
 	"Sadan's Brooch": {
 		"chance": 1.5,
 		"id": "SADAN_BROOCH",
-		"item": "hypixel_skyblock:item/reforge_stones/sadan_brooch",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/sadan_brooch",
 		"meter": 20002
 	},
 	"Salmon Shard": {
@@ -4455,12 +4720,14 @@
 	"Scorched Books": {
 		"chance": 2.247,
 		"id": "SCORCHED_BOOKS",
-		"item": "hypixel_skyblock:item/power_stones/scorched_books"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/scorched_books"
 	},
 	"Scorched Crab Stick": {
 		"chance": 100.0,
 		"id": "SCORCHED_CRAB_STICK",
-		"item": "hypixel_skyblock:item/fishing/misc/scorched_crab_stick"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/scorched_crab_stick"
 	},
 	"Scorched Power Crystal": {
 		"chance": 3.226,
@@ -4488,7 +4755,8 @@
 	"Sea Brine": {
 		"chance": 0.5,
 		"id": "SEA_BRINE",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/sea_brine"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/sea_brine"
 	},
 	"Sea Lantern": {
 		"chance": 10.0,
@@ -4498,12 +4766,14 @@
 	"Sea Lumies": {
 		"chance": 100.0,
 		"id": "SEA_LUMIES",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/resources/sea_lumies"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/resources/sea_lumies"
 	},
 	"Seared Escargot": {
 		"chance": 4.0,
 		"id": "SEARED_ESCARGOT",
-		"item": "hypixel_skyblock:item/fishing/misc/seared_escargot"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/seared_escargot"
 	},
 	"Seashine Shard": {
 		"chance": 100.0,
@@ -4552,18 +4822,21 @@
 		"chance": 4.615,
 		"id": "SHADOW_ASSASSIN_BOOTS",
 		"item": "minecraft:leather_boots",
+		"color": 0,
 		"meter": 6520
 	},
 	"Shadow Assassin Chestplate": {
 		"chance": 0.615,
 		"id": "SHADOW_ASSASSIN_CHESTPLATE",
 		"item": "minecraft:leather_chestplate",
+		"color": 0,
 		"meter": 48900
 	},
 	"Shadow Assassin Cloak": {
 		"chance": 1.538,
 		"id": "SHADOW_ASSASSIN_CLOAK",
-		"item": "hypixel_skyblock:item/island_relevant/dungeons/shadow_assassin_cloak",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/dungeons/shadow_assassin_cloak",
 		"meter": 19560
 	},
 	"Shadow Assassin Helmet": {
@@ -4577,6 +4850,7 @@
 		"chance": 1.538,
 		"id": "SHADOW_ASSASSIN_LEGGINGS",
 		"item": "minecraft:leather_leggings",
+		"color": 0,
 		"meter": 19560
 	},
 	"Shadow Crux": {
@@ -4588,7 +4862,8 @@
 	"Shadow Fury": {
 		"chance": 0.308,
 		"id": "SHADOW_FURY",
-		"item": "hypixel_skyblock:item/uncategorized/shadow_fury",
+		"item": "minecraft:diamond_sword",
+		"model": "hypixel_skyblock:item/uncategorized/shadow_fury",
 		"meter": 97800
 	},
 	"Shadow Warp": {
@@ -4600,12 +4875,14 @@
 	"Shark Bait": {
 		"chance": 5.5555,
 		"id": "SHARK_BAIT",
-		"item": "hypixel_skyblock:item/community_center/mayor/marina/shark_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/community_center/mayor/marina/shark_bait"
 	},
 	"Shark Fin": {
 		"chance": 100.0,
 		"id": "SHARK_FIN",
-		"item": "hypixel_skyblock:item/community_center/mayor/marina/shark_fin"
+		"item": "minecraft:prismarine_shard",
+		"model": "hypixel_skyblock:item/community_center/mayor/marina/shark_fin"
 	},
 	"Shattered Locket": {
 		"chance": 0.15,
@@ -4633,7 +4910,8 @@
 	"Shredded Line": {
 		"chance": 1.0,
 		"id": "SHREDDED_LINE",
-		"item": "hypixel_skyblock:item/fishing/rod_part/line/shredded_line"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/rod_part/line/shredded_line"
 	},
 	"Shredded Sinew": {
 		"chance": 0.0544,
@@ -4662,12 +4940,14 @@
 	"Signal Enhancer": {
 		"chance": 1.0,
 		"id": "SIGNAL_ENHANCER",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/signal_enhancer"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/signal_enhancer"
 	},
 	"Silent Death": {
 		"chance": 4.0,
 		"id": "SILENT_DEATH",
-		"item": "hypixel_skyblock:item/uncategorized/silent_death"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/silent_death"
 	},
 	"Silkbreeze Shard": {
 		"chance": 100.0,
@@ -4678,12 +4958,14 @@
 	"Silver Lotus": {
 		"chance": 100.0,
 		"id": "LOTUS_SILVER",
-		"item": "hypixel_skyblock:item/collections/lotus/silver_lotus"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/lotus/silver_lotus"
 	},
 	"Silver Magmafish": {
 		"chance": 100.0,
 		"id": "MAGMA_FISH_SILVER",
-		"item": "hypixel_skyblock:item/fishing/trophy/lava/magmafish_silver"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/trophy/lava/magmafish_silver"
 	},
 	"Sinful Dice": {
 		"chance": 0.4587,
@@ -4694,72 +4976,86 @@
 	"Singed Powder": {
 		"chance": 2.5,
 		"id": "SINGED_POWDER",
-		"item": "hypixel_skyblock:item/fishing/misc/singed_powder"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/singed_powder"
 	},
 	"Skeleton Grunt Boots": {
 		"chance": 5.0,
 		"id": "SKELETON_GRUNT_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 14805812
 	},
 	"Skeleton Grunt Chestplate": {
 		"chance": 5.0,
 		"id": "SKELETON_GRUNT_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 14805812
 	},
 	"Skeleton Grunt Helmet": {
 		"chance": 5.0,
 		"id": "SKELETON_GRUNT_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 14805812
 	},
 	"Skeleton Grunt Leggings": {
 		"chance": 5.0,
 		"id": "SKELETON_GRUNT_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 14805812
 	},
 	"Skeleton Key": {
 		"chance": 0.3,
 		"id": "SKELETON_KEY",
-		"item": "hypixel_skyblock:item/glacite/uncategorized/skeleton_key"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/uncategorized/skeleton_key"
 	},
 	"Skeleton Master Boots": {
 		"chance": 4.0,
 		"id": "SKELETON_MASTER_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 16739083
 	},
 	"Skeleton Master Chestplate": {
 		"chance": 4.0,
 		"id": "SKELETON_MASTER_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 16739083
 	},
 	"Skeleton Master Helmet": {
 		"chance": 4.0,
 		"id": "SKELETON_MASTER_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 16739083
 	},
 	"Skeleton Master Leggings": {
 		"chance": 4.0,
 		"id": "SKELETON_MASTER_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 16739083
 	},
 	"Skeleton Soldier Boots": {
 		"chance": 4.0,
 		"id": "SKELETON_SOLDIER_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 16759819
 	},
 	"Skeleton Soldier Chestplate": {
 		"chance": 4.0,
 		"id": "SKELETON_SOLDIER_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 16759819
 	},
 	"Skeleton Soldier Helmet": {
 		"chance": 4.0,
 		"id": "SKELETON_SOLDIER_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 16759819
 	},
 	"Skeleton Soldier Leggings": {
 		"chance": 4.0,
 		"id": "SKELETON_SOLDIER_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 16759819
 	},
 	"Skeletor Boots": {
 		"chance": 5.0,
@@ -4801,7 +5097,8 @@
 	"Sludge Juice": {
 		"chance": 100.0,
 		"id": "SLUDGE_JUICE",
-		"item": "hypixel_skyblock:item/uncategorized/sludge_juice"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/sludge_juice"
 	},
 	"Slug": {
 		"chance": 0.5,
@@ -4812,7 +5109,8 @@
 	"Slug Boots": {
 		"chance": 2.0,
 		"id": "SLUG_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 2580756
 	},
 	"Smarty Pants I": {
 		"chance": 1.7644,
@@ -4844,7 +5142,8 @@
 	"Sniper Bow": {
 		"chance": 5.0,
 		"id": "SNIPER_BOW",
-		"item": "hypixel_skyblock:item/uncategorized/sniper_bow"
+		"item": "minecraft:bow",
+		"model": "hypixel_skyblock:item/uncategorized/sniper_bow"
 	},
 	"Sniper Helmet": {
 		"chance": 5.0,
@@ -4866,12 +5165,14 @@
 	"Snow Suit Boots": {
 		"chance": 0.627,
 		"id": "SNOW_SUIT_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 16777215
 	},
 	"Snow Suit Chestplate": {
 		"chance": 0.627,
 		"id": "SNOW_SUIT_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 16777215
 	},
 	"Snow Suit Helmet": {
 		"chance": 0.627,
@@ -4882,7 +5183,8 @@
 	"Snow Suit Leggings": {
 		"chance": 0.627,
 		"id": "SNOW_SUIT_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 16777215
 	},
 	"Snowman": {
 		"chance": 0.025,
@@ -4905,7 +5207,8 @@
 	"Sorrow": {
 		"chance": 0.12,
 		"id": "SORROW",
-		"item": "hypixel_skyblock:item/uncategorized/sorrow"
+		"item": "minecraft:ghast_tear",
+		"model": "hypixel_skyblock:item/uncategorized/sorrow"
 	},
 	"Soul Eater I": {
 		"id": "ULTIMATE_SOUL_EATER;1",
@@ -4915,12 +5218,14 @@
 	"Soul Fragment": {
 		"chance": 100.0,
 		"id": "SOUL_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/soul_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/soul_fragment"
 	},
 	"Soul String": {
 		"chance": 100.0,
 		"id": "SOUL_STRING",
-		"item": "hypixel_skyblock:item/uncategorized/soul_string"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/soul_string"
 	},
 	"Soul of the Alpha Shard": {
 		"chance": 100.0,
@@ -4931,33 +5236,39 @@
 	"Soulstealer Bow": {
 		"chance": 5.0,
 		"id": "CRYPT_BOW",
-		"item": "hypixel_skyblock:item/uncategorized/soulstealer_bow"
+		"item": "minecraft:bow",
+		"model": "hypixel_skyblock:item/uncategorized/soulstealer_bow"
 	},
 	"Soulweaver Gloves": {
 		"chance": 1.125,
 		"id": "SOULWEAVER_GLOVES",
-		"item": "hypixel_skyblock:item/island_relevant/dungeons/soulweaver_gloves",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/dungeons/soulweaver_gloves",
 		"meter": 26669
 	},
 	"Spectre Dust": {
 		"chance": 20.0,
 		"id": "SPECTRE_DUST",
-		"item": "hypixel_skyblock:item/uncategorized/spectre_dust"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/spectre_dust"
 	},
 	"Spell Powder": {
 		"chance": 100.0,
 		"id": "SPELL_POWDER",
-		"item": "hypixel_skyblock:item/uncategorized/spell_powder"
+		"item": "minecraft:glowstone_dust",
+		"model": "hypixel_skyblock:item/uncategorized/spell_powder"
 	},
 	"Spider Catalyst": {
 		"chance": 2.062,
 		"id": "SPIDER_CATALYST",
-		"item": "hypixel_skyblock:item/slayer/spider/spider_catalyst"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/spider/spider_catalyst"
 	},
 	"Spider Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_SPIDER",
-		"item": "minecraft:paper"
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY2MTcxMzEyNTBlNTc4MzMzYTQ0MWZkZjRhNWI4YzYyMTYzNjQwYTlkMDZjZDY3ZGI4OTAzMWQwM2FjY2Y2In19fQ=="
 	},
 	"Spider Eye": {
 		"chance": 100.0,
@@ -4979,7 +5290,8 @@
 	"Spiked Bait": {
 		"chance": 5.5555,
 		"id": "SPIKED_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/spiked_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/spiked_bait"
 	},
 	"Spiked Hook VI": {
 		"chance": 2.0,
@@ -4996,13 +5308,15 @@
 	"Spirit Bone": {
 		"chance": 2.7304,
 		"id": "SPIRIT_BONE",
-		"item": "hypixel_skyblock:item/uncategorized/spirit_bone",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/spirit_bone",
 		"meter": 11100
 	},
 	"Spirit Boots": {
 		"chance": 1.3652,
 		"id": "THORNS_BOOTS",
 		"item": "minecraft:leather_boots",
+		"color": 12566463,
 		"meter": 22200
 	},
 	"Spirit Mask": {
@@ -5015,25 +5329,29 @@
 	"Spirit Shortbow": {
 		"chance": 1.3652,
 		"id": "ITEM_SPIRIT_BOW",
-		"item": "hypixel_skyblock:item/island_relevant/dungeons/spirit_shortbow",
+		"item": "minecraft:bow",
+		"model": "hypixel_skyblock:item/island_relevant/dungeons/spirit_shortbow",
 		"meter": 22200
 	},
 	"Spirit Stone": {
 		"chance": 2.7304,
 		"id": "SPIRIT_DECOY",
-		"item": "hypixel_skyblock:item/reforge_stones/spirit_decoy",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/spirit_decoy",
 		"meter": 11100
 	},
 	"Spirit Sword": {
 		"chance": 1.3652,
 		"id": "SPIRIT_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/spirit_sword",
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/spirit_sword",
 		"meter": 22200
 	},
 	"Spirit Wing": {
 		"chance": 2.7304,
 		"id": "SPIRIT_WING",
-		"item": "hypixel_skyblock:item/uncategorized/spirit_wing",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/spirit_wing",
 		"meter": 11100
 	},
 	"Splatter Crux": {
@@ -5050,7 +5368,8 @@
 	"Spooky Bait": {
 		"chance": 5.5555,
 		"id": "SPOOKY_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/spooky_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/spooky_bait"
 	},
 	"Spooky Fragment": {
 		"chance": 100.0,
@@ -5061,7 +5380,8 @@
 	"Spooky Hook": {
 		"chance": 1.0,
 		"id": "PHANTOM_HOOK",
-		"item": "hypixel_skyblock:item/fishing/rod_part/hook/phantom_hook"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/rod_part/hook/phantom_hook"
 	},
 	"Sprawl Shard": {
 		"chance": 100.0,
@@ -5076,29 +5396,35 @@
 	},
 	"Squash": {
 		"id": "SQUASH",
-		"item": "hypixel_skyblock:item/island_relevant/garden/squash",
+		"item": "minecraft:player_head",
+		"model": "hypixel_skyblock:item/island_relevant/garden/squash",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY2MjUwMjk0ODA3NCwKICAicHJvZmlsZUlkIiA6ICI2ODAwNzFmZTIxOWE0OWNmYmM3MDIxMjc1NTI0NDIwMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZXphYm95ODAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzZhZTA3NjY0OWVmMjJmNjBlODUxMTgzMWM2OGZkMmI2ZWE2M2MzMjE2NGRhYjMzYThhZWJjMThmZjJhNTRjOCIKICAgIH0KICB9Cn0=",
 		"chance": 0.02,
 		"crop": true
 	},
 	"Squeaky Mousemat": {
 		"chance": 0.5,
 		"id": "SQUEAKY_MOUSEMAT",
-		"item": "hypixel_skyblock:item/uncategorized/squeaky_mousemat"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/squeaky_mousemat"
 	},
 	"Squeaky Toy": {
 		"chance": 2.5,
 		"id": "SQUEAKY_TOY",
-		"item": "hypixel_skyblock:item/reforge_stones/squeaky_toy"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/squeaky_toy"
 	},
 	"Squid Boots": {
 		"chance": 8.0,
 		"id": "SQUID_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 0
 	},
 	"Staff of the Volcano": {
 		"chance": 5.0,
 		"id": "STAFF_OF_THE_VOLCANO",
-		"item": "hypixel_skyblock:item/uncategorized/staff_of_the_volcano"
+		"item": "minecraft:wheat",
+		"model": "hypixel_skyblock:item/uncategorized/staff_of_the_volcano"
 	},
 	"Stag Beetle Shard": {
 		"chance": 100.0,
@@ -5115,7 +5441,8 @@
 	"Starfall": {
 		"chance": 100.0,
 		"id": "STARFALL",
-		"item": "hypixel_skyblock:item/uncategorized/starfall"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/starfall"
 	},
 	"Stealth I": {
 		"chance": 0.1,
@@ -5132,7 +5459,8 @@
 	"Stretching Sticks": {
 		"chance": 10.0,
 		"id": "STRETCHING_STICKS",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/stretching_sticks"
+		"item": "minecraft:stick",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/stretching_sticks"
 	},
 	"Stridersurfer Shard": {
 		"chance": 100.0,
@@ -5148,17 +5476,20 @@
 	"Strong Dragon Boots": {
 		"chance": 30.0,
 		"id": "STRONG_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 15782180
 	},
 	"Strong Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "STRONG_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 14229057
 	},
 	"Strong Dragon Fragment": {
 		"chance": 100.0,
 		"id": "STRONG_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/strong_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/strong_dragon_fragment"
 	},
 	"Strong Dragon Helmet": {
 		"chance": 30.0,
@@ -5169,32 +5500,38 @@
 	"Strong Dragon Leggings": {
 		"chance": 30.0,
 		"id": "STRONG_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 14717977
 	},
 	"Sturdy Bone": {
 		"chance": 40.0,
 		"id": "STURDY_BONE",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/sturdy_bone"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/sturdy_bone"
 	},
 	"Sublime Silk": {
 		"chance": 20.0,
 		"id": "SUBLIME_SILK",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/sublime_silk"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/sublime_silk"
 	},
 	"Subzero Inverter": {
 		"chance": 0.086,
 		"id": "SUBZERO_INVERTER",
-		"item": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter"
 	},
 	"Sulphur": {
 		"chance": 100.0,
 		"id": "SULPHUR_ORE",
-		"item": "hypixel_skyblock:item/uncategorized/sulphur"
+		"item": "minecraft:glowstone_dust",
+		"model": "hypixel_skyblock:item/uncategorized/sulphur"
 	},
 	"Summoning Eye": {
 		"chance": 100.0,
 		"id": "SUMMONING_EYE",
-		"item": "hypixel_skyblock:item/uncategorized/summoning_eye"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/summoning_eye"
 	},
 	"Summoning Ring": {
 		"chance": 0.375,
@@ -5211,37 +5548,44 @@
 	"Super Heavy Boots": {
 		"chance": 2.5,
 		"id": "SUPER_HEAVY_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 15132390
 	},
 	"Super Heavy Chestplate": {
 		"chance": 2.5,
 		"id": "SUPER_HEAVY_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 5923940
 	},
 	"Super Heavy Helmet": {
 		"chance": 2.5,
 		"id": "SUPER_HEAVY_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 15132390
 	},
 	"Super Heavy Leggings": {
 		"chance": 2.5,
 		"id": "SUPER_HEAVY_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 5923940
 	},
 	"Superior Dragon Boots": {
 		"chance": 30.0,
 		"id": "SUPERIOR_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 15883544
 	},
 	"Superior Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "SUPERIOR_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 15916817
 	},
 	"Superior Dragon Fragment": {
 		"chance": 100.0,
 		"id": "SUPERIOR_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/superior_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/superior_dragon_fragment"
 	},
 	"Superior Dragon Helmet": {
 		"chance": 30.0,
@@ -5252,22 +5596,26 @@
 	"Superior Dragon Leggings": {
 		"chance": 30.0,
 		"id": "SUPERIOR_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 15916817
 	},
 	"Superlite Motor": {
 		"chance": 2.0,
 		"id": "SUPERLITE_MOTOR",
-		"item": "hypixel_skyblock:item/uncategorized/superlite_motor"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/superlite_motor"
 	},
 	"Suspicious Scrap": {
 		"chance": 10.7,
 		"id": "SUSPICIOUS_SCRAP",
-		"item": "hypixel_skyblock:item/glacite/suspicious_scrap"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/suspicious_scrap"
 	},
 	"Suspicious Vial": {
 		"chance": 12.49,
 		"id": "SUSPICIOUS_VIAL",
-		"item": "hypixel_skyblock:item/reforge_stones/suspicious_vial",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/suspicious_vial",
 		"meter": 4740
 	},
 	"Swarm I": {
@@ -5278,7 +5626,8 @@
 	"Sword of Bad Health": {
 		"chance": 0.05,
 		"id": "SWORD_OF_BAD_HEALTH",
-		"item": "hypixel_skyblock:item/uncategorized/sword_of_bad_health"
+		"item": "minecraft:wooden_sword",
+		"model": "hypixel_skyblock:item/uncategorized/sword_of_bad_health"
 	},
 	"Sycophant Shard": {
 		"chance": 100.0,
@@ -5289,7 +5638,8 @@
 	"Synthetic Heart": {
 		"chance": 2.0,
 		"id": "SYNTHETIC_HEART",
-		"item": "hypixel_skyblock:item/uncategorized/synthetic_heart"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/synthetic_heart"
 	},
 	"Tadgang Shard": {
 		"chance": 2.5,
@@ -5318,7 +5668,8 @@
 	"Tarantula Catalyst": {
 		"chance": 0.427,
 		"id": "TARANTULA_CATALYST",
-		"item": "hypixel_skyblock:item/combat_1/tarantula_catalyst"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/combat_1/tarantula_catalyst"
 	},
 	"Tarantula Talisman": {
 		"chance": 0.214,
@@ -5329,12 +5680,14 @@
 	"Tarantula Web": {
 		"chance": 100.0,
 		"id": "TARANTULA_WEB",
-		"item": "hypixel_skyblock:item/slayer/spider/tarantula_web"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/spider/tarantula_web"
 	},
 	"Tasty Cheese": {
 		"chance": 100.0,
 		"id": "CHEESE_FUEL",
-		"item": "hypixel_skyblock:item/uncategorized/tasty_cheese"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/tasty_cheese"
 	},
 	"Taurus Helmet": {
 		"chance": 2.0,
@@ -5351,12 +5704,14 @@
 	"Tender Wood": {
 		"chance": 100.0,
 		"id": "TENDER_WOOD",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/tender_wood"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/tender_wood"
 	},
 	"Tentacle Meat": {
 		"chance": 10.0,
 		"id": "TENTACLE_MEAT",
-		"item": "hypixel_skyblock:item/uncategorized/tentacle_meat"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/tentacle_meat"
 	},
 	"Third Master Star": {
 		"chance": 0.615,
@@ -5368,7 +5723,8 @@
 	"Thunder Fragment": {
 		"chance": 100.0,
 		"id": "THUNDER_SHARDS",
-		"item": "hypixel_skyblock:item/uncategorized/thunder_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/thunder_fragment"
 	},
 	"Thunderlord VII": {
 		"chance": 0.3,
@@ -5390,7 +5746,8 @@
 	"Tiger Shark Tooth": {
 		"chance": 10.0,
 		"id": "TIGER_SHARK_TOOTH",
-		"item": "hypixel_skyblock:item/community_center/mayor/marina/tiger_shark_tooth"
+		"item": "minecraft:ghast_tear",
+		"model": "hypixel_skyblock:item/community_center/mayor/marina/tiger_shark_tooth"
 	},
 	"Tiki Mask": {
 		"chance": 0.1,
@@ -5407,12 +5764,14 @@
 	"Titanoboa Shed": {
 		"chance": 0.22,
 		"id": "TITANOBOA_SHED",
-		"item": "hypixel_skyblock:item/fishing/misc/titanboa_shed"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/titanboa_shed"
 	},
 	"Torn Cloth": {
 		"chance": 3.0,
 		"id": "TORN_CLOTH",
-		"item": "hypixel_skyblock:item/fishing/misc/torn_cloth"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/misc/torn_cloth"
 	},
 	"Torrid Shard": {
 		"chance": 100.0,
@@ -5423,7 +5782,8 @@
 	"Toxic Arrow Poison": {
 		"chance": 15.254,
 		"id": "TOXIC_ARROW_POISON",
-		"item": "hypixel_skyblock:item/slayer/spider/toxic_arrow_poison"
+		"item": "minecraft:lime_dye",
+		"model": "hypixel_skyblock:item/slayer/spider/toxic_arrow_poison"
 	},
 	"Transmission Tuner": {
 		"chance": 2.2355,
@@ -5450,12 +5810,14 @@
 	"Treasurite": {
 		"chance": 1.0,
 		"id": "TREASURITE",
-		"item": "hypixel_skyblock:item/uncategorized/treasurite"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/treasurite"
 	},
 	"Tree the Fish": {
 		"chance": 0.05,
 		"id": "TREE_THE_FISH",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/fish_family/tree_the_fish"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/fish_family/tree_the_fish"
 	},
 	"Tropical Fish": {
 		"chance": 100.0,
@@ -5471,17 +5833,20 @@
 	"True Ice": {
 		"chance": 1.0,
 		"id": "HILT_OF_TRUE_ICE",
-		"item": "hypixel_skyblock:item/uncategorized/hilt_of_true_ice"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/hilt_of_true_ice"
 	},
 	"Tungsten Key": {
 		"chance": 4.88,
 		"id": "TUNGSTEN_KEY",
-		"item": "hypixel_skyblock:item/glacite/tungsten/tungsten_key"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/glacite/tungsten/tungsten_key"
 	},
 	"Twilight Arrow Poison": {
 		"chance": 15.1515,
 		"id": "TWILIGHT_ARROW_POISON",
-		"item": "hypixel_skyblock:item/slayer/enderman/twilight_arrow_poison"
+		"item": "minecraft:purple_dye",
+		"model": "hypixel_skyblock:item/slayer/enderman/twilight_arrow_poison"
 	},
 	"UNCOMMON Enderman": {
 		"chance": 0.05,
@@ -5498,12 +5863,14 @@
 	"Umber Key": {
 		"chance": 4.88,
 		"id": "UMBER_KEY",
-		"item": "hypixel_skyblock:item/glacite/umber/umber_key"
+		"item": "minecraft:dead_bush",
+		"model": "hypixel_skyblock:item/glacite/umber/umber_key"
 	},
 	"Undead Catalyst": {
 		"chance": 2.0202,
 		"id": "UNDEAD_CATALYST",
-		"item": "hypixel_skyblock:item/slayer/zombie/catalysts/undead_catalyst"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/zombie/catalysts/undead_catalyst"
 	},
 	"Unfanged Vampire Part": {
 		"chance": 1.22,
@@ -5514,22 +5881,26 @@
 	"Unlucky Doubloon": {
 		"chance": 1.0,
 		"id": "UNLUCKY_DOUBLOON",
-		"item": "hypixel_skyblock:item/fishing/lotus_atoll/unlucky_doubloon"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/lotus_atoll/unlucky_doubloon"
 	},
 	"Unstable Dragon Boots": {
 		"chance": 30.0,
 		"id": "UNSTABLE_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 11670243
 	},
 	"Unstable Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "UNSTABLE_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 11670243
 	},
 	"Unstable Dragon Fragment": {
 		"chance": 100.0,
 		"id": "UNSTABLE_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/unstable_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/unstable_dragon_fragment"
 	},
 	"Unstable Dragon Helmet": {
 		"chance": 30.0,
@@ -5540,7 +5911,8 @@
 	"Unstable Dragon Leggings": {
 		"chance": 30.0,
 		"id": "UNSTABLE_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 11670243
 	},
 	"Vampire Fang": {
 		"chance": 10.0,
@@ -5555,12 +5927,14 @@
 	"Veilshroom Bunch": {
 		"chance": 5.0,
 		"id": "VEILSHROOM_BUNCH",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/resources/veilshroom_bunch"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/resources/veilshroom_bunch"
 	},
 	"Vermin Vaporizer Chip": {
 		"chance": 1.0,
 		"id": "VERMIN_VAPORIZER_GARDEN_CHIP",
-		"item": "hypixel_skyblock:item/island_relevant/garden/chips/vermin_vaporizer_chip"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/chips/vermin_vaporizer_chip"
 	},
 	"Vial of Venom": {
 		"chance": 0.142,
@@ -5576,7 +5950,8 @@
 	"Vinesap": {
 		"chance": 100.0,
 		"id": "VINESAP",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/vinesap"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/vinesap"
 	},
 	"Void Conqueror Enderman Skin": {
 		"chance": 0.1656,
@@ -5593,7 +5968,8 @@
 	"Volta": {
 		"chance": 0.2,
 		"id": "VOLTA",
-		"item": "hypixel_skyblock:item/uncategorized/volta"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/volta"
 	},
 	"Voracious Spider Shard": {
 		"chance": 100.0,
@@ -5610,7 +5986,8 @@
 	"Wand of Strength": {
 		"chance": 0.5,
 		"id": "WAND_OF_STRENGTH",
-		"item": "hypixel_skyblock:item/uncategorized/wand_of_strength"
+		"item": "minecraft:stick",
+		"model": "hypixel_skyblock:item/uncategorized/wand_of_strength"
 	},
 	"Warden Heart": {
 		"chance": 0.0136,
@@ -5621,7 +5998,8 @@
 	"Warped Stone": {
 		"chance": 0.615,
 		"id": "AOTE_STONE",
-		"item": "hypixel_skyblock:item/reforge_stones/aote_stone",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/aote_stone",
 		"meter": 48900
 	},
 	"Washed-up Souvenir": {
@@ -5633,7 +6011,8 @@
 	"Water Hyacinth": {
 		"chance": 1.0,
 		"id": "WATER_HYACINTH",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/water_hyacinth"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/water_hyacinth"
 	},
 	"Water Hydra Head": {
 		"chance": 14.0,
@@ -5656,22 +6035,26 @@
 	"Weak Wolf Catalyst": {
 		"chance": 0.089,
 		"id": "WEAK_WOLF_CATALYST",
-		"item": "hypixel_skyblock:item/uncategorized/weak_wolf_catalyst"
+		"item": "minecraft:bone",
+		"model": "hypixel_skyblock:item/uncategorized/weak_wolf_catalyst"
 	},
 	"Werewolf Skin": {
 		"chance": 100.0,
 		"id": "WEREWOLF_SKIN",
-		"item": "hypixel_skyblock:item/uncategorized/werewolf_skin"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/werewolf_skin"
 	},
 	"Wet Water": {
 		"chance": 2.5,
 		"id": "WET_WATER",
-		"item": "hypixel_skyblock:item/island_relevant/foraging_2/wet_water"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/foraging_2/wet_water"
 	},
 	"Whale Bait": {
 		"chance": 5.5555,
 		"id": "WHALE_BAIT",
-		"item": "hypixel_skyblock:item/fishing/bait/whale_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/fishing/bait/whale_bait"
 	},
 	"White Gift": {
 		"chance": 100.0,
@@ -5731,17 +6114,20 @@
 	"Wise Dragon Boots": {
 		"chance": 30.0,
 		"id": "WISE_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 2748649
 	},
 	"Wise Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "WISE_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 2748649
 	},
 	"Wise Dragon Fragment": {
 		"chance": 100.0,
 		"id": "WISE_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/wise_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/wise_dragon_fragment"
 	},
 	"Wise Dragon Helmet": {
 		"chance": 30.0,
@@ -5752,7 +6138,8 @@
 	"Wise Dragon Leggings": {
 		"chance": 30.0,
 		"id": "WISE_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 2748649
 	},
 	"Wise I": {
 		"id": "ULTIMATE_WISE;1",
@@ -5772,31 +6159,36 @@
 	"Wither Blood": {
 		"chance": 6.73,
 		"id": "WITHER_BLOOD",
-		"item": "hypixel_skyblock:item/reforge_stones/wither_blood",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/wither_blood",
 		"meter": 8566
 	},
 	"Wither Boots": {
 		"chance": 7.0,
 		"id": "WITHER_BOOTS",
 		"item": "minecraft:leather_boots",
+		"color": 0,
 		"meter": 8566
 	},
 	"Wither Catalyst": {
 		"chance": 5.88,
 		"id": "WITHER_CATALYST",
-		"item": "hypixel_skyblock:item/uncategorized/wither_catalyst",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/wither_catalyst",
 		"meter": 10279
 	},
 	"Wither Chestplate": {
 		"chance": 0.95,
 		"id": "WITHER_CHESTPLATE",
 		"item": "minecraft:leather_chestplate",
+		"color": 0,
 		"meter": 51397
 	},
 	"Wither Cloak Sword": {
 		"chance": 6.73,
 		"id": "WITHER_CLOAK",
-		"item": "hypixel_skyblock:item/uncategorized/wither_cloak_sword",
+		"item": "minecraft:stone_sword",
+		"model": "hypixel_skyblock:item/uncategorized/wither_cloak_sword",
 		"meter": 8566
 	},
 	"Wither Helmet": {
@@ -5810,6 +6202,7 @@
 		"chance": 4.31,
 		"id": "WITHER_LEGGINGS",
 		"item": "minecraft:leather_leggings",
+		"color": 0,
 		"meter": 12849
 	},
 	"Wither Shield": {
@@ -5821,7 +6214,8 @@
 	"Wither Soul": {
 		"chance": 20.0,
 		"id": "WITHER_SOUL",
-		"item": "hypixel_skyblock:item/uncategorized/wither_soul"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/wither_soul"
 	},
 	"Wither Spectre Shard": {
 		"chance": 100.0,
@@ -5838,7 +6232,8 @@
 	"Wolf Tooth": {
 		"chance": 100.0,
 		"id": "WOLF_TOOTH",
-		"item": "hypixel_skyblock:item/slayer/wolf/wolf_tooth"
+		"item": "minecraft:ghast_tear",
+		"model": "hypixel_skyblock:item/slayer/wolf/wolf_tooth"
 	},
 	"Woodlouse Shard": {
 		"chance": 100.0,
@@ -5849,22 +6244,26 @@
 	"Worm Bait": {
 		"chance": 5.5555,
 		"id": "WORM_BAIT",
-		"item": "hypixel_skyblock:item/uncategorized/worm_bait"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/worm_bait"
 	},
 	"Worm Membrane": {
 		"chance": 100.0,
 		"id": "WORM_MEMBRANE",
-		"item": "hypixel_skyblock:item/uncategorized/worm_membrane"
+		"item": "minecraft:rotten_flesh",
+		"model": "hypixel_skyblock:item/uncategorized/worm_membrane"
 	},
 	"Wriggling Larva": {
 		"chance": 0.5,
 		"id": "WRIGGLING_LARVA",
-		"item": "hypixel_skyblock:item/island_relevant/garden/pests/wriggling_larva"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/garden/pests/wriggling_larva"
 	},
 	"Yellow Goblin Egg": {
 		"chance": 4.17,
 		"id": "GOBLIN_EGG_YELLOW",
-		"item": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/yellow_goblin_egg"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/mining_3/goblins/eggs/yellow_goblin_egg"
 	},
 	"Yog Shard": {
 		"chance": 100.0,
@@ -5875,22 +6274,26 @@
 	"Yoggie": {
 		"chance": 6.0,
 		"id": "YOGGIE",
-		"item": "hypixel_skyblock:item/uncategorized/yoggie"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/yoggie"
 	},
 	"Young Dragon Boots": {
 		"chance": 30.0,
 		"id": "YOUNG_DRAGON_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 14542064
 	},
 	"Young Dragon Chestplate": {
 		"chance": 30.0,
 		"id": "YOUNG_DRAGON_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 14542064
 	},
 	"Young Dragon Fragment": {
 		"chance": 100.0,
 		"id": "YOUNG_FRAGMENT",
-		"item": "hypixel_skyblock:item/uncategorized/young_dragon_fragment"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/young_dragon_fragment"
 	},
 	"Young Dragon Helmet": {
 		"chance": 30.0,
@@ -5901,7 +6304,8 @@
 	"Young Dragon Leggings": {
 		"chance": 30.0,
 		"id": "YOUNG_DRAGON_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 14542064
 	},
 	"Zealot Bruiser Shard": {
 		"chance": 100.0,
@@ -5918,27 +6322,32 @@
 	"Zombie Commander Boots": {
 		"chance": 1.0,
 		"id": "ZOMBIE_COMMANDER_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 13963824
 	},
 	"Zombie Commander Chestplate": {
 		"chance": 1.0,
 		"id": "ZOMBIE_COMMANDER_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 13963824
 	},
 	"Zombie Commander Helmet": {
 		"chance": 1.0,
 		"id": "ZOMBIE_COMMANDER_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 13963824
 	},
 	"Zombie Commander Leggings": {
 		"chance": 1.0,
 		"id": "ZOMBIE_COMMANDER_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 13963824
 	},
 	"Zombie Commander Whip": {
 		"chance": 1.0,
 		"id": "ZOMBIE_COMMANDER_WHIP",
-		"item": "hypixel_skyblock:item/uncategorized/zombie_commander_whip"
+		"item": "minecraft:fishing_rod",
+		"model": "hypixel_skyblock:item/uncategorized/zombie_commander_whip"
 	},
 	"Zombie Knight Boots": {
 		"chance": 4.0,
@@ -5963,32 +6372,38 @@
 	"Zombie Knight Sword": {
 		"chance": 2.0,
 		"id": "ZOMBIE_KNIGHT_SWORD",
-		"item": "hypixel_skyblock:item/uncategorized/zombie_knight_sword"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/zombie_knight_sword"
 	},
 	"Zombie Soldier Boots": {
 		"chance": 4.0,
 		"id": "ZOMBIE_SOLDIER_BOOTS",
-		"item": "minecraft:leather_boots"
+		"item": "minecraft:leather_boots",
+		"color": 13664000
 	},
 	"Zombie Soldier Chestplate": {
 		"chance": 4.0,
 		"id": "ZOMBIE_SOLDIER_CHESTPLATE",
-		"item": "minecraft:leather_chestplate"
+		"item": "minecraft:leather_chestplate",
+		"color": 13664000
 	},
 	"Zombie Soldier Cutlass": {
 		"chance": 2.0,
 		"id": "ZOMBIE_SOLDIER_CUTLASS",
-		"item": "hypixel_skyblock:item/uncategorized/zombie_soldier_cutlass"
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/uncategorized/zombie_soldier_cutlass"
 	},
 	"Zombie Soldier Helmet": {
 		"chance": 4.0,
 		"id": "ZOMBIE_SOLDIER_HELMET",
-		"item": "minecraft:leather_helmet"
+		"item": "minecraft:leather_helmet",
+		"color": 13664000
 	},
 	"Zombie Soldier Leggings": {
 		"chance": 4.0,
 		"id": "ZOMBIE_SOLDIER_LEGGINGS",
-		"item": "minecraft:leather_leggings"
+		"item": "minecraft:leather_leggings",
+		"color": 13664000
 	},
 	"Zombie Soldier Shard": {
 		"chance": 100.0,
@@ -6099,126 +6514,151 @@
 	" Fine Sapphire Gemstone": {
 		"chance": 10.0,
 		"id": "FINE_SAPPHIRE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/sapphire/fine_sapphire_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/sapphire/fine_sapphire_gem"
 	},
 	" Flawed Sapphire Gemstone": {
 		"chance": 20.0,
 		"id": "FLAWED_SAPPHIRE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/sapphire/flawed_sapphire_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/sapphire/flawed_sapphire_gem"
 	},
 	" Rough Sapphire Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_SAPPHIRE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/sapphire/rough_sapphire_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/sapphire/rough_sapphire_gem"
 	},
 	" Fine Onyx Gemstone": {
 		"chance": 10.7,
 		"id": "FINE_ONYX_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/onyx/fine_onyx_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/onyx/fine_onyx_gem"
 	},
 	" Flawed Onyx Gemstone": {
 		"chance": 5.97,
 		"id": "FLAWED_ONYX_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/onyx/flawed_onyx_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/onyx/flawed_onyx_gem"
 	},
 	" Flawless Onyx Gemstone": {
 		"chance": 4.88,
 		"id": "FLAWLESS_ONYX_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/onyx/flawless_onyx_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/onyx/flawless_onyx_gem"
 	},
 	" Fine Amethyst Gemstone": {
 		"chance": 40.0,
 		"id": "FINE_AMETHYST_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/amethyst/fine_amethyst_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/amethyst/fine_amethyst_gem"
 	},
 	" Flawed Amethyst Gemstone": {
 		"chance": 20.0,
 		"id": "FLAWED_AMETHYST_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/amethyst/flawed_amethyst_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/amethyst/flawed_amethyst_gem"
 	},
 	" Rough Amethyst Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_AMETHYST_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/amethyst/rough_amethyst_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/amethyst/rough_amethyst_gem"
 	},
 	" Fine Aquamarine Gemstone": {
 		"chance": 10.7,
 		"id": "FINE_AQUAMARINE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/aquamarine/fine_aquamarine_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/aquamarine/fine_aquamarine_gem"
 	},
 	" Flawed Aquamarine Gemstone": {
 		"chance": 5.97,
 		"id": "FLAWED_AQUAMARINE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/aquamarine/flawed_aquamarine_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/aquamarine/flawed_aquamarine_gem"
 	},
 	" Rough Jasper Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_JASPER_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/jasper/rough_jasper_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/jasper/rough_jasper_gem"
 	},
 	" Rough Ruby Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_RUBY_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/ruby/rough_ruby_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/ruby/rough_ruby_gem"
 	},
 	" Fine Amber Gemstone": {
 		"chance": 10.0,
 		"id": "FINE_AMBER_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/amber/fine_amber_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/amber/fine_amber_gem"
 	},
 	" Rough Amber Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_AMBER_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/amber/rough_amber_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/amber/rough_amber_gem"
 	},
 	" Fine Topaz Gemstone": {
 		"chance": 100.0,
 		"id": "FINE_TOPAZ_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/topaz/fine_topaz_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/topaz/fine_topaz_gem"
 	},
 	" Rough Topaz Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_TOPAZ_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/topaz/rough_topaz_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/topaz/rough_topaz_gem"
 	},
 	" Flawed Opal Gemstone": {
 		"chance": 2.78,
 		"id": "FLAWED_OPAL_GEM",
-		"item": "hypixel_skyblock:item/slayer/blaze/gemstones/flawed_opal_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/slayer/blaze/gemstones/flawed_opal_gem"
 	},
 	" Fine Peridot Gemstone": {
 		"chance": 10.7,
 		"id": "FINE_PERIDOT_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/peridot/fine_peridot_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/peridot/fine_peridot_gem"
 	},
 	" Flawed Peridot Gemstone": {
 		"chance": 5.97,
 		"id": "FLAWED_PERIDOT_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/peridot/flawed_peridot_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/peridot/flawed_peridot_gem"
 	},
 	" Fine Jade Gemstone": {
 		"chance": 20.0,
 		"id": "FINE_JADE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/jade/fine_jade_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/jade/fine_jade_gem"
 	},
 	" Flawed Jade Gemstone": {
 		"chance": 20.0,
 		"id": "FLAWED_JADE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/jade/flawed_jade_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/jade/flawed_jade_gem"
 	},
 	" Rough Jade Gemstone": {
 		"chance": 100.0,
 		"id": "ROUGH_JADE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/jade/rough_jade_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/jade/rough_jade_gem"
 	},
 	" Fine Citrine Gemstone": {
 		"chance": 10.7,
 		"id": "FINE_CITRINE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/citrine/fine_citrine_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/citrine/fine_citrine_gem"
 	},
 	" Flawed Citrine Gemstone": {
 		"chance": 5.97,
 		"id": "FLAWED_CITRINE_GEM",
-		"item": "hypixel_skyblock:item/collections/gemstone/citrine/flawed_citrine_gem"
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/collections/gemstone/citrine/flawed_citrine_gem"
 	}
 }
