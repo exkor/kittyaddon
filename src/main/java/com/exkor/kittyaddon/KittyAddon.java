@@ -8,6 +8,7 @@ import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.hud.BossHelperHud;
 import com.exkor.kittyaddon.hud.InfoHud;
+import com.exkor.kittyaddon.hud.Kitty;
 import com.exkor.kittyaddon.hud.OverdueHud;
 import com.exkor.kittyaddon.hud.SlayerHud;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -91,12 +92,14 @@ public class KittyAddon implements ClientModInitializer {
 		HudElementRegistry.addLast(id("slayer_hud"), SlayerHud::render);
 		HudElementRegistry.addLast(id("overdue_hud"), OverdueHud::render);
 		HudElementRegistry.addLast(id("boss_helper"), BossHelperHud::render);
+		HudElementRegistry.addLast(id("kitty"), Kitty::render);
 		HudElementRegistry.addLast(id("drop_animation"), Overlay::renderHud);
 		Overlay.register();
 		ChestReveal.register();
 		OverdueTracker.register();
 		Slayer.register();
 		TrophyFish.register();
+		Kitty.register();
 
 		LOGGER.info("KittyAddon loaded");
 	}

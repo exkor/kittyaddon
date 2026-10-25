@@ -4,6 +4,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.hud.Kitty;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -67,6 +68,7 @@ public final class DropAnimations {
 				return;
 			}
 			current = current.restarted();
+			Kitty.react(current.tier());
 			Minecraft client = Minecraft.getInstance();
 			KittyConfig config = KittyConfig.get();
 			if (config.sounds) {

@@ -87,6 +87,12 @@ public final class KittyConfig {
 	public boolean arrayList = true;
 	public boolean infoHud = true;
 
+	// Kitty
+	public boolean kitty = true;
+	public com.exkor.kittyaddon.hud.Kitty.Coat kittyCoat = com.exkor.kittyaddon.hud.Kitty.Coat.BLACK;
+	public com.exkor.kittyaddon.hud.Kitty.Corner kittyCorner = com.exkor.kittyaddon.hud.Kitty.Corner.BOTTOM_RIGHT;
+	public int kittyScale = 2;
+
 	// Client
 	public Accent accent = Accent.RED;
 	public float rainbowSeconds = 4F;
@@ -142,6 +148,12 @@ public final class KittyConfig {
 		}
 		if (instance.accent == null) {
 			instance.accent = Accent.RED;
+		}
+		if (instance.kittyCoat == null) {
+			instance.kittyCoat = com.exkor.kittyaddon.hud.Kitty.Coat.BLACK;
+		}
+		if (instance.kittyCorner == null) {
+			instance.kittyCorner = com.exkor.kittyaddon.hud.Kitty.Corner.BOTTOM_RIGHT;
 		}
 		if (instance.panels == null) {
 			instance.panels = new HashMap<>();

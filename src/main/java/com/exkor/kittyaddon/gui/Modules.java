@@ -9,6 +9,7 @@ import com.exkor.kittyaddon.config.KittyConfig.Accent;
 import com.exkor.kittyaddon.config.KittyConfig.CasePick;
 import com.exkor.kittyaddon.config.KittyConfig.Popup;
 import com.exkor.kittyaddon.gui.Module.Category;
+import com.exkor.kittyaddon.hud.Kitty;
 
 /** Every module in the click GUI. */
 public final class Modules {
@@ -75,6 +76,15 @@ public final class Modules {
 
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),
+			new Module("Kitty", Category.HUD, "A pixel cat that reacts to your drops. Pet it by clicking it with chat open",
+					() -> cfg().kitty, v -> cfg().kitty = v, List.of(
+							new Setting.Choice<>("Coat", "Fur color", List.of(Kitty.Coat.values()),
+									() -> cfg().kittyCoat, v -> cfg().kittyCoat = v, c -> c.label),
+							new Setting.Choice<>("Corner", "Where it sits", List.of(Kitty.Corner.values()),
+									() -> cfg().kittyCorner, v -> cfg().kittyCorner = v,
+									c -> c == Kitty.Corner.BOTTOM_RIGHT ? "Right" : "Left"),
+							new Setting.Choice<>("Size", "Pixel size", List.of(1, 2, 3, 4),
+									() -> cfg().kittyScale, v -> cfg().kittyScale = v, v -> v + "x"))),
 			new Module("InfoHUD", Category.HUD, "SkyBlock area and last drop", () -> cfg().infoHud, v -> cfg().infoHud = v, List.of()),
 
 			new Module("ClickGUI", Category.CLIENT, "This menu. Open with Right Shift or /kittyaddon",

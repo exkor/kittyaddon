@@ -18,6 +18,9 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: n
 - Slayer: boss spawn/kill alerts with kill timer, kill time stats (`/kittyaddon kills`), RNG meter progress HUD
   with a case opening when it pays out, boss and miniboss highlight plus miniboss alerts, and a per-slayer drop
   collection (`/kittyaddon slayers`)
+- Kitty: a pixel-art cat on the HUD that blinks, swishes its tail, sleeps when you're AFK, hops with hearts on rare
+  drops and goes wild on crazy rare / RNGesus drops. Click it with chat open to pet it. Coat, corner and size in the
+  click GUI
 - Click GUI (Right Shift) with draggable category panels, accent colors / rainbow, watermark and ArrayList HUD
 
 ## Building
@@ -42,6 +45,7 @@ repo (sea creature catch messages). Rerun after big SkyBlock updates.
 - `/kittyaddon overdue` - attempts since each rare drop vs. its odds (`config/kittyaddon/tracker.json`)
 - `/kittyaddon fishing` - sea creatures caught, and catches since each rare one
 - `/kittyaddon trophy` - trophy fish collection and pity (`config/kittyaddon/trophy.json`)
+- `/kittyaddon kitty <happy|wild|pet|sleep>` - preview the cat's moods
 - `/kittyaddon testdrop [tier] [item]` - preview a drop animation
 - `/kittyaddon testcatch [double] [sea creature]` - preview a rare sea creature alert
 - `/kittyaddon testcase [floor item]` - preview a case opening (F1-F7, M1-M7, or K1-K5 for Kuudra)

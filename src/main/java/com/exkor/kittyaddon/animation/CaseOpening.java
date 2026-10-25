@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.hud.Kitty;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.skyblock.LootSource;
@@ -406,6 +407,7 @@ public final class CaseOpening {
 		playTick(centerX, firstCardCenter, speed);
 		if (!landed && t >= stop) {
 			landed = true;
+			Kitty.react(winnerGold ? DropTier.RNGESUS : tier);
 			play(SoundEvents.ANVIL_LAND, 1.4F, 0.25F);
 			play(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6F, 0.9F);
 			if (KittyConfig.get().screenShake) {

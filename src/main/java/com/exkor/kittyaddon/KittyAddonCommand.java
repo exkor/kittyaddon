@@ -23,6 +23,7 @@ import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.gui.KillStatsScreen;
 import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
 import com.exkor.kittyaddon.gui.TrophyFishScreen;
+import com.exkor.kittyaddon.hud.Kitty;
 import com.exkor.kittyaddon.skyblock.LootSource;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
@@ -47,6 +48,7 @@ import net.minecraft.network.chat.Component;
  * /kittyaddon kills — slayer kill time stats.
  * /kittyaddon fishing — sea creatures caught, and catches since each rare one.
  * /kittyaddon trophy — trophy fish collection with Gold / Diamond pity.
+ * /kittyaddon kitty &lt;happy|wild|pet|sleep&gt; — previews the HUD cat's moods.
  * /kittyaddon testcatch [double] &lt;sea creature&gt; — previews a rare sea creature alert.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
@@ -62,6 +64,16 @@ final class KittyAddonCommand {
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("fishing").executes(KittyAddonCommand::fishing))
+				.then(literal("kitty")
+						.then(argument("mood", StringArgumentType.word())
+								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[] {"happy", "wild", "pet", "sleep"}, builder))
+								.executes(ctx -> {
+									if (!Kitty.preview(StringArgumentType.getString(ctx, "mood"))) {
+										ctx.getSource().sendError(Component.literal("Moods: happy, wild, pet, sleep"));
+										return 0;
+									}
+									return 1;
+								})))
 				.then(literal("trophy").executes(ctx -> {
 					KittyAddon.openNextTick(new TrophyFishScreen());
 					return 1;
