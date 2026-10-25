@@ -188,8 +188,13 @@ public final class Kitty {
 			butterfly = null;
 		}
 
+		// Stats and unlocks only count for real drops, not singleplayer tests
+		if (Minecraft.getInstance().hasSingleplayerServer()) {
+			return;
+		}
 		KittyData data = KittyData.get();
 		data.celebrate(tier, item, odds);
+		dirty = true;
 		if (tier == DropTier.RNGESUS) {
 			unlock(KittySprite.Accessory.CROWN);
 		}

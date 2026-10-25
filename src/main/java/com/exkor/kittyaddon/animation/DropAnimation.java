@@ -113,14 +113,125 @@ final class DropAnimation {
 			graphics.fill(0, 0, width, height, argb(0.35F * (1F - t / 350F), accent));
 		}
 
-		renderConfetti(graphics, dt, height, fade);
+		boolean kitty = KittyConfig.get().kittyDrops;
+		if (kitty) {
+			renderPawTrail(graphics, width, height, t, fade);
+		} else {
+			renderConfetti(graphics, dt, height, fade);
+		}
 		renderRings(graphics, cx, iconY, t, fade, accent);
 		renderBurst(graphics, dt, fade);
 		renderIcon(graphics, cx, iconY, t, fade, accent);
 
 		Font font = Minecraft.getInstance().font;
-		renderTitle(graphics, font, cx, titleY, t, fade);
+		if (kitty) {
+			renderYarnTitle(graphics, font, cx, titleY, t, fade);
+		} else {
+			renderTitle(graphics, font, cx, titleY, t, fade);
+		}
 		renderName(graphics, font, cx, iconY + 44, t, fade);
+	}
+
+	private static final String[] PAW = {
+			".XX..XX.",
+			".XX..XX.",
+			"X......X",
+			"X.XXXX.X",
+			"..XXXX..",
+			".XXXXXX.",
+			".XXXXXX.",
+			"..XXXX..",
+	};
+
+	/**
+	 * Kitty style: paw prints stomp across the screen behind the item, one after another, alternating left and
+	 * right feet; more paws for rarer drops, rainbow for RNGesus.
+	 */
+	private void renderPawTrail(GuiGraphicsExtractor graphics, int width, int height, long t, float fade) {
+		int steps = 10 + tier.confetti / 10;
+		long stepMs = Math.max(40, 900 / steps);
+		// From the bottom left to the top right, slightly curved
+		Matrix3x2fStack pose = graphics.pose();
+		float angle = (float) Math.atan2(-height * 0.7F, width * 0.9F);
+		for (int i = 0; i < steps; i++) {
+			long pawT = t - 150 - i * stepMs;
+			if (pawT < 0) {
+				break;
+			}
+			float p = i / (float) (steps - 1);
+			float px = width * (0.05F + 0.9F * p);
+			float py = height * (0.92F - 0.7F * p) + Mth.sin(p * Mth.PI) * height * 0.08F;
+			// Left and right feet either side of the path
+			float side = (i % 2 == 0 ? -1 : 1) * 9F;
+			px += -Mth.sin(angle) * side;
+			py += Mth.cos(angle) * side;
+			// Stomp: lands big and settles
+			float stomp = 1F + 0.7F * Math.max(0F, 1F - pawT / 140F);
+			float alpha = Math.min(pawT / 60F, 1F) * fade * 0.85F;
+			int color = tier == DropTier.RNGESUS ? rainbow(t, i * 8) : i % 2 == 0 ? tier.color : 0xFFB3D9;
+			pose.pushMatrix();
+			pose.translate(px, py);
+			pose.rotate(angle + Mth.HALF_PI);
+			pose.scale(2F * stomp, 2F * stomp);
+			for (int r = 0; r < PAW.length; r++) {
+				for (int c = 0; c < PAW[r].length(); c++) {
+					if (PAW[r].charAt(c) == 'X') {
+						graphics.fill(c - 4, r - 4, c - 3, r - 3, argb(alpha, color));
+					}
+				}
+			}
+			pose.popMatrix();
+		}
+	}
+
+	/**
+	 * Kitty style title: a ball of yarn rolls in from the left, spelling the title out in stitched letters as it
+	 * goes and trailing a wavy thread under them.
+	 */
+	private void renderYarnTitle(GuiGraphicsExtractor graphics, Font font, float cx, float y, long t, float fade) {
+		float scale = Math.min(2.4F, (graphics.guiWidth() - 40F) / font.width(title));
+		float textWidth = font.width(title) * scale;
+		float left = cx - textWidth / 2F;
+		long rollMs = 60L * title.length();
+		float progress = Math.min(t / (float) rollMs, 1F);
+		float ballX = left + textWidth * progress;
+		float baseY = y + 9 * scale + 3;
+		int yarn = tier == DropTier.RNGESUS ? rainbow(t, 0) : tier.color;
+		Matrix3x2fStack pose = graphics.pose();
+
+		// The thread, wavy, from the start to the ball
+		for (float x = left; x < ballX; x += 2) {
+			int wy = (int) (baseY + Mth.sin((x - left) / 6F) * 2F);
+			graphics.fill((int) x, wy, (int) x + 2, wy + 1, argb(fade * 0.9F, yarn));
+		}
+		// Letters it has rolled past, with a stitched dashed edge
+		for (int i = 0; i < title.length(); i++) {
+			float letterX = left + font.width(title.substring(0, i)) * scale;
+			if (letterX > ballX) {
+				break;
+			}
+			float pop = Math.min((ballX - letterX) / 20F, 1F);
+			String letter = String.valueOf(title.charAt(i));
+			int color = tier == DropTier.RNGESUS ? rainbow(t, i * 3) : tier.color;
+			pose.pushMatrix();
+			pose.translate(letterX, y + (1F - pop) * 6F);
+			pose.scale(scale, scale);
+			graphics.text(font, letter, 1, 1, argb(fade * pop * 0.6F, 0xFFFFFF), false);
+			graphics.text(font, letter, 0, 0, argb(fade * pop, color), false);
+			pose.popMatrix();
+		}
+		// The ball itself, spinning as it rolls (it stays at the end once it's done)
+		float spin = t / 90F;
+		pose.pushMatrix();
+		pose.translate(ballX + 8, baseY - 6);
+		pose.rotate(spin);
+		graphics.fill(-6, -5, 6, 5, argb(fade, yarn));
+		graphics.fill(-5, -6, 5, 6, argb(fade, yarn));
+		for (int i = -4; i <= 4; i += 3) {
+			graphics.fill(i, -5, i + 1, 5, argb(fade * 0.6F, 0xFFFFFF));
+		}
+		graphics.fill(-5, -1, 5, 0, argb(fade * 0.5F, 0xFFFFFF));
+		pose.popMatrix();
 	}
 
 	/** Each letter drops in with a bounce, staggered left to right; RNGesus letters each get their own hue. */

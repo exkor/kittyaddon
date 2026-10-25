@@ -9,6 +9,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.kitty.Kitty;
+import com.exkor.kittyaddon.kitty.KittySounds;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.skyblock.LootSource;
@@ -210,7 +211,11 @@ public final class CaseOpening {
 		// Counts this drop too: ChestReveal logs before the reel starts
 		statTrak = (int) DropLog.read().stream().filter(e -> winnerName.equals(e.item())).count();
 
-		play(SoundEvents.VAULT_OPEN_SHUTTER, 0.8F, introMs > 0 ? 0.5F : 0F);
+		if (KittySounds.enabled() && introMs > 0) {
+			KittySounds.play(KittySounds.Cue.CASE_APPEAR, 0);
+		} else {
+			play(SoundEvents.VAULT_OPEN_SHUTTER, 0.8F, introMs > 0 ? 0.5F : 0F);
+		}
 	}
 
 	/** @param cardTier the card's grade, or {@code null} for the winner (uses the drop's tier) */
@@ -258,6 +263,11 @@ public final class CaseOpening {
 	 * floor emblem and a lock on the right where the key goes in.
 	 */
 	private void drawIntro(GuiGraphicsExtractor graphics, int width, int height, long t) {
+		introSounds(t);
+		if (KittyConfig.get().kittyCase) {
+			drawKittyIntro(graphics, width, height, t);
+			return;
+		}
 		float cx = width / 2F;
 		float cy = height * 0.5F;
 		float appear = easeOutBack(Math.min(t / 350F, 1F));
@@ -366,16 +376,187 @@ public final class CaseOpening {
 
 		graphics.centeredText(font, source.title(), (int) cx, (int) (cy - 84), a(alpha * 0.8F, THEME_PINK_PALE));
 
+	}
+
+	/** Key click at 700ms, lid at 850ms, for both case styles. */
+	private void introSounds(long t) {
 		if (!keyClicked && t >= 700) {
 			keyClicked = true;
-			play(SoundEvents.LEVER_CLICK, 1.7F, 0.5F);
-			play(SoundEvents.VAULT_INSERT_ITEM, 1.0F, 0.6F);
+			if (KittySounds.enabled()) {
+				KittySounds.play(KittySounds.Cue.KEY_IN, 0);
+			} else {
+				play(SoundEvents.LEVER_CLICK, 1.7F, 0.5F);
+				play(SoundEvents.VAULT_INSERT_ITEM, 1.0F, 0.6F);
+			}
 		}
 		if (!lidOpened && t >= 850) {
 			lidOpened = true;
-			play(SoundEvents.IRON_TRAPDOOR_OPEN, 0.7F, 0.6F);
-			play(SoundEvents.CHEST_OPEN, 1.2F, 0.4F);
+			if (KittySounds.enabled()) {
+				KittySounds.play(KittySounds.Cue.LID_OPEN, 0);
+			} else {
+				play(SoundEvents.IRON_TRAPDOOR_OPEN, 0.7F, 0.6F);
+				play(SoundEvents.CHEST_OPEN, 1.2F, 0.4F);
+			}
 		}
+	}
+
+	/**
+	 * The kitty case: a black box with a cat face on the front (eyes that blink, then go ^ ^ when it opens), whiskers,
+	 * paws, a swishing tail, cat ears on the lid, a collar with a bell for a lock and a fish for a key.
+	 */
+	private void drawKittyIntro(GuiGraphicsExtractor graphics, int width, int height, long t) {
+		float cx = width / 2F;
+		float cy = height * 0.5F;
+		float appear = easeOutBack(Math.min(t / 350F, 1F));
+		float leave = t > introMs - 300 ? 1F - (t - (introMs - 300)) / 300F : 1F;
+		Matrix3x2fStack pose = graphics.pose();
+		Font font = Minecraft.getInstance().font;
+
+		pose.pushMatrix();
+		pose.translate(cx, cy);
+		pose.scale(appear * (0.9F + 0.1F * leave), appear * (0.9F + 0.1F * leave));
+
+		int w = 84;
+		int h = 46;
+		int lidH = 16;
+		int alpha = (int) (255 * Mth.clamp(leave, 0F, 1F));
+		int fur = 0x1E1B21;
+		int furDark = 0x09080A;
+		float lid = t < 850 ? 0F : easeOutCubic(Math.min((t - 850) / 450F, 1F));
+
+		graphics.fillGradient(-w - 30, h, w + 30, h + 24, a(alpha * 0.7F, 0x000000), a(0, 0x000000));
+		if (lid > 0) {
+			graphics.fillGradient(-w + 6, -h + lidH - (int) (lid * 26), w - 6, -h + lidH + 2,
+					a(alpha * 0.9F * lid, 0xFFD6EA), a(0, 0xFFD6EA));
+		}
+
+		// Tail curling up out of the right side, swishing
+		float swish = Mth.sin(t / 160F) * 6F;
+		for (int i = 0; i < 14; i++) {
+			float p = i / 13F;
+			int tx = (int) (w - 2 + p * 22 + Mth.sin(p * 2.2F) * 4);
+			int ty = (int) (20 - p * 46 + Mth.sin(p * 3F) * swish * p);
+			graphics.fill(tx, ty, tx + 7, ty + 7, a(alpha, i > 10 ? THEME_PINK : fur));
+		}
+
+		// Body
+		chamfer(graphics, -w, -h + lidH, w, h, 8, a(alpha, fur), a(alpha, furDark));
+
+		// Face: blinking eyes that turn into happy ^ ^ once the lid opens
+		boolean blink = t > 380 && t < 470;
+		for (int side : new int[] {-1, 1}) {
+			int ex = side * 30;
+			int ey = -8;
+			// Blush
+			graphics.fill(ex - 10 + side * 4, ey + 14, ex + 10 + side * 4, ey + 19, a(alpha * 0.45F, THEME_PINK));
+			if (lid > 0) {
+				for (int i = 0; i < 6; i++) {
+					graphics.fill(ex - 7 + i, ey + 6 - i, ex - 5 + i, ey + 8 - i, a(alpha, THEME_PINK_PALE));
+					graphics.fill(ex + 5 - i, ey + 6 - i, ex + 7 - i, ey + 8 - i, a(alpha, THEME_PINK_PALE));
+				}
+			} else if (blink) {
+				graphics.fill(ex - 8, ey + 4, ex + 8, ey + 6, a(alpha, THEME_PINK_PALE));
+			} else {
+				graphics.fill(ex - 8, ey - 4, ex + 8, ey + 10, a(alpha, 0xC8F25A));
+				graphics.fill(ex - 6, ey - 6, ex + 6, ey + 12, a(alpha, 0xC8F25A));
+				// Slit pupils glancing at the key, then back
+				int look = t < 700 ? 2 : 0;
+				graphics.fill(ex - 1 + look, ey - 4, ex + 2 + look, ey + 10, a(alpha, 0x111111));
+				graphics.fill(ex - 5, ey - 3, ex - 3, ey - 1, a(alpha, 0xFFFFFF));
+			}
+		}
+		// Nose and w mouth
+		for (int i = 0; i < 4; i++) {
+			graphics.fill(-4 + i, 6 + i, 4 - i, 7 + i, a(alpha, THEME_PINK));
+		}
+		graphics.fill(-5, 11, -3, 13, a(alpha, THEME_PINK_PALE));
+		graphics.fill(-3, 13, -1, 14, a(alpha, THEME_PINK_PALE));
+		graphics.fill(-1, 11, 1, 13, a(alpha, THEME_PINK_PALE));
+		graphics.fill(1, 13, 3, 14, a(alpha, THEME_PINK_PALE));
+		graphics.fill(3, 11, 5, 13, a(alpha, THEME_PINK_PALE));
+		// Whiskers poking out past the sides
+		for (int side : new int[] {-1, 1}) {
+			for (int i = 0; i < 3; i++) {
+				int wy = 4 + i * 5;
+				for (int seg = 0; seg < 5; seg++) {
+					int x0 = side < 0 ? -w + 18 - seg * 8 : w - 26 + seg * 8;
+					int y0 = wy + (i - 1) * seg;
+					graphics.fill(x0, y0, x0 + 8, y0 + 1, a(alpha * 0.8F, 0xE8E0F0));
+				}
+			}
+		}
+		// Collar with a bell (the lock) and a name tag with the floor
+		graphics.fill(-w + 4, 22, w - 4, 27, a(alpha, THEME_PINK));
+		graphics.fill(-w + 4, 27, w - 4, 28, a(alpha, THEME_PINK_DARK));
+		int bellX = 44;
+		graphics.fill(bellX - 6, 25, bellX + 6, 37, a(alpha, 0xFFC233));
+		graphics.fill(bellX - 4, 23, bellX + 4, 39, a(alpha, 0xFFC233));
+		graphics.fill(bellX - 2, 30, bellX + 2, 33, a(alpha, 0x5A3A00));
+		graphics.fill(-12, 28, 12, 42, a(alpha, 0xE8E0F0));
+		graphics.outline(-12, 28, 24, 14, a(alpha, THEME_PINK_DARK));
+		pose.pushMatrix();
+		pose.translate(0, 31);
+		graphics.centeredText(font, source.emblem(), 0, 0, a(alpha, 0x3A2048));
+		pose.popMatrix();
+		// Front paws
+		for (int side : new int[] {-1, 1}) {
+			int px = side * 52;
+			graphics.fill(px - 10, h - 6, px + 10, h + 4, a(alpha, 0xE8E0F0));
+			graphics.fill(px - 8, h - 8, px + 8, h + 6, a(alpha, 0xE8E0F0));
+			for (int toe = -1; toe <= 1; toe++) {
+				graphics.fill(px + toe * 5, h - 4, px + toe * 5 + 1, h + 2, a(alpha, 0xB8A8C0));
+			}
+		}
+
+		// Fish-shaped key swimming into the bell, then a quarter turn
+		if (t < 1250) {
+			float slide = easeOutCubic(Mth.clamp((t - 250) / 450F, 0F, 1F));
+			float turn = easeOutCubic(Mth.clamp((t - 720) / 180F, 0F, 1F));
+			pose.pushMatrix();
+			pose.translate(bellX + (1F - slide) * 120F, 31);
+			pose.scale(1F, Math.max(Mth.cos(turn * Mth.HALF_PI), 0.22F));
+			graphics.fill(0, -1, 10, 2, a(alpha, 0x8AD8FF));
+			graphics.fill(10, -5, 24, 6, a(alpha, 0x8AD8FF));
+			graphics.fill(12, -7, 22, 8, a(alpha, 0x8AD8FF));
+			graphics.fill(24, -1, 26, 2, a(alpha, 0x8AD8FF));
+			graphics.fill(26, -6, 30, 7, a(alpha, 0x5AB0E0));
+			graphics.fill(13, -3, 15, -1, a(alpha, 0x111111));
+			pose.popMatrix();
+		}
+
+		// Lid with cat ears, lifting off
+		pose.pushMatrix();
+		pose.translate(0, -lid * 26);
+		for (int ear : new int[] {-w + 14, w - 38}) {
+			for (int row = 0; row < 14; row++) {
+				int half = row + 2;
+				graphics.fill(ear + 12 - half, -h - 14 + row, ear + 12 + half, -h - 13 + row, a(alpha, 0x29252D));
+				if (row > 4) {
+					graphics.fill(ear + 12 - half + 4, -h - 14 + row, ear + 12 + half - 4, -h - 13 + row, a(alpha, THEME_PINK));
+				}
+			}
+		}
+		chamfer(graphics, -w, -h, w, -h + lidH, 8, a(alpha, 0x29252D), a(alpha, 0x141216));
+		graphics.fill(-w + 6, -h + lidH - 1, w - 6, -h + lidH, a(alpha, THEME_PINK_DARK));
+		pose.pushMatrix();
+		pose.translate(0, -h + 5);
+		pose.scale(0.75F, 0.75F);
+		graphics.centeredText(font, "KITTY CASE", 0, 0, a(alpha * 0.8F, THEME_PINK_PALE));
+		pose.popMatrix();
+		if (t < 850) {
+			Kitty.drawCameo(graphics, -w + 34, -h - 7, 2, false, false, t, leave);
+		}
+		pose.popMatrix();
+
+		if (t >= 850) {
+			float jump = easeOutCubic(Math.min((t - 850) / 400F, 1F));
+			float jx = Mth.lerp(jump, -w + 34, -w - 30);
+			float jy = Mth.lerp(jump, -h - 7 - lid * 26, h) - Mth.sin(jump * Mth.PI) * 30;
+			Kitty.drawCameo(graphics, jx, jy, 2, false, false, t, leave);
+		}
+
+		pose.popMatrix();
+		graphics.centeredText(font, source.title(), (int) cx, (int) (cy - 96), a(alpha * 0.8F, THEME_PINK_PALE));
 	}
 
 	/** A rectangle with stepped (chamfered) corners, top color fading to bottom color. */
@@ -425,8 +606,12 @@ public final class CaseOpening {
 		if (!landed && t >= stop) {
 			landed = true;
 			Kitty.react(winnerGold ? DropTier.RNGESUS : tier, winnerStack, winnerName, subtitle);
-			play(SoundEvents.ANVIL_LAND, 1.4F, 0.25F);
-			play(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6F, 0.9F);
+			if (KittySounds.enabled()) {
+				KittySounds.play(KittySounds.Cue.LAND, 0);
+			} else {
+				play(SoundEvents.ANVIL_LAND, 1.4F, 0.25F);
+				play(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6F, 0.9F);
+			}
 			if (KittyConfig.get().screenShake) {
 				ScreenShake.trigger(1.4F, 350);
 			}
@@ -460,7 +645,11 @@ public final class CaseOpening {
 				flash = Math.max(0F, 1F - Math.abs(cardCenter - centerX) / (STRIDE * 0.75F));
 				if (flash > 0.8F && lastFlashIndex != i) {
 					lastFlashIndex = i;
-					play(SoundEvents.NOTE_BLOCK_CHIME.value(), 2F, 0.35F);
+					if (KittySounds.enabled()) {
+						KittySounds.play(KittySounds.Cue.GOLD_PASS, 0);
+					} else {
+						play(SoundEvents.NOTE_BLOCK_CHIME.value(), 2F, 0.35F);
+					}
 				}
 			}
 			drawCard(graphics, card, Math.round(cardCenter) - CARD_WIDTH / 2, top + 6, landed && i == WINNER_INDEX, t, speed, flash);
@@ -492,6 +681,17 @@ public final class CaseOpening {
 
 	private static void drawCard(GuiGraphicsExtractor graphics, Card card, int x, int y, boolean winner, long t, float speed, float flash) {
 		int color = card.color();
+		if (KittyConfig.get().kittyCase) {
+			// Little cat ears on top of every card, in its grade color
+			for (int ear : new int[] {x + 5, x + CARD_WIDTH - 15}) {
+				for (int row = 0; row < 5; row++) {
+					graphics.fill(ear + 5 - row - 1, y - 5 + row, ear + 5 + row + 1, y - 4 + row, 0xFF000000 | color);
+					if (row >= 2) {
+						graphics.fill(ear + 5 - row + 1, y - 5 + row, ear + 5 + row - 1, y - 4 + row, 0xFFFFD6EA);
+					}
+				}
+			}
+		}
 		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, card.gold() ? 0xFF2E2716 : 0xFF141216);
 		graphics.fillGradient(x, y + CARD_HEIGHT / 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0x00000000, 0x60000000 | color & 0xFFFFFF);
 		graphics.fill(x, y + CARD_HEIGHT - 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0xFF000000 | color);
@@ -529,7 +729,11 @@ public final class CaseOpening {
 	private void playTick(int markerX, float firstCardCenter, float speed) {
 		int index = (int) Math.floor((markerX - firstCardCenter + STRIDE / 2F) / STRIDE);
 		if (lastTickIndex != -1 && index != lastTickIndex && !landed) {
-			play(SoundEvents.UI_BUTTON_CLICK.value(), 1.3F + Math.min(speed / 30F, 0.9F), 0.25F);
+			if (KittySounds.enabled()) {
+				KittySounds.play(KittySounds.Cue.TICK, speed);
+			} else {
+				play(SoundEvents.UI_BUTTON_CLICK.value(), 1.3F + Math.min(speed / 30F, 0.9F), 0.25F);
+			}
 		}
 		lastTickIndex = index;
 	}
@@ -543,8 +747,12 @@ public final class CaseOpening {
 			}
 		}
 		if (winnerGold) {
-			play(SoundEvents.TOTEM_USE, 1.3F, 0.5F);
-			play(SoundEvents.PLAYER_LEVELUP, 0.8F, 0.7F);
+			if (KittySounds.enabled()) {
+				KittySounds.play(KittySounds.Cue.GOLD_REVEAL, 0);
+			} else {
+				play(SoundEvents.TOTEM_USE, 1.3F, 0.5F);
+				play(SoundEvents.PLAYER_LEVELUP, 0.8F, 0.7F);
+			}
 			if (KittyConfig.get().screenShake) {
 				ScreenShake.trigger(2.2F, 700);
 			}

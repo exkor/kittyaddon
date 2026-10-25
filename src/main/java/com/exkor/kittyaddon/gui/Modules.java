@@ -86,7 +86,10 @@ public final class Modules {
 									}, c -> c == KittySprite.Corner.BOTTOM_RIGHT ? "Right" : "Left"),
 							new Setting.Choice<>("Size", "Pixel size", List.of(1, 2, 3, 4),
 									() -> cfg().kittyScale, v -> cfg().kittyScale = v, v -> v + "x"),
-							new Setting.Bool("Name", "Show its name above it", () -> cfg().kittyShowName, v -> cfg().kittyShowName = v))),
+							new Setting.Bool("Name", "Show its name above it", () -> cfg().kittyShowName, v -> cfg().kittyShowName = v),
+							new Setting.Bool("CatCase", "Cat-shaped case with cat-eared reel cards", () -> cfg().kittyCase, v -> cfg().kittyCase = v),
+							new Setting.Bool("PawDrops", "Paw prints and a yarn title instead of confetti", () -> cfg().kittyDrops, v -> cfg().kittyDrops = v),
+							new Setting.Bool("Meows", "Meows, purrs and yowls instead of the drop and case sounds", () -> cfg().kittySounds, v -> cfg().kittySounds = v))),
 			new Module("InfoHUD", Category.HUD, "SkyBlock area and last drop", () -> cfg().infoHud, v -> cfg().infoHud = v, List.of()),
 
 			new Module("ClickGUI", Category.CLIENT, "This menu. Open with Right Shift or /kittyaddon",

@@ -102,6 +102,12 @@ public final class KittyConfig {
 	public boolean pawCursor = true;
 	/** Pastel cat-eared look for the click GUI. */
 	public boolean kittyTheme = false;
+	/** Meows and purrs instead of the drop and case opening sounds. */
+	public boolean kittySounds = false;
+	/** Cat-shaped case with cat-eared reel cards. */
+	public boolean kittyCase = false;
+	/** Paw prints and a yarn title instead of confetti for drop animations. */
+	public boolean kittyDrops = false;
 
 	// Client
 	public Accent accent = Accent.RED;

@@ -1,6 +1,7 @@
 package com.exkor.kittyaddon.animation;
 
 import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.kitty.KittySounds;
 
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -82,6 +83,9 @@ public enum DropTier {
 	}
 
 	public SoundInstance[] sounds() {
+		if (KittySounds.enabled()) {
+			return KittySounds.forTier(this);
+		}
 		return switch (this) {
 			case RARE -> new SoundInstance[] {SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1.6F)};
 			case VERY_RARE -> new SoundInstance[] {SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.3F)};

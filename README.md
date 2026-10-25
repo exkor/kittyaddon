@@ -26,6 +26,9 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: n
   Necron helmet. Click it with chat open to pet it, drag it to move it. It also rides the case in case openings.
   `/kittyaddon kitty` opens its stats and wardrobe
 - Kitty theme for the click GUI (pastel panels with cat ears, paw print toggles) and a paw print cursor
+- Kitty styles (Kitty module settings): a cat-shaped case (face, whiskers, collar bell lock, fish key, cat-eared
+  reel cards), paw print trails with a yarn-spelled title for drop animations, and a sound pack of meows, purrs
+  and yowls for drops and case openings
 - Click GUI (Right Shift) with draggable category panels, accent colors / rainbow, watermark and ArrayList HUD
 
 ## Building
