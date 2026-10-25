@@ -6,6 +6,7 @@ import java.util.Locale;
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.config.KittyConfig.Accent;
+import com.exkor.kittyaddon.config.KittyConfig.CasePick;
 import com.exkor.kittyaddon.config.KittyConfig.Popup;
 import com.exkor.kittyaddon.gui.Module.Category;
 
@@ -30,6 +31,9 @@ public final class Modules {
 			new Module("CaseOpening", Category.DUNGEONS, "CS:GO style reel for dungeon chest rewards",
 					() -> cfg().caseOpening, v -> cfg().caseOpening = v, List.of(
 							new Setting.Bool("HideRewards", "Cover reward chests until the reel lands", () -> cfg().hideChestRewards, v -> cfg().hideChestRewards = v),
+							new Setting.Choice<>("PickBy", "Land on the most valuable item (Price) or the rarest by RNG meter (Rarity)",
+									List.of(CasePick.values()), () -> cfg().casePick, v -> cfg().casePick = v,
+									p -> p == CasePick.PRICE ? "Price" : "Rarity"),
 							new Setting.Number("SpinTime", "How long the reel spins", 2, 10, 0.5,
 									() -> cfg().spinSeconds, v -> cfg().spinSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)))),
 

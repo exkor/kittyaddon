@@ -23,6 +23,9 @@ public final class KittyConfig {
 	/** Which tiers pop the item up in your face like a totem. */
 	public enum Popup { OFF, RNGESUS, CRAZY_RARE_AND_UP }
 
+	/** How a reward chest's case opening picks the item to land on. */
+	public enum CasePick { PRICE, RARITY }
+
 	/** Click GUI and HUD accent color. */
 	public enum Accent {
 		RED("Red", 0xE0303A),
@@ -69,6 +72,7 @@ public final class KittyConfig {
 	// Dungeon chests
 	public boolean caseOpening = true;
 	public boolean hideChestRewards = true;
+	public CasePick casePick = CasePick.PRICE;
 	public float spinSeconds = 5.5F;
 
 	// HUD
@@ -105,6 +109,9 @@ public final class KittyConfig {
 		}
 		if (instance.itemPopup == null) {
 			instance.itemPopup = Popup.RNGESUS;
+		}
+		if (instance.casePick == null) {
+			instance.casePick = CasePick.PRICE;
 		}
 		if (instance.accent == null) {
 			instance.accent = Accent.RED;

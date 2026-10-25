@@ -1,6 +1,7 @@
 package com.exkor.kittyaddon.animation;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -8,6 +9,7 @@ import java.util.regex.Pattern;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
+import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.DungeonLoot;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
@@ -30,8 +32,9 @@ import net.minecraft.world.item.component.ItemLore;
 
 /**
  * Hides a dungeon reward chest's contents behind a case opening. When a reward chest opens, its slots are
- * covered, the most valuable item (highest RNG meter score) is picked from the contents, and the reel lands
- * on it before the cover lifts. The "RARE REWARD!" chat line is held back until then so it can't spoil it.
+ * covered, the item to land on is picked from the contents (the most valuable by live price, or the rarest by
+ * RNG meter score, depending on the CaseOpening PickBy setting), and the reel lands on it before the cover
+ * lifts. The "RARE REWARD!" chat line is held back until then so it can't spoil it.
  */
 public final class ChestReveal {
 	/** Reward chest screen titles: "Bedrock", "Bedrock Chest", and the odd "Bedrock Chest Chest". */
@@ -163,10 +166,11 @@ public final class ChestReveal {
 		return container.getMenu().slots.stream().filter(slot -> !(slot.container instanceof Inventory)).toList();
 	}
 
+	private record Candidate(String name, Component component, long meter, Double price) {
+	}
+
 	private static void pickWinner() {
-		String bestName = null;
-		Component bestComponent = null;
-		long bestScore = -1;
+		List<Candidate> candidates = new ArrayList<>();
 		for (Slot slot : chestSlots()) {
 			ItemStack stack = slot.getItem();
 			if (stack.isEmpty()) {
@@ -174,18 +178,28 @@ public final class ChestReveal {
 			}
 			String name = lootName(stack);
 			DropChances.DropInfo info = name != null ? DropChances.get(name) : null;
-			if (info != null && info.meter() != null && info.meter() > bestScore) {
-				bestScore = info.meter();
-				bestName = name;
-				bestComponent = stack.getHoverName();
+			if (info != null && info.meter() != null) {
+				candidates.add(new Candidate(name, stack.getHoverName(), info.meter(), Prices.get(info.id())));
 			}
 		}
 
-		if (bestName == null) {
+		if (candidates.isEmpty()) {
 			// Nothing we know (e.g. only essence), so there's nothing to reveal
 			finish();
 			return;
 		}
+
+		// By price: the most valuable item, e.g. Necron's Handle (~390M) over an M7 fish (~215k) even though the
+		// fish has the higher meter score. Falls back to rarity when no prices are loaded for these items.
+		boolean byPrice = KittyConfig.get().casePick == KittyConfig.CasePick.PRICE
+				&& candidates.stream().anyMatch(c -> c.price() != null);
+		Comparator<Candidate> order = byPrice
+				? Comparator.comparingDouble((Candidate c) -> c.price() != null ? c.price() : -1).thenComparingLong(Candidate::meter)
+				: Comparator.comparingLong(Candidate::meter);
+		Candidate best = candidates.stream().max(order).orElseThrow();
+		String bestName = best.name();
+		Component bestComponent = best.component();
+		long bestScore = best.meter();
 
 		DropTier tier = DropTier.fromMeterScore(bestScore);
 		String subtitle = "RNG meter: " + String.format(Locale.ROOT, "%,d", bestScore) + " score";
