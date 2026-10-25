@@ -3,6 +3,7 @@
 	"package": "com.exkor.kittyaddon.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractContainerScreenAccessor",
 		"EntityMixin",
 		"GameRendererMixin",
 		"MinecraftMixin"

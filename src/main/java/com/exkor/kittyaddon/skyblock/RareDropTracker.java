@@ -54,6 +54,7 @@ public final class RareDropTracker {
 		String text = SkyBlockState.clean(message.getString());
 		OverdueTracker.onChat(text);
 		Slayer.onChat(text);
+		SeaCreatures.onChat(text);
 		handle(message);
 	}
 

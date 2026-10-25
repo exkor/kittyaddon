@@ -26,6 +26,7 @@ import com.exkor.kittyaddon.skyblock.LootSource;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
+import com.exkor.kittyaddon.skyblock.SeaCreatures;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -41,6 +42,8 @@ import net.minecraft.network.chat.Component;
  * /kittyaddon overdue — attempts since each rare drop vs. its odds.
  * /kittyaddon slayers — slayer drop collection.
  * /kittyaddon kills — slayer kill time stats.
+ * /kittyaddon fishing — sea creatures caught, and catches since each rare one.
+ * /kittyaddon testcatch [double] &lt;sea creature&gt; — previews a rare sea creature alert.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
  * /kittyaddon simulate &lt;chat line&gt; — runs a fake drop message through detection, using &amp; for color codes.
@@ -54,6 +57,13 @@ final class KittyAddonCommand {
 				.executes(KittyAddonCommand::openConfig)
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
+				.then(literal("fishing").executes(KittyAddonCommand::fishing))
+				.then(literal("testcatch")
+						.executes(ctx -> testCatch(ctx, "Lord Jawbus"))
+						.then(argument("creature", StringArgumentType.greedyString())
+								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+										SeaCreatures.all().values().stream().filter(SeaCreatures.Creature::rare).map(SeaCreatures.Creature::name), builder))
+								.executes(ctx -> testCatch(ctx, StringArgumentType.getString(ctx, "creature")))))
 				.then(literal("kills").executes(ctx -> {
 					KittyAddon.openNextTick(new KillStatsScreen());
 					return 1;
@@ -161,9 +171,47 @@ final class KittyAddonCommand {
 				line.append(Component.literal(String.format(Locale.ROOT, "%,d / %,d (%.2fx)", row.attempts(), Math.round(row.expected()), ratio))
 						.withStyle(color));
 			} else {
-				line.append(Component.literal(String.format(Locale.ROOT, "%,d runs", row.attempts())).withStyle(ChatFormatting.GRAY));
+				line.append(Component.literal(String.format(Locale.ROOT, "%,d %s", row.attempts(), row.unit())).withStyle(ChatFormatting.GRAY));
 			}
 			source.sendFeedback(line);
+		}
+		return 1;
+	}
+
+	/** Sea creatures you've caught, rare ones with catches since your last. */
+	private static int fishing(CommandContext<FabricClientCommandSource> ctx) {
+		FabricClientCommandSource source = ctx.getSource();
+		List<SeaCreatures.Creature> caught = SeaCreatures.all().values().stream()
+				.filter(c -> OverdueTracker.caught(c.name()) > 0 || c.rare() && OverdueTracker.sinceLast(c.name()) != null)
+				.sorted(Comparator.comparingInt(SeaCreatures.Creature::rarityIndex).reversed()
+						.thenComparing(Comparator.comparingInt((SeaCreatures.Creature c) -> OverdueTracker.caught(c.name())).reversed()))
+				.toList();
+		if (caught.isEmpty()) {
+			source.sendFeedback(Component.literal("No sea creatures caught yet. Catches are counted on SkyBlock.").withStyle(ChatFormatting.GRAY));
+			return 1;
+		}
+		int total = caught.stream().mapToInt(c -> OverdueTracker.caught(c.name())).sum();
+		source.sendFeedback(Component.literal("KittyAddon fishing: ").withStyle(ChatFormatting.GOLD)
+				.append(Component.literal(String.format(Locale.ROOT, "%,d sea creatures caught", total)).withStyle(ChatFormatting.YELLOW)));
+		for (SeaCreatures.Creature c : caught.subList(0, Math.min(15, caught.size()))) {
+			var line = Component.literal(" " + c.name()).withColor(c.color())
+					.append(Component.literal(String.format(Locale.ROOT, " x%,d", OverdueTracker.caught(c.name()))).withStyle(ChatFormatting.WHITE));
+			Integer since = c.rare() ? OverdueTracker.sinceLast(c.name()) : null;
+			if (since != null) {
+				line.append(Component.literal(String.format(Locale.ROOT, "  %,d catches since your last", since)).withStyle(ChatFormatting.GRAY));
+			}
+			source.sendFeedback(line);
+		}
+		return 1;
+	}
+
+	/** Plays a rare sea creature alert, e.g. "/kittyaddon testcatch double Thunder". */
+	private static int testCatch(CommandContext<FabricClientCommandSource> ctx, String input) {
+		boolean doubleHook = input.startsWith("double ");
+		String name = doubleHook ? input.substring(7) : input;
+		if (!SeaCreatures.simulate(name, doubleHook)) {
+			ctx.getSource().sendError(Component.literal("Unknown sea creature " + name));
+			return 0;
 		}
 		return 1;
 	}

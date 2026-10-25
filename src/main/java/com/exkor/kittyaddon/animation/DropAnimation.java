@@ -34,6 +34,8 @@ final class DropAnimation {
 	private static final int[] CONFETTI_COLORS = {0xFF5555, 0xFFAA00, 0xFFFF55, 0x55FF55, 0x55FFFF, 0x5599FF, 0xFF55FF, 0xFFFFFF};
 
 	private final DropTier tier;
+	/** The big text at the top, normally the tier's ("CRAZY RARE DROP!"). */
+	private final String title;
 	private final String itemName;
 	private final int itemColor;
 	private final String subtitle;
@@ -46,21 +48,30 @@ final class DropAnimation {
 	private boolean started;
 
 	DropAnimation(DropTier tier, String itemName, int itemColor, String subtitle, String priceId) {
+		this(tier, tier.title, DropChances.createStack(itemName), itemName, itemColor, subtitle, priceId);
+	}
+
+	DropAnimation(DropTier tier, String title, ItemStack icon, String itemName, int itemColor, String subtitle, String priceId) {
 		this.tier = tier;
+		this.title = title;
 		this.itemName = itemName;
 		this.itemColor = itemColor;
 		this.subtitle = subtitle;
 		this.priceId = priceId;
-		this.icon = DropChances.createStack(itemName);
+		this.icon = icon;
 	}
 
 	/** Animations wait in a queue, so the clock starts when one actually begins playing. */
 	DropAnimation restarted() {
-		return new DropAnimation(tier, itemName, itemColor, subtitle, priceId);
+		return new DropAnimation(tier, title, icon, itemName, itemColor, subtitle, priceId);
 	}
 
 	DropTier tier() {
 		return tier;
+	}
+
+	ItemStack icon() {
+		return icon;
 	}
 
 	String itemName() {
@@ -110,8 +121,8 @@ final class DropAnimation {
 
 	/** Each letter drops in with a bounce, staggered left to right; RNGesus letters each get their own hue. */
 	private void renderTitle(GuiGraphicsExtractor graphics, Font font, float cx, float y, long t, float fade) {
-		float scale = 2.4F;
-		String title = tier.title;
+		// Shrinks long titles ("DOUBLE MYTHIC SEA CREATURE!") to fit small screens
+		float scale = Math.min(2.4F, (graphics.guiWidth() - 20F) / font.width(title));
 		float left = cx - font.width(title) * scale / 2F;
 		Matrix3x2fStack pose = graphics.pose();
 		for (int i = 0; i < title.length(); i++) {

@@ -37,6 +37,11 @@ LOOT_OUTPUT = ASSETS / "dungeon_loot.json"
 # Kuudra paid chest loot per tier ({"K5": {"Hellstorm Wand": 0.1, ...}}, chance per chest in percent)
 KUUDRA_OUTPUT = ASSETS / "kuudra_loot.json"
 KUUDRA_TIERS = ["Basic", "Hot", "Burning", "Fiery", "Infernal"]
+# Item display name to SkyBlock id, for pricing chest contents listed by name (Croesus chest lore)
+IDS_OUTPUT = ASSETS / "item_ids.json"
+# Sea creatures: catch message, rarity, icon and drops, for fishing alerts and the overdue tracker
+SEA_OUTPUT = ASSETS / "sea_creatures.json"
+SEA_CREATURES_URL = "https://raw.githubusercontent.com/hannibal002/SkyHanni-REPO/main/constants/SeaCreatures.json"
 SLAYER_BOSS = re.compile(r"^(Revenant Horror|Tarantula Broodfather|Sven Packmaster|Voidgloom Seraph|Inferno Demonlord|"
                          r"Riftstalker Bloodfiend) [IVX]+$")
 
@@ -52,22 +57,32 @@ WIKI_SLOT = re.compile(r"\{\{Slot\|([^}|]+)")
 NOT_CROP_DROPS = {"Ethereal Vine"}
 ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 LOWERCASE_WORDS = {"of", "the"}
+# NEU attribute shard ids to their bazaar ids, filled in by main()
+SHARD_IDS = {}
 PET_RARITIES = ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"]
 
 
+def shard_ids(attribute_shards):
+    """NEU id ("ATTRIBUTE_SHARD_MENDING;1") to bazaar id ("SHARD_KRAKEN") for attribute shards."""
+    return {a["internalName"]: a["bazaarName"] for a in attribute_shards.get("attributes", [])
+            if "internalName" in a and "bazaarName" in a}
+
+
 def load_repo(repo):
-    """Returns (items by id, rngscore constants)."""
+    """Returns (items by id, rngscore constants, attribute shard bazaar ids)."""
     items = {}
     if repo:
         for path in Path(repo, "items").glob("*.json"):
             items[path.stem] = json.loads(path.read_text(encoding="utf-8"))
         rngscore = json.loads(Path(repo, "constants/rngscore.json").read_text(encoding="utf-8"))
-        return items, rngscore
+        shards = json.loads(Path(repo, "constants/attribute_shards.json").read_text(encoding="utf-8"))
+        return items, rngscore, shard_ids(shards)
 
     print("Downloading NEU repo...", file=sys.stderr)
     with urllib.request.urlopen(REPO_TARBALL) as response:
         data = response.read()
     rngscore = {}
+    shards = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
         for member in tar:
             parts = member.name.split("/")
@@ -77,7 +92,9 @@ def load_repo(repo):
                 items[parts[2][:-5]] = json.load(tar.extractfile(member))
             elif parts[1] == "constants" and parts[2] == "rngscore.json":
                 rngscore = json.load(tar.extractfile(member))
-    return items, rngscore
+            elif parts[1] == "constants" and parts[2] == "attribute_shards.json":
+                shards = json.load(tar.extractfile(member))
+    return items, rngscore, shard_ids(shards)
 
 
 def fetch_wiki_pages(titles):
@@ -178,7 +195,8 @@ def visuals(item):
     model = ITEM_MODEL.search(nbt)
     texture = TEXTURE.search(nbt)
     # "id" is the SkyBlock item id, used to look up live prices in game
-    result = {"id": item.get("internalname", "")}
+    item_id = item.get("internalname", "")
+    result = {"id": SHARD_IDS.get(item_id, item_id)}
     if model and not model.group(1).startswith("minecraft:"):
         result["item"] = legacy_item(item)
         result["model"] = model.group(1)
@@ -327,8 +345,62 @@ def add_dungeon_loot(items, rngscore, chances):
                 entry["meter"] = min(score, entry.get("meter", score))
 
 
+def item_ids(items, shards):
+    """Display name to id for every item. Ultimate books show as "Ultimate Wise I" in game but are keyed
+    without the prefix, so both forms are added. Attribute shards use their bazaar id ("SHARD_KRAKEN")."""
+    ids = {}
+    for item_id, item in sorted(items.items()):
+        for name in display_names(item):
+            ids.setdefault(name, shards.get(item_id, item_id))
+            if item_id.startswith("ULTIMATE_") and not name.startswith("Enchanted Book ("):
+                ids.setdefault("Ultimate " + name, item_id)
+    return ids
+
+
+def sea_creatures(items, chances):
+    """Sea creatures from SkyHanni's repo (catch messages, rarity) joined with NEU's *_SC items (head icon and
+    drop table). Their rare drops (under 10%) are listed per creature for the overdue tracker."""
+    print("Downloading SkyHanni sea creatures...", file=sys.stderr)
+    request = urllib.request.Request(SEA_CREATURES_URL, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request) as response:
+        groups = json.load(response)
+
+    neu = {}
+    for item_id, item in items.items():
+        if item_id.endswith("_SC"):
+            neu[FORMAT_CODE.sub("", item.get("displayname", "")).removesuffix(" (Sea Creature)").strip()] = item
+
+    creatures = {}
+    for category, group in groups.items():
+        for name, creature in group.get("sea_creatures", {}).items():
+            if "chat_message" not in creature:
+                continue
+            entry = {"message": creature["chat_message"], "rarity": creature.get("rarity", "COMMON"),
+                     "rare": bool(creature.get("rare")), "category": category}
+            item = neu.get(name)
+            if item:
+                look = visuals(item)
+                entry.update({k: v for k, v in look.items() if k in ("item", "model", "texture")})
+                drops = {}
+                for recipe in item.get("recipes") or []:
+                    for drop in recipe.get("drops", []) if recipe.get("type") == "drops" else []:
+                        chance = parse_chance(drop.get("chance"))
+                        dropped = items.get(drop["id"].split(":")[0])
+                        names = display_names(dropped) if dropped else []
+                        if chance is not None and chance < 10 and names and names[0] in chances:
+                            drops[names[0]] = max(chance, drops.get(names[0], 0.0))
+                if drops:
+                    entry["drops"] = dict(sorted(drops.items(), key=lambda e: e[1]))
+            else:
+                print(f"  no NEU item for sea creature {name}", file=sys.stderr)
+            creatures[name] = entry
+    print(f"Sea creatures: {len(creatures)}", file=sys.stderr)
+    return creatures
+
+
 def main():
-    items, rngscore = load_repo(sys.argv[1] if len(sys.argv) > 1 else None)
+    items, rngscore, shards = load_repo(sys.argv[1] if len(sys.argv) > 1 else None)
+    SHARD_IDS.update(shards)
     chances = {}
 
     slayer_sources = {}
@@ -358,6 +430,12 @@ def main():
     add_slayer_meter(items, rngscore, chances)
     kuudra = add_kuudra_loot(items, chances)
 
+    try:
+        creatures = sea_creatures(items, chances)
+    except Exception as e:
+        print(f"SkyHanni repo unavailable, keeping old sea creatures: {e}", file=sys.stderr)
+        creatures = None
+
     loot = {}
     for floor, pool in rngscore.get("catacombs", {}).items():
         names = {}
@@ -372,6 +450,10 @@ def main():
     LOOT_OUTPUT.write_text(json.dumps(loot, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     KUUDRA_OUTPUT.write_text(json.dumps(kuudra, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     OUTPUT.write_text(json.dumps(dict(sorted(chances.items())), indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    # Compact: thousands of entries only looked up by name
+    IDS_OUTPUT.write_text(json.dumps(item_ids(items, shards), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    if creatures is not None:
+        SEA_OUTPUT.write_text(json.dumps(creatures, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(chances)} items to {OUTPUT}", file=sys.stderr)
 
 

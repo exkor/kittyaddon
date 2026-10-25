@@ -4,11 +4,11 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 import com.exkor.kittyaddon.config.KittyConfig;
-import com.exkor.kittyaddon.skyblock.DropChances;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.world.item.ItemStack;
 
 /** Plays drop animations one at a time; extra drops wait in a short queue. */
 public final class DropAnimations {
@@ -22,14 +22,23 @@ public final class DropAnimations {
 
 	/** @param priceId SkyBlock item id to show the current price for, or {@code null} */
 	public static void play(DropTier tier, String itemName, int itemColor, String subtitle, String priceId) {
+		enqueue(new DropAnimation(tier, itemName, itemColor, subtitle, priceId));
+	}
+
+	/** The same animation with its own title and icon, e.g. "MYTHIC SEA CREATURE!" with the creature's head. */
+	public static void play(DropTier tier, String title, ItemStack icon, String name, int color, String subtitle) {
+		enqueue(new DropAnimation(tier, title, icon, name, color, subtitle, null));
+	}
+
+	private static void enqueue(DropAnimation animation) {
 		KittyConfig config = KittyConfig.get();
-		if (!config.dropAnimations || tier.ordinal() < config.minimumTier.ordinal()) {
+		if (!config.dropAnimations || animation.tier().ordinal() < config.minimumTier.ordinal()) {
 			return;
 		}
 		if (queue.size() >= MAX_QUEUED) {
 			queue.pollFirst();
 		}
-		queue.addLast(new DropAnimation(tier, itemName, itemColor, subtitle, priceId));
+		queue.addLast(animation);
 	}
 
 	/** Whether an animation is playing or waiting to play. */
@@ -66,7 +75,7 @@ public final class DropAnimations {
 				}
 			}
 			if (config.shouldPopup(current.tier())) {
-				client.gameRenderer.displayItemActivation(DropChances.createStack(current.itemName()));
+				client.gameRenderer.displayItemActivation(current.icon());
 			}
 		}
 		current.render(graphics);

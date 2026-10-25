@@ -26,7 +26,8 @@ import net.minecraft.util.Util;
 /**
  * Counts attempts since your last drop of each item and compares them with its odds: slayer bosses killed for
  * slayer drops, crops broken for Rare Crops, Kuudra runs for Kuudra loot, and runs per floor for dungeon loot
- * (dungeon chests have no fixed odds, so those only show the count). Saved to config/kittyaddon/tracker.json.
+ * (dungeon chests have no fixed odds, so those only show the count), and sea creatures caught for their drops.
+ * Rare sea creatures themselves count catches since your last one. Saved to config/kittyaddon/tracker.json.
  */
 public final class OverdueTracker {
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("kittyaddon").resolve("tracker.json");
@@ -45,16 +46,27 @@ public final class OverdueTracker {
 	 */
 	private static final double MAX_SLAYER_CHANCE = 10;
 
-	/** Item name to attempts since it last dropped. */
+	/** Keys for sea creature counts: catches since your last one, and how many you've caught in total. */
+	private static final String SINCE = "since:";
+	private static final String CAUGHT = "caught:";
+
+	/** Item name to attempts since it last dropped (plus the sea creature counts above). */
 	private static Map<String, Integer> attempts = new HashMap<>();
 	private static boolean dirty;
 	private static long lastSaveMs;
 
 	/** What you're currently doing, for the HUD. */
-	public enum Activity { SLAYER, DUNGEON, KUUDRA, CROPS }
+	public enum Activity { SLAYER, DUNGEON, KUUDRA, CROPS, FISHING }
 
-	/** @param expected attempts you'd need on average, or {@code null} when the odds aren't fixed */
-	public record Row(String item, int attempts, Double expected) {
+	/**
+	 * @param expected attempts you'd need on average, or {@code null} when the odds aren't fixed
+	 * @param unit     what's counted when there are no odds ("runs", "catches")
+	 */
+	public record Row(String item, int attempts, Double expected, String unit) {
+		public Row(String item, int attempts, Double expected) {
+			this(item, attempts, expected, "runs");
+		}
+
 		public Double ratio() {
 			return expected != null ? attempts / expected : null;
 		}
@@ -90,6 +102,44 @@ public final class OverdueTracker {
 		}
 	}
 
+	/**
+	 * A sea creature was caught ({@code count} is 2 on a double hook): its drops get an attempt, other rare creatures
+	 * fished in the same place get a catch, and its own count starts over.
+	 * @return catches it took since the last one if it's a rare creature (null if none were counted yet)
+	 */
+	public static Integer onCatch(SeaCreatures.Creature creature, int count) {
+		if (Minecraft.getInstance().hasSingleplayerServer()) {
+			return sinceLast(creature.name());
+		}
+		increment(CAUGHT + creature.name(), count);
+		creature.drops().keySet().forEach(drop -> increment(drop, count));
+		Integer streak = null;
+		for (SeaCreatures.Creature rare : SeaCreatures.all().values()) {
+			if (!rare.rare() || !rare.category().equals(creature.category())) {
+				continue;
+			}
+			if (rare == creature) {
+				// The catch that got it counts toward it, and on a double hook the second one starts the new count
+				Integer before = attempts.put(SINCE + rare.name(), count - 1);
+				streak = before != null ? before + 1 : null;
+			} else {
+				increment(SINCE + rare.name(), count);
+			}
+		}
+		dirty = true;
+		return streak;
+	}
+
+	/** Catches since your last of this sea creature, or {@code null} if none were counted. */
+	public static Integer sinceLast(String creature) {
+		return attempts.get(SINCE + creature);
+	}
+
+	/** How many of this sea creature you've caught. */
+	public static int caught(String creature) {
+		return attempts.getOrDefault(CAUGHT + creature, 0);
+	}
+
 	/** You got the item: its count starts over. */
 	public static void onDrop(String item) {
 		if (Minecraft.getInstance().hasSingleplayerServer()) {
@@ -117,6 +167,8 @@ public final class OverdueTracker {
 			return Activity.KUUDRA;
 		} else if (isInGarden()) {
 			return Activity.CROPS;
+		} else if (SeaCreatures.isFishing()) {
+			return Activity.FISHING;
 		}
 		return null;
 	}
@@ -128,6 +180,7 @@ public final class OverdueTracker {
 			case DUNGEON -> "Catacombs " + DungeonLoot.currentFloor();
 			case KUUDRA -> LootSource.kuudra(KuudraLoot.currentTier()).title().replace(" CHEST", "");
 			case CROPS -> "Rare Crops";
+			case FISHING -> "Fishing";
 		};
 	}
 
@@ -149,6 +202,9 @@ public final class OverdueTracker {
 					.forEach((name, chance) -> rows.add(new Row(name, attempts.getOrDefault(name, 0), 100 / chance)));
 			case CROPS -> cropItems().forEach(name ->
 					rows.add(new Row(name, attempts.getOrDefault(name, 0), 100 / DropChances.get(name).chance())));
+			case FISHING -> {
+				return fishingRows(limit);
+			}
 		}
 		Comparator<Row> rarest = activity == Activity.DUNGEON
 				? Comparator.comparingLong((Row r) -> DungeonLoot.pool(DungeonLoot.currentFloor(), null).get(r.item())).reversed()
@@ -157,11 +213,35 @@ public final class OverdueTracker {
 		return rows.subList(0, Math.min(limit, rows.size()));
 	}
 
+	/**
+	 * Rare sea creatures fished where you last caught something (rarest first, with catches since your last),
+	 * then their drops rarest first.
+	 */
+	private static List<Row> fishingRows(int limit) {
+		List<SeaCreatures.Creature> rare = SeaCreatures.all().values().stream()
+				.filter(c -> c.rare() && c.category().equals(SeaCreatures.lastCategory()))
+				.sorted(Comparator.comparingInt(SeaCreatures.Creature::rarityIndex).reversed())
+				.toList();
+		List<Row> rows = new ArrayList<>();
+		rare.forEach(c -> rows.add(new Row(c.name(), attempts.getOrDefault(SINCE + c.name(), 0), null, "catches")));
+		Map<String, Double> drops = new HashMap<>();
+		rare.forEach(c -> c.drops().forEach((drop, chance) -> drops.merge(drop, chance, Math::max)));
+		drops.entrySet().stream()
+				.sorted(Map.Entry.comparingByValue())
+				.forEach(e -> rows.add(new Row(e.getKey(), attempts.getOrDefault(e.getKey(), 0), 100 / e.getValue())));
+		return rows.subList(0, Math.min(limit, rows.size()));
+	}
+
 	/** Every item with attempts counted, for /kittyaddon overdue: most overdue first. */
 	public static List<Row> all() {
 		List<Row> rows = new ArrayList<>();
 		attempts.forEach((name, count) -> {
-			if (count > 0) {
+			if (count <= 0 || name.startsWith(CAUGHT)) {
+				return;
+			}
+			if (name.startsWith(SINCE)) {
+				rows.add(new Row(name.substring(SINCE.length()), count, null, "catches"));
+			} else {
 				rows.add(new Row(name, count, expectedAnywhere(name)));
 			}
 		});
@@ -185,7 +265,8 @@ public final class OverdueTracker {
 		if (info.chest() != null) {
 			return 100 / info.chest();
 		}
-		return null;
+		Double sea = SeaCreatures.bestDropChance(name);
+		return sea != null ? 100 / sea : null;
 	}
 
 	private static List<String> cropItems() {

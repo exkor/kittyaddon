@@ -77,6 +77,10 @@ public final class KittyConfig {
 	/** Case, key and lid animation before the reel. */
 	public boolean caseIntro = true;
 	public float spinSeconds = 5.5F;
+	/** Value, cost and profit panel next to reward chests. */
+	public boolean chestProfit = true;
+	/** Same for every chest in the Croesus run menu, with the best one outlined. */
+	public boolean croesusProfit = true;
 
 	// HUD
 	public boolean watermark = true;
@@ -99,6 +103,11 @@ public final class KittyConfig {
 	public boolean bossHighlight = true;
 	public boolean minibossHighlight = true;
 	public boolean minibossAlerts = true;
+
+	// Fishing
+	/** Drop animation when you catch a rare sea creature. */
+	public boolean seaCreatureAlerts = true;
+	public boolean mythicOnly = false;
 
 	public static KittyConfig get() {
 		return instance;

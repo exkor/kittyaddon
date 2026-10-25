@@ -13,6 +13,7 @@ public record Module(String name, Category category, String description, Boolean
 		DUNGEONS("Dungeons"),
 		FARMING("Farming"),
 		SLAYER("Slayer"),
+		FISHING("Fishing"),
 		HUD("HUD"),
 		CLIENT("Client");
 

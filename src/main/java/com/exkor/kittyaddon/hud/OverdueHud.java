@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
- * Overdue tracker for what you're doing right now (slayer quest, dungeon floor, Kuudra tier, Garden): the rarest
+ * Overdue tracker for what you're doing right now (slayer quest, dungeon floor, Kuudra tier, Garden, fishing): the rarest
  * drops with attempts since your last one against the odds, colored green while on track, yellow past the odds,
  * red at twice the odds.
  */
@@ -49,7 +49,7 @@ public final class OverdueHud {
 				count = String.format(Locale.ROOT, "%,d / %,d (%.2fx)", row.attempts(), Math.round(row.expected()), ratio);
 				color = ratio >= 2 ? 0xFFFF5555 : ratio >= 1 ? 0xFFFFFF55 : 0xFF55FF55;
 			} else {
-				count = String.format(Locale.ROOT, "%,d runs", row.attempts());
+				count = String.format(Locale.ROOT, "%,d %s", row.attempts(), row.unit());
 				color = 0xFFAAAAAA;
 			}
 			graphics.text(client.font, row.item(), x, y, 0xFFFFFFFF, true);

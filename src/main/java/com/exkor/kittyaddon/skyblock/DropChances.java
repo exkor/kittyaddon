@@ -72,21 +72,29 @@ public final class DropChances {
 			return new ItemStack(Items.NETHER_STAR);
 		}
 
-		Identifier id = Identifier.tryParse(info.item());
+		return createStack(info.item(), info.model(), info.texture(), info.color());
+	}
+
+	/**
+	 * Builds a stack from generated visuals: a vanilla item id, Hypixel's item model, a player head skin and a
+	 * leather dye color (all but the item optional).
+	 */
+	public static ItemStack createStack(String itemId, String modelId, String texture, Integer color) {
+		Identifier id = itemId != null ? Identifier.tryParse(itemId) : null;
 		Item item = id == null ? Items.NETHER_STAR : BuiltInRegistries.ITEM.getOptional(id).orElse(Items.NETHER_STAR);
 		ItemStack stack = new ItemStack(item);
 		// Hypixel's custom model when their resource pack is loaded (on the server), so it looks like in game
-		Identifier model = info.model() != null ? Identifier.tryParse(info.model()) : null;
+		Identifier model = modelId != null ? Identifier.tryParse(modelId) : null;
 		if (model != null && hasItemModel(model)) {
 			stack.set(DataComponents.ITEM_MODEL, model);
 		}
-		if (info.color() != null) {
-			stack.set(DataComponents.DYED_COLOR, new DyedItemColor(info.color()));
+		if (color != null) {
+			stack.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
 		}
-		if (info.texture() != null && item == Items.PLAYER_HEAD) {
-			PropertyMap properties = new PropertyMap(ImmutableMultimap.of("textures", new Property("textures", info.texture())));
+		if (texture != null && item == Items.PLAYER_HEAD) {
+			PropertyMap properties = new PropertyMap(ImmutableMultimap.of("textures", new Property("textures", texture)));
 			// Stable UUID per texture so the skin cache can reuse it between drops
-			UUID uuid = UUID.nameUUIDFromBytes(info.texture().getBytes(StandardCharsets.UTF_8));
+			UUID uuid = UUID.nameUUIDFromBytes(texture.getBytes(StandardCharsets.UTF_8));
 			stack.set(DataComponents.PROFILE, ResolvableProfile.createResolved(new GameProfile(uuid, "", properties)));
 		}
 		return stack;

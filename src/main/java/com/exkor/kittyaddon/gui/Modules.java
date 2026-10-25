@@ -39,6 +39,11 @@ public final class Modules {
 							new Setting.Number("SpinTime", "How long the reel spins", 2, 10, 0.5,
 									() -> cfg().spinSeconds, v -> cfg().spinSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)))),
 
+			new Module("ChestProfit", Category.DUNGEONS, "Value, open cost and profit of dungeon and Kuudra reward chests",
+					() -> cfg().chestProfit, v -> cfg().chestProfit = v, List.of(
+							new Setting.Bool("Croesus", "Profit of every chest in the Croesus menu, best one outlined",
+									() -> cfg().croesusProfit, v -> cfg().croesusProfit = v))),
+
 			new Module("CropDrops", Category.FARMING, "Animations for Rare Crops like Harvest Feast drops",
 					() -> cfg().cropAnimations, v -> cfg().cropAnimations = v, List.of(
 							new Setting.Choice<>("Multiplier", "Crop odds x this before picking a tier (higher = less hype)",
@@ -57,6 +62,11 @@ public final class Modules {
 			new Module("RngMeter", Category.SLAYER, "Progress toward your selected slayer RNG meter drop",
 					() -> cfg().rngMeterHud, v -> cfg().rngMeterHud = v, List.of(
 							new Setting.Bool("CaseOpening", "Case opening when the meter pays out", () -> cfg().rngCase, v -> cfg().rngCase = v))),
+
+			new Module("SeaCreatures", Category.FISHING, "Drop animation for rare sea creatures, with catches since your last",
+					() -> cfg().seaCreatureAlerts, v -> cfg().seaCreatureAlerts = v, List.of(
+							new Setting.Bool("MythicOnly", "Only Mythic creatures like Lord Jawbus and Thunder",
+									() -> cfg().mythicOnly, v -> cfg().mythicOnly = v))),
 
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),

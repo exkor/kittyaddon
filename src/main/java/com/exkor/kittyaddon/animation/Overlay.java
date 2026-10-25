@@ -4,6 +4,8 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import com.exkor.kittyaddon.gui.ChestProfit;
+
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -27,6 +29,7 @@ public final class Overlay {
 				return;
 			}
 			ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> {
+				ChestProfit.render(s, graphics);
 				// Above the screen's items and tooltips
 				graphics.nextStratum();
 				ChestReveal.renderCover(s, graphics);

@@ -1,0 +1,1075 @@
+{
+	"Night Squid": {
+		"message": "Pitch darkness reveals a Night Squid.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "PARK",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDg3MDU2MjRkYWEyOTU2YWE0NTk1NmM4MWJhYjVmNGZkYjJjNzRhNTk2MDUxZTI0MTkyMDM5YWVhM2E4YjgifX19",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Fishing Exp Boost": 0.5,
+			"Squid Boots": 8.0
+		}
+	},
+	"Agarimoo": {
+		"message": "Your Chumcap Bucket trembles, it's an Agarimoo.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "CHUMCAP",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY3NzgxNzk1MjE1MiwKICAicHJvZmlsZUlkIiA6ICJkMTJiOTk3ZWI2YTQ0ODQ5ODJmNDE1ZTI1NzFlNmY4NCIsCiAgInByb2ZpbGVOYW1lIiA6ICJUd2lybGJlbGwiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2Q1OTdmNzdjZGUzMmM5YWM5YjA2ZjgyZmNmN2M5Y2I1MDBmYWNjMTRiZmYxNjYyMjJiMjRiZTM5OTYyZjBlZiIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Carrot King": {
+		"message": "Is this even a fish? It's the Carrot King!",
+		"rarity": "RARE",
+		"rare": true,
+		"category": "CARROT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY4NzAwMzQ0NTU4MiwKICAicHJvZmlsZUlkIiA6ICJlZTg4M2RmMjM0ZWI0YWM1YTFlNDEwODhhYzZkZWIxNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJUdW5lc0Jsb2NrIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I1MDQ1OWJjYjA4ZGI1Y2U5M2UwMjEwNzljMWNmYzAzOGM5ZWJlN2FkOWExNDk1MTZlZmU0ZDVlZThhZmI1OWYiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 0.0002,
+			"Lucky Clover Core": 0.66,
+			"Caster VI": 2.0
+		}
+	},
+	"Squid": {
+		"message": "A Squid appeared.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwNTc4NTkwNzc0NCwKICAicHJvZmlsZUlkIiA6ICI5MThhMDI5NTU5ZGQ0Y2U2YjE2ZjdhNWQ1M2VmYjQxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWV2ZWxvcGVyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMyNTgxZDU2NGYwMWQ3MTIyNTUxMjVlMWYxMDFlNTM0MjE3Zjc2ZTM1OTlkYWI3ZjRhZTBmZmUzMjhmNzI5ZWIiCiAgICB9CiAgfQp9"
+	},
+	"Sea Walker": {
+		"message": "You caught a Sea Walker.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1MDc4MTY5NTgzMzQsInByb2ZpbGVJZCI6ImMxZWQ5N2Q0ZDE2NzQyYzI5OGI1ODFiZmRiODhhMjFmIiwicHJvZmlsZU5hbWUiOiJ5b2xvX21hdGlzIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kODhiYThiYjUwYjc5ZTQ0MWU0N2I3ZTQ1Mjc2NGQ1ZmZmNjY5Mzc3OWQyZGFkZDlmN2Y1MmY5OGQ3ZWEwIn19fQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Sea Guardian": {
+		"message": "You stumbled upon a Sea Guardian.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTBiZjM0YTcxZTc3MTViNmJhNTJkNWRkMWJhZTVjYjg1Zjc3M2RjOWIwZDQ1N2I0YmZjNWY5ZGQzY2M3Yzk0In19fQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Sea Archer": {
+		"message": "You reeled in a Sea Archer.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:skeleton_skull",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Bone Dye": 3.3e-05,
+			"Enchanted Bone": 1.0
+		}
+	},
+	"Rider of the Deep": {
+		"message": "The Rider of the Deep has emerged.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY4Nzk4NjQ4ODcyMiwKICAicHJvZmlsZUlkIiA6ICIwMGZiNTRiOWI4NDA0YTA0YTViMmJhMzBlYzBlYTAxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJrbGxveWQ3MCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jZmI3ZGJiZTAwMmY2OTQ2Mzc2ODExM2MxZTkyNTg0ODE5N2Y1OWI2MjY5NGNlMTA1NzkyZGQ1YTUyZGMxN2ExIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Magnet VI": 2.0
+		}
+	},
+	"Sea Witch": {
+		"message": "It looks like you've disrupted the Sea Witch's brewing session. Watch out, she's furious!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1ODA3MzI4MDM2MywKICAicHJvZmlsZUlkIiA6ICI1MjhlYzVmMmEzZmM0MDA0YjYwY2IwOTA5Y2JiMjdjYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJQdWxpenppIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2ZjZTY2MDQxNTdmYzRhYjU1OTFlNGJjZjUwN2E3NDk5MThlZTljNDFlMzU3ZDQ3Mzc2ZTBlZTczNDIwNzRjOTAiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Fairy's Fedora": 5.0,
+			"Fairy's Polo": 5.0,
+			"Fairy's Trousers": 5.0,
+			"Fairy's Galoshes": 5.0
+		}
+	},
+	"Catfish": {
+		"message": "Huh? A Catfish!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY2MzQ4OTE3MjQyNSwKICAicHJvZmlsZUlkIiA6ICI0N2RhZjU4YmJkNTM0OWU2YTI1MWYzMDZkYzhlYjc2ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJZeXJvIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UxOGY3NzMzMWIyY2FiNjRlMmI0MzBmYThlNDI3M2U0ZGI3Zjc4ZmNkZmE0YjFhOWE0MThhZjQ3Mzc1MDU2ZWIiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 4e-07,
+			"Frail VI": 1.0
+		}
+	},
+	"Sea Leech": {
+		"message": "Gross! A Sea Leech!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMjMyMTY5Njk3MSwKICAicHJvZmlsZUlkIiA6ICJlNzkzYjJjYTdhMmY0MTI2YTA5ODA5MmQ3Yzk5NDE3YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGVfSG9zdGVyX01hbiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84MTFhMTE3M2FmM2JlYWQzMDVlNjMzOWY1NTU2NjJlOTkwZDVmYWFkYjg3ZTA3Mjk5ZmE2OGNhODI4YTZkMmZiIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 4e-05,
+			"Spiked Hook VI": 2.0
+		}
+	},
+	"Guardian Defender": {
+		"message": "You've discovered a Guardian Defender of the sea.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMDIzNzEyOTQxOCwKICAicHJvZmlsZUlkIiA6ICJmNGMyY2FkNzBhY2U0Y2U2ODY3ODY5ZDBiNjUzYTk4YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJHdWFyZGlhbiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yMjEwMjU0MzQwNDViZGE3MDI1YjNlNTE0YjMxNmE0Yjc3MGM2ZmFhNGJhOWFkYjRiZTM4MDk1MjZkYjc3ZjlkIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.0002,
+			"Lure VI": 2.0
+		}
+	},
+	"Deep Sea Protector": {
+		"message": "You have awoken the Deep Sea Protector, prepare for a battle!",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDE2OTExMzgwNiwKICAicHJvZmlsZUlkIiA6ICI0YjMyOTM3YTgyNWU0ZWZkYjFmYzFkZTZiYmYyOWFhOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xlbSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yMmJjYWNlZWI0MTYyZjQwMGQ0NDc0MzMxNTkzMmFjODIwZDMxMTlhYzg5ODZhMDE2MWE3MjYxNjFjY2M5M2ZjIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.0002,
+			"Angler VI": 2.0
+		}
+	},
+	"Water Hydra": {
+		"message": "The Water Hydra has come to test your strength.",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "WATER",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY2MDk1ODgxMzQ0NywKICAicHJvZmlsZUlkIiA6ICJjOTgyNzhiY2Y0YzI0ZWM4ODQxMDE1MzRhNWIyN2Y3NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWlhX2xpbmsiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmQ2YmNkM2JlYTBkZmYxZjQ1ZDgwOGU3YTg1NTBmOTUxMDZhZjQxYjZkOGQxOGEwNzkzZTE5YzkyNTVhZTg0NSIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Fishing Exp Boost": 0.04
+		}
+	},
+	"Frozen Steve": {
+		"message": "Frozen Steve fell into the pond long ago, never to resurface...until now!",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "WINTER_ISLAND",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1NzQ3MjAxMzcxMjUsInByb2ZpbGVJZCI6ImEyZjgzNDU5NWM4OTRhMjdhZGQzMDQ5NzE2Y2E5MTBjIiwicHJvZmlsZU5hbWUiOiJiUHVuY2giLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzU0NjkwZjVhYTZkMGU4MDBmOWI4ZDE4OTBmYzE1OGI5MjE4MTlhODFkZmQ3MzQyYTIxNzBlN2VmYzQ2YjllZDcifX19",
+		"drops": {
+			"Iceberg Dye": 0.0001,
+			"Icy Sinker": 4.0
+		}
+	},
+	"Frosty": {
+		"message": "It's a snowman! He looks harmless.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "WINTER_ISLAND",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTExMzY2MTZkOGM0YTg3YTU0Y2U3OGE5N2I1NTE2MTBjMmIyYzhmNmQ0MTBiYzM4Yjg1OGY5NzRiMTEzYjIwOCJ9fX0=",
+		"drops": {
+			"Iceberg Dye": 0.0001,
+			"Red Gift": 2.0,
+			"Enchanted Snow Block": 4.0,
+			"Enchanted Ice": 4.0
+		}
+	},
+	"Grinch": {
+		"message": "The Grinch stole Jerry's Gifts...get them back!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "WINTER_ISLAND",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1NzYxNTc2NDMzOTQsInByb2ZpbGVJZCI6ImI3NDc5YmFlMjljNDRiMjNiYTU2MjgzMzc4ZjBlM2M2IiwicHJvZmlsZU5hbWUiOiJTeWxlZXgiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzI1MDhlNGEyZjg4NTAyYzAxOTY1MmIyNDM3Yjc2YzgyZmVkZmY5MDkxMzg5ZDg4MTE4ZWNjNjczZjYyOGI1NDcifX19",
+		"drops": {
+			"Aquamarine Dye": 4e-07,
+			"Iceberg Dye": 2e-06
+		}
+	},
+	"Nutcracker": {
+		"message": "You found a forgotten Nutcracker laying beneath the ice.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "WINTER_ISLAND",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTQ5NjQ1NzMzMzgsInByb2ZpbGVJZCI6IjM4OTVkMzFjYTZjMDRjMTg4NWIzOGNlNTk5ZWQ4MGZmIiwicHJvZmlsZU5hbWUiOiJTaXJvdG9wIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsibWV0YWRhdGEiOnsibW9kZWwiOiJzbGltIn0sInVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzI0MDdlNjZjODFiMTQ0M2MyZTdkZmM0ZDY1ODNlYjE5YzYyMmZhMjJmMzRmYmY5OWZlNmM0NWY3NmEifX19",
+		"drops": {
+			"Iceberg Dye": 0.0002,
+			"Enchanted Packed Ice": 2.0
+		}
+	},
+	"Yeti": {
+		"message": "What is this creature!?",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "WINTER_ISLAND",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1NzU5ODY3MjQwMTksInByb2ZpbGVJZCI6ImRlNTcxYTEwMmNiODQ4ODA4ZmU3YzlmNDQ5NmVjZGFkIiwicHJvZmlsZU5hbWUiOiJNSEZfTWluZXNraW4iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzRkZDJkM2M2ZDAxYzI3NjIyNmM3YjBkMzc3MTIyZTFhNjQ3YjJmZmI1YjliNTRmYTk4ZWFjMzdiYjFkMDlkM2EifX19",
+		"drops": {
+			"Iceberg Dye": 0.002,
+			"True Ice": 1.0,
+			"Baby Yeti": 2.0
+		}
+	},
+	"Reindrake": {
+		"message": "A Reindrake forms from the depths.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "WINTER_ISLAND",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY3MTc2MzUyNTg5OCwKICAicHJvZmlsZUlkIiA6ICI4MTc1MTc4NzQ2MjE0NmY2YjllOWM3MTYyMWRiODQwZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZWFwcGVhcmFuY2UiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzBiZWI0YzdmNWY4ZDE0YmUzYTA0ZjZmYTM1NzNmYThiZDU5ZWEyMjM2YjY2ZjA1ZmJhNTdjNjc4Y2EzNzc3NiIKICAgIH0KICB9Cn0",
+		"drops": {
+			"Iceberg Dye": 0.002,
+			"Bobbin' Scriptures": 1.0
+		}
+	},
+	"Scarecrow": {
+		"message": "Phew! It's only a Scarecrow.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "SPOOKY",
+		"item": "minecraft:zombie_head",
+		"drops": {
+			"Midnight Dye": 0.0001,
+			"Enchanted Pumpkin": 2.5
+		}
+	},
+	"Nightmare": {
+		"message": "You hear trotting from beneath the waves, you caught a Nightmare.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "SPOOKY",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwNTQwMjg1NDk2NCwKICAicHJvZmlsZUlkIiA6ICJmMzA1ZjA5NDI0NTg0ZjU4YmEyYjY0ZjAyZDcyNDYyYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJqcm9ja2EzMyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NzgyMTFlMWI0ZDk5ZDFjN2JmZGE0ODM4ZTQ4ZmM4ODRjM2VhZTM3NmY1OGQ5MzJiYzJmNzhiMGE5MTlmOGU3IgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Midnight Dye": 0.0001,
+			"Lucky Hoof": 0.5,
+			"Enchanted Pumpkin": 5.0
+		}
+	},
+	"Werewolf": {
+		"message": "It must be a full moon, a Werewolf appears.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "SPOOKY",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMzY2ODk3MjkwMywKICAicHJvZmlsZUlkIiA6ICIzYTNmNzhkZmExZjQ0OTllYjE5NjlmYzlkOTEwZGYwYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGVyb2Ryb2dvIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NlNDYwNmM2ZDk3M2E5OTlhZWMxNjg3YzdlMDc1ZjdkMzdkYjgxODVlODhiODQ0NTA3ZjE2YjNlMmIzZWI2OTAiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Midnight Dye": 0.0001,
+			"Deep Sea Orb": 0.1
+		}
+	},
+	"Phantom Fisher": {
+		"message": "The spirit of a long lost Phantom Fisher has come to haunt you.",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "SPOOKY",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwNDAyNDY0MjMyNywKICAicHJvZmlsZUlkIiA6ICI0ZmFkNjk2NTIxNGI0NGQ4YjAxYzlhZTVjZDQ0MDVjOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJoaXBfYXNpYW4iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmM5YmMwMWYyOTlmOThkNTY1YTI3YmExMGExMjkzOTE1YWU4YmVlZWZiOGE2Nzg0NWUyMzMxZGJlNmZkNmZkNiIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Midnight Dye": 0.002,
+			"Aquamarine Dye": 0.002,
+			"Deep Sea Orb": 1.0,
+			"Spooky Hook": 1.0
+		}
+	},
+	"Grim Reaper": {
+		"message": "This can't be! The manifestation of death himself!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "SPOOKY",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwNDA1NDA5MDUwMCwKICAicHJvZmlsZUlkIiA6ICI5NGMzZGM3YTdiMmQ0NzQ1YmVlYjQzZDc2ZjRjNDVkYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJEb25fVml0b0Nvcmxlb25lIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzY4YTYxOTRhNWIyMTdiOWY1YTNkZmVjY2U1ZjNlZmU2OTY3NDA1MDM5YjgyZmEwYzRlODk1OTE3NWYzMmU3NWEiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Midnight Dye": 2e-05,
+			"Aquamarine Dye": 2e-05,
+			"Shredded Line": 1.0,
+			"Deep Sea Orb": 1.0,
+			"Bobbin' Scriptures": 1.0,
+			"Polished Pumpkin": 2.0
+		}
+	},
+	"Jumpin' Jack": {
+		"message": "Watch out! It's Jumpin' Jack.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "SPOOKY"
+	},
+	"Nurse Shark": {
+		"message": "A tiny fin emerges from the water, you've caught a Nurse Shark.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "SHARK",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTU5ODA1MzgyMjMyNCwKICAicHJvZmlsZUlkIiA6ICJmNWQwYjFhZTQxNmU0YTE5ODEyMTRmZGQzMWU3MzA1YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDYXRjaFRoZVdhdmUxMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yMDY3Y2NlZmJhNWQ4MTFmNDdlM2UxODQzODU1NmI3MDQzOTNhYWZjYWZjY2VkZDVkMDk4MTk5OTI4NmY1OThhIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carnival Ticket": 0.1
+		}
+	},
+	"Blue Shark": {
+		"message": "You spot a fin as blue as the water it came from, it's a Blue Shark.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "SHARK",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTU5NTU3NzE1MTQ4NCwKICAicHJvZmlsZUlkIiA6ICI5MWYwNGZlOTBmMzY0M2I1OGYyMGUzMzc1Zjg2ZDM5ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdG9ybVN0b3JteSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zODFlMWQwNmU1ZjA2NTRhNjgyYTMyNjQ5MDViNWRjNGI4ZTdiNjEzYWI2Njk3YWM0NWYyZTBkYTNiYzliNGZkIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carnival Ticket": 0.15
+		}
+	},
+	"Tiger Shark": {
+		"message": "A striped beast bounds from the depths, the wild Tiger Shark!",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "SHARK",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1NzI5NDIzNzE2NjcsInByb2ZpbGVJZCI6ImQzMDQwY2FhNmNiMTRkNzZhNzI4NmNkMWJlYmQxZWE5IiwicHJvZmlsZU5hbWUiOiJQdXJpayIsInNpZ25hdHVyZVJlcXVpcmVkIjp0cnVlLCJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWE1NzU5NzdlNmJkMGM3YWRkOTRlMmQ4ZmRjYzJhZjc3ZTM2YzQ0ZDZiNGM2Nzc4ODg2MmE5NDAwMGJlNjM5OSJ9fX0=",
+		"drops": {
+			"Carnival Ticket": 0.25,
+			"Megalodon": 1.0
+		}
+	},
+	"Great White Shark": {
+		"message": "Hide no longer, a Great White Shark has tracked your scent and thirsts for your blood!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "SHARK",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1ODM1ODM2OTcwOTMsInByb2ZpbGVJZCI6ImI3NDc5YmFlMjljNDRiMjNiYTU2MjgzMzc4ZjBlM2M2IiwicHJvZmlsZU5hbWUiOiJTeWxlZXgiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2RlMmU1ODY1NDI5ZGQyNTIwYmJjNzAzZTRhOWYyZjFhYmQ1ZTFjYzVkMzFiOGE5YWNiZjc0YjdhOTdjOTM3YWEifX19",
+		"drops": {
+			"Carnival Ticket": 0.5,
+			"Megalodon": 1.0
+		}
+	},
+	"Oasis Sheep": {
+		"message": "An Oasis Sheep appears from the water.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "OASIS",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1MTQ1NjUyMTIzNiwKICAicHJvZmlsZUlkIiA6ICI4N2RiMmNjNWY4Y2I0MjI4YTU0OGRiMzJlM2Y0NmFmNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJZVG1hdGlhczEzbG9sIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzI5MmRmMjE2ZWNkMjc2MjRhYzc3MWJhY2ZiZmUwMDZlMWVkODRhNzllOTI3MGJlMGY4OGU5Yzg3OTFkMWVjZTQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.0002,
+			"Enchanted Cooked Mutton": 0.1,
+			"Enchanted Raw Mutton": 5.0
+		}
+	},
+	"Oasis Rabbit": {
+		"message": "An Oasis Rabbit appears from the water.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "OASIS",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY4NzAwMzQ0NTU4MiwKICAicHJvZmlsZUlkIiA6ICJlZTg4M2RmMjM0ZWI0YWM1YTFlNDEwODhhYzZkZWIxNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJUdW5lc0Jsb2NrIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I1MDQ1OWJjYjA4ZGI1Y2U5M2UwMjEwNzljMWNmYzAzOGM5ZWJlN2FkOWExNDk1MTZlZmU0ZDVlZThhZmI1OWYiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 0.0002,
+			"Enchanted Raw Rabbit": 5.0
+		}
+	},
+	"Small Mithril Grubber": {
+		"message": "A leech of the mines surfaces... you've caught a Mithril Grubber.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "ABANDONED_QUARRY"
+	},
+	"Medium Mithril Grubber": {
+		"message": "A leech of the mines surfaces... you've caught a Medium Mithril Grubber.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "ABANDONED_QUARRY"
+	},
+	"Large Mithril Grubber": {
+		"message": "A leech of the mines surfaces... you've caught a Large Mithril Grubber.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "ABANDONED_QUARRY"
+	},
+	"Bloated Mithril Grubber": {
+		"message": "A leech of the mines surfaces... you've caught a Bloated Mithril Grubber.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "ABANDONED_QUARRY"
+	},
+	"Lava Blaze": {
+		"message": "A Lava Blaze has surfaced from the depths!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "MAGMA_FIELDS",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAzNjk1MTEsInByb2ZpbGVJZCI6IjRjMzhlZDExNTk2YTRmZDRhYjFkMjZmMzg2YzFjYmFjIiwicHJvZmlsZU5hbWUiOiJNSEZfQmxhemUiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I3OGVmMmU0Y2YyYzQxYTJkMTRiZmRlOWNhZmYxMDIxOWY1YjFiZjViMzVhNDllYjUxYzY0Njc4ODJjYjVmMCJ9fX0=",
+		"drops": {
+			"Carmine Dye": 2e-05,
+			"Eternal Flame Ring": 0.5,
+			"Magma Core": 0.5,
+			"Blazen Sphere": 1.0
+		}
+	},
+	"Lava Pigman": {
+		"message": "A Lava Pigman arose from the depths!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "MAGMA_FIELDS",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1MTU4NTkzMDEyMTEsInByb2ZpbGVJZCI6IjE4YTJiYjUwMzM0YTQwODQ5MTg0MmMzODAyNTFhMjRiIiwicHJvZmlsZU5hbWUiOiJNSEZfUGlnWm9tYmllIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83NGU5YzZlOTg1ODJmZmQ4ZmY4ZmViMzMyMmNkMTg0OWM0M2ZiMTZiMTU4YWJiMTFjYTdiNDJlZGE3NzQzZWIifX19",
+		"drops": {
+			"Carmine Dye": 2e-05,
+			"Eternal Flame Ring": 0.5,
+			"Magma Core": 0.5
+		}
+	},
+	"Flaming Worm": {
+		"message": "A Flaming Worm surfaces from the depths!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_PRECURSOR",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMjMyMTY5Njk3MSwKICAicHJvZmlsZUlkIiA6ICJlNzkzYjJjYTdhMmY0MTI2YTA5ODA5MmQ3Yzk5NDE3YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGVfSG9zdGVyX01hbiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84MTFhMTE3M2FmM2JlYWQzMDVlNjMzOWY1NTU2NjJlOTkwZDVmYWFkYjg3ZTA3Mjk5ZmE2OGNhODI4YTZkMmZiIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carmine Dye": 2e-05,
+			"Eternal Flame Ring": 0.5
+		}
+	},
+	"Water Worm": {
+		"message": "A Water Worm surfaces!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "GOBLIN_BURROWS",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMjMyMTY5Njk3MSwKICAicHJvZmlsZUlkIiA6ICJlNzkzYjJjYTdhMmY0MTI2YTA5ODA5MmQ3Yzk5NDE3YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGVfSG9zdGVyX01hbiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84MTFhMTE3M2FmM2JlYWQzMDVlNjMzOWY1NTU2NjJlOTkwZDVmYWFkYjg3ZTA3Mjk5ZmE2OGNhODI4YTZkMmZiIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Poisoned Water Worm": {
+		"message": "A Poisoned Water Worm surfaces!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "GOBLIN_BURROWS",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1ODQzODU5MzM1MTIsInByb2ZpbGVJZCI6IjRkNzA0ODZmNTA5MjRkMzM4NmJiZmM5YzEyYmFiNGFlIiwicHJvZmlsZU5hbWUiOiJzaXJGYWJpb3pzY2hlIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xOGFlNzA0NmRhOThkY2IzM2YzZWQ0MmYxZGM0MWQwOGFjOGRmYTVkYjNhMzg2MGRlNWIxYjVjMDU2ODA0MTg3In19fQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Abyssal Miner": {
+		"message": "An Abyssal Miner breaks out of the water!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "WATER_CRYSTAL_HOLLOWS",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMDM0NDMxMzcxNCwKICAicHJvZmlsZUlkIiA6ICI0NWY3YTJlNjE3ODE0YjJjODAwODM5MmRmN2IzNWY0ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJfSnVzdERvSXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNThiZTA1Y2ZhZTJjNmE3ZDQ3ZGEyY2U4OGIzZTAwYzcyYTE0NWNjMzIxOGYwNDFiM2RkNWJkNWZhNWNhODI3IgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Piscary VI": 2.0
+		}
+	},
+	"Moogma": {
+		"message": "You hear a faint Moo from the lava... A Moogma appears.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1ODA3MzA0MzEwMCwKICAicHJvZmlsZUlkIiA6ICI3MzY0ODFkZmY2ZGY0NWUwOTA0ODg0ZjNiMWExMjY1NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUd2lsaWdodFFBUSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS80N2YxYmMzZmE5MWNkODZjZjRiYTc3NDU1ODZkNjcyMDdiNThlN2NmMjdiZGY3YTcxNzc4MDg0Mzc4NWJmOWI1IgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Moogma Leggings": 2.0
+		}
+	},
+	"Magma Slug": {
+		"message": "From beneath the lava appears a Magma Slug.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAwODQ4OTEsInByb2ZpbGVJZCI6IjA5NzJiZGQxNGI4NjQ5ZmI5ZWNjYTM1M2Y4NDkxYTUxIiwicHJvZmlsZU5hbWUiOiJNSEZfTGF2YVNsaW1lIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zODk1N2Q1MDIzYzkzN2M0YzQxYWEyNDEyZDQzNDEwYmRhMjNjZjc5YTlmNmFiMzZiNzZmZWYyZDdjNDI5In19fQ==",
+		"drops": {
+			"Carmine Dye": 2e-05,
+			"Slug Boots": 2.0
+		}
+	},
+	"Pyroclastic Worm": {
+		"message": "You feel the heat radiating as a Pyroclastic Worm surfaces.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAwODQ4OTEsInByb2ZpbGVJZCI6IjA5NzJiZGQxNGI4NjQ5ZmI5ZWNjYTM1M2Y4NDkxYTUxIiwicHJvZmlsZU5hbWUiOiJNSEZfTGF2YVNsaW1lIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zODk1N2Q1MDIzYzkzN2M0YzQxYWEyNDEyZDQzNDEwYmRhMjNjZjc5YTlmNmFiMzZiNzZmZWYyZDdjNDI5In19fQ==",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Charm I": 1.0
+		}
+	},
+	"Lava Flame": {
+		"message": "A Lava Flame flies out from beneath the lava.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAzNjk1MTEsInByb2ZpbGVJZCI6IjRjMzhlZDExNTk2YTRmZDRhYjFkMjZmMzg2YzFjYmFjIiwicHJvZmlsZU5hbWUiOiJNSEZfQmxhemUiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I3OGVmMmU0Y2YyYzQxYTJkMTRiZmRlOWNhZmYxMDIxOWY1YjFiZjViMzVhNDllYjUxYzY0Njc4ODJjYjVmMCJ9fX0=",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Flaming Chestplate": 2.0
+		}
+	},
+	"Fire Eel": {
+		"message": "A Fire Eel slithers out from the depths.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzgzMTA5NzU4NywKICAicHJvZmlsZUlkIiA6ICJmMjU5MTFiOTZkZDU0MjJhYTcwNzNiOTBmOGI4MTUyMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJmYXJsb3VjaDEwMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jNjM3MDRhN2ZjN2Q0MzdmN2I5MjNlMjNlOWEwOGFlM2JiZTI4OTM3ZGY0ZGFmYTllM2U4NzI1YjJjZTRhZmE1IgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Staff of the Volcano": 5.0
+		}
+	},
+	"Lava Leech": {
+		"message": "A small but fearsome Lava Leech emerges.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1ODQzODU5MzM1MTIsInByb2ZpbGVJZCI6IjRkNzA0ODZmNTA5MjRkMzM4NmJiZmM5YzEyYmFiNGFlIiwicHJvZmlsZU5hbWUiOiJzaXJGYWJpb3pzY2hlIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xOGFlNzA0NmRhOThkY2IzM2YzZWQ0MmYxZGM0MWQwOGFjOGRmYTVkYjNhMzg2MGRlNWIxYjVjMDU2ODA0MTg3In19fQ==",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Pitchin' Koi": 0.4,
+			"Blade of the Volcano": 5.0
+		}
+	},
+	"Taurus": {
+		"message": "Taurus and his steed emerge.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzU0MTIyNDQ3OSwKICAicHJvZmlsZUlkIiA6ICJlZDUzZGQ4MTRmOWQ0YTNjYjRlYjY1MWRjYmE3N2U2NiIsCiAgInByb2ZpbGVOYW1lIiA6ICI0MTQxNDE0MWgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0MmEwNmNkNzVlZjMwN2MxOTEzYmE3YTIyNGZiMjA4MmQ4YTJjNTI1NGZkMWJmMDA2MTI1YTA4N2E5YTg2OCIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Taurus Helmet": 2.0
+		}
+	},
+	"Thunder": {
+		"message": "You hear a massive rumble as Thunder emerges.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMjQzNTE1MjY3MCwKICAicHJvZmlsZUlkIiA6ICJiMGQ0YjI4YmMxZDc0ODg5YWYwZTg2NjFjZWU5NmFhYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lU2tpbl9vcmciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNmOTI1ZDI3NGVjNjVlMDAyMDI4Yzg5OGUxMWFhOWI3NmQ2ZDY3YWEzMDVhZDljN2M2OWZlNjFjZWM1ZTY2NCIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Carmine Dye": 0.002,
+			"Flash I": 1.5
+		}
+	},
+	"Lord Jawbus": {
+		"message": "You have angered a legendary creature... Lord Jawbus has arrived.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "LAVA_CRIMSON_ISLE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDE2OTExMzgwNiwKICAicHJvZmlsZUlkIiA6ICI0YjMyOTM3YTgyNWU0ZWZkYjFmYzFkZTZiYmYyOWFhOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xlbSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yMmJjYWNlZWI0MTYyZjQwMGQ0NDc0MzMxNTkzMmFjODIwZDMxMTlhYzg5ODZhMDE2MWE3MjYxNjFjY2M5M2ZjIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carmine Dye": 0.002,
+			"Radioactive Vial": 0.5,
+			"Bobbin' Scriptures": 1.0,
+			"Lord Jawbus Shard": 2.0
+		}
+	},
+	"Plhlegblast": {
+		"message": "WOAH! A Plhlegblast appeared.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "PLHLEGBLAST",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwNTc4NTkwNzc0NCwKICAicHJvZmlsZUlkIiA6ICI5MThhMDI5NTU5ZGQ0Y2U2YjE2ZjdhNWQ1M2VmYjQxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWV2ZWxvcGVyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMyNTgxZDU2NGYwMWQ3MTIyNTUxMjVlMWYxMDFlNTM0MjE3Zjc2ZTM1OTlkYWI3ZjRhZTBmZmUzMjhmNzI5ZWIiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Carmine Dye": 0.002,
+			"Enchanted Ink Sac": 0.5,
+			"Squid Boots": 1.0,
+			"Bobbin' Scriptures": 1.0
+		}
+	},
+	"Trash Gobbler": {
+		"message": "The Trash Gobbler is hungry for you!",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "BACKWATER_BAYOU",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1ODQzODU5MzM1MTIsInByb2ZpbGVJZCI6IjRkNzA0ODZmNTA5MjRkMzM4NmJiZmM5YzEyYmFiNGFlIiwicHJvZmlsZU5hbWUiOiJzaXJGYWJpb3pzY2hlIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xOGFlNzA0NmRhOThkY2IzM2YzZWQ0MmYxZGM0MWQwOGFjOGRmYTVkYjNhMzg2MGRlNWIxYjVjMDU2ODA0MTg3In19fQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Banshee": {
+		"message": "The desolate wail of a Banshee breaks the silence.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "BACKWATER_BAYOU",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MDQ4NzczNDcwOCwKICAicHJvZmlsZUlkIiA6ICJjN2Y2Nzk3ZmE4ZGM0NTdiYTkxNTU0NWIwMGU3M2UzMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJlZGd5c3BlbmNlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMwY2NjM2M5YTA2ZGU2NTdiOThmODgxZTIzYTU3ZWNhZWIyNTJjMzY0ZGRiN2I5MjU2NGY1ZWQyYjgwODdlM2IiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 4e-05,
+			"Calcified Heart": 0.1,
+			"Enchanted Lily Pad": 2.0,
+			"Torn Cloth": 3.0
+		}
+	},
+	"Alligator": {
+		"message": "A long snout breaks the surface of the water. It's an Alligator!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "BACKWATER_BAYOU",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MjMyOTU1ODgzMywKICAicHJvZmlsZUlkIiA6ICJkYzA5MjA4MTM2ZDg0Y2Y5OWIwMzFmMGI1NzM4OTdmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJLRUlUSF8wMzAyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzVjZjZhYmZiYzc3OGIxZmFjMGQ2ZGIxNjFlNzQ0MzhhMWI0NjgzMjNiNmY5M2ZhNGQ2NTBlNDJjZDBmNTgwMmEiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Condensed Lily Pad": 0.5
+		}
+	},
+	"Dumpster Diver": {
+		"message": "A Dumpster Diver has emerged from the swamp!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "BACKWATER_BAYOU",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MDkxNjY1NzY2MiwKICAicHJvZmlsZUlkIiA6ICI0ZThjZjYxNzVhMzg0MmMxYjhkZjcyMmUxODdjZGY1ZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJQdGl0ZV9MaWNvcm5lXyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mNWM1ZWI1ZWUwNzJjMDY1ODA5ODZkMTJhMDI5ZTI4MDEwYzEyOTA4NzU1MzQ4MTBjNTMxNDBiYzc2ZGFiZmViIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Overflowing Trash Can": 0.5,
+			"Enchanted Lily Pad": 1.0,
+			"Bronze Bowl": 4.5
+		}
+	},
+	"Bayou Sludge": {
+		"message": "A swampy mass of slime emerges, the Bayou Sludge!",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "BACKWATER_BAYOU",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTU5ODU3MzEzOTcsInByb2ZpbGVJZCI6ImIwZDRiMjhiYzFkNzQ4ODlhZjBlODY2MWNlZTk2YWFiIiwicHJvZmlsZU5hbWUiOiJZZWxlaGEiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzg5NWFlZWM2Yjg0MmFkYTg2NjlmODQ2ZDY1YmM0OTc2MjU5NzgyNGFiOTQ0ZjIyZjQ1YmYzYmJiOTQxYWJlNmMifX19",
+		"drops": {
+			"Aquamarine Dye": 4e-05,
+			"Enchanted Slime Block": 0.05,
+			"Blessing VI": 0.1,
+			"Poison Sample": 0.5,
+			"Enchanted Slimeball": 4.0,
+			"Enchanted Lily Pad": 4.0
+		}
+	},
+	"Titanoboa": {
+		"message": "A massive Titanoboa surfaces. Its body stretches as far as the eye can see.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "BACKWATER_BAYOU",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczOTU0OTUyMDAxMCwKICAicHJvZmlsZUlkIiA6ICI2OGVmMmM5NTc5NjM0MjE4YjYwNTM5YWVlOTU3NWJiNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUaGVNdWx0aUFjb3VudCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82NDVmMmMwYmJmZTNiOGIxOWI3NDUyMDcyZGI2OWE1ZjU5ZGEzOGZmNjE0MTU1NDUxNTZlNTcwMWUxYmU3NTZkIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Snake Eyes": 0.11,
+			"Titanoboa Shed": 0.22,
+			"Condensed Lily Pad": 1.0,
+			"Bobbin' Scriptures": 1.0
+		}
+	},
+	"Ragnarok": {
+		"message": "The sky darkens and the air thickens. The end times are upon us: Ragnarok is here.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "LAVA_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTA5ODExNTMwMCwKICAicHJvZmlsZUlkIiA6ICJhNzdkNmQ2YmFjOWE0NzY3YTFhNzU1NjYxOTllYmY5MiIsCiAgInByb2ZpbGVOYW1lIiA6ICIwOEJFRDUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYThlMWZlMjE0YjcxZjZlYTY5YzU0MWE4NjFjNjRiYWZkYTdiZjliODVkZTVkZDE3YWIyYjZjY2QxZDMyYjAzOSIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Carmine Dye": 0.002,
+			"Burnt Texts": 0.25,
+			"Brimstone Handle": 0.5,
+			"Bobbin' Scriptures": 1.0,
+			"Chain of the End Times": 1.0
+		}
+	},
+	"Volcanic Snail": {
+		"message": "You feel a burning sensation as you reel in a Volcanic Snail!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "LAVA_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc3MzMyOTEwMDI3OCwKICAicHJvZmlsZUlkIiA6ICIzOTg5OGFiODFmMjU0NmQxOGIyY2ExMTE1MDRkZGU1MCIsCiAgInByb2ZpbGVOYW1lIiA6ICI4YjJjYTExMTUwNGRkZTUwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzliZjlkM2JkNGMzZGNjYTM1MGE0Mzg4MDRkZDQyZmFlMmIzNDc0ZGMwOTI4ZmEwYWQ1NDdhZDQwNzAyYWNmNzEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Carmine Dye": 2e-05,
+			"Silver Magmafish": 1.0,
+			"Seared Escargot": 4.0
+		}
+	},
+	"Fireproof Witch": {
+		"message": "Trouble's brewing, it's a Fireproof Witch!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LAVA_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1ODA3MzI4MDM2MywKICAicHJvZmlsZUlkIiA6ICI1MjhlYzVmMmEzZmM0MDA0YjYwY2IwOTA5Y2JiMjdjYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJQdWxpenppIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2ZjZTY2MDQxNTdmYzRhYjU1OTFlNGJjZjUwN2E3NDk5MThlZTljNDFlMzU3ZDQ3Mzc2ZTBlZTczNDIwNzRjOTAiCiAgICB9CiAgfQp9",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Fire Protection VI": 0.01,
+			"Enchanted Glowstone": 0.5,
+			"Singed Powder": 2.5,
+			"Enchanted Gunpowder": 5.0
+		}
+	},
+	"Fried Chicken": {
+		"message": "Smells of burning. Must be a Fried Chicken.",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "LAVA_HOTSPOT",
+		"item": "minecraft:cooked_chicken",
+		"drops": {
+			"Carmine Dye": 2e-05,
+			"Enchanted Raw Chicken": 4.0
+		}
+	},
+	"Magma Pillar": {
+		"message": "A Magma Pillar rises from the lava.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "LAVA_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAwODQ4OTEsInByb2ZpbGVJZCI6IjA5NzJiZGQxNGI4NjQ5ZmI5ZWNjYTM1M2Y4NDkxYTUxIiwicHJvZmlsZU5hbWUiOiJNSEZfTGF2YVNsaW1lIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zODk1N2Q1MDIzYzkzN2M0YzQxYWEyNDEyZDQzNDEwYmRhMjNjZjc5YTlmNmFiMzZiNzZmZWYyZDdjNDI5In19fQ==",
+		"drops": {
+			"Carmine Dye": 4e-05,
+			"Magmarizer VI": 0.05
+		}
+	},
+	"Fiery Scuttler": {
+		"message": "A Fiery Scuttler inconspicuously waddles up to you, friends in tow.",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "LAVA_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODk0Nzk5MTk3OCwKICAicHJvZmlsZUlkIiA6ICIzZDIxZTYyMTk2NzQ0Y2QwYjM3NjNkNTU3MWNlNGJlZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTcl83MUJsYWNrYmlyZCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81NWIxOTQwMjU4MDY2ODc2NDJlMmJjMjM5ODk1ZDY0NmE2ZDhjMTkzZDkyNTNiNjFiZmNlOTA4ZjZjZTFiODRhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Carmine Dye": 0.002,
+			"Scuttler Shell": 0.1,
+			"Severed Pincer": 0.2,
+			"Enchanted Blaze Rod": 0.5
+		}
+	},
+	"Wiki Tiki": {
+		"message": "The water bubbles and froths. A massive form emerges- you have disturbed the Wiki Tiki! You shall pay the price.",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "WATER_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczOTYzMjQ0MDEyOCwKICAicHJvZmlsZUlkIiA6ICJjNmViMzdjNmE4YjM0MDI3OGJjN2FmZGE3ZjMxOWJmMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJFbFJleUNhbGFiYXphbCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mM2M4MDJlNTgwYmZlZmMxOGM0YWY5NGNjZWI4Mjk2OGI1YjRhZWFiMGQ4MzIzNDZhNjMzYTc0NzNhNDFkZmFjIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Tiki Mask": 0.1,
+			"Troubled Bubble": 0.2,
+			"Bobbin' Scriptures": 1.0,
+			"Enchanted Clay Block": 1.0
+		}
+	},
+	"Blue Ringed Octopus": {
+		"message": "A garish set of tentacles arise. It's a Blue Ringed Octopus!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "WATER_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczOTIyODE2NzU4NCwKICAicHJvZmlsZUlkIiA6ICJjZjc4YzFkZjE3ZTI0Y2Q5YTIxYmU4NWQ0NDk5ZWE4ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXR0c0FybW9yU3RhbmRzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2IyYjYwNzRkMGM5ZDZiODlhNDk0Y2Y0Zjc0MTU4MjgyYTY0ZWUyM2JhOGEwNzI1NjMzYWQ3MDkzMmFkYTFhOGYiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Octopus Tendril": 0.2,
+			"Enchanted Clay Block": 0.5
+		}
+	},
+	"Snapping Turtle": {
+		"message": "A Snapping Turtle is coming your way, and it's ANGRY!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "WATER_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODk0Nzk5MzY4OCwKICAicHJvZmlsZUlkIiA6ICJkZjM1MjcwM2MxMzI0MjYwYjQ1NGQ3ODI3MjU5YjVhOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJMdW5jaGVyMTU1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UwOGZjMWFlODdhNzAzNWQzMmIwYjBkYTU4ZGU0ODAxNDYzYWFmOGIyMzg2MTgwMjRhYWNiMGM1MTVhZTNiYmEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 4e-05,
+			"Fishing Exp Boost": 0.05,
+			"Edible Seaweed": 0.1,
+			"Broken Radar": 1.0,
+			"Enchanted Clay Ball": 2.0
+		}
+	},
+	"Frog Man": {
+		"message": "Is it a frog? Is it a man? Well, yes, sorta, IT'S FROG MAN!!!!!!",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "WATER_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxNDU3NTgwNzg0NSwKICAicHJvZmlsZUlkIiA6ICIxNDU1MDNhNDRjZmI0NzcwYmM3NWNjMTRjYjUwMDE4NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJMaWtlbHlFcmljIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzYxNTdmMTlkYTA3N2EzZGY0OWIyOTI1ZmI2ZThiNDAwMjIyYmE2ZTU1OWU4NjgxNWY5YjI5NmQ5ZTk2NjdkZDciCiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Inkling": {
+		"message": "You get an inkling that you've caught... an Inkling!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "WATER_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMTc1MTU3NTc5OCwKICAicHJvZmlsZUlkIiA6ICI4YzQwMGUyYTNiNjI0YTkzODBkYzdlZWNkMmE3NDNhNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJaemVydnluIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2M2YmU0MGI3MGQ3MzljZjgyMWIwMzJkNzkwMDBiY2YxN2Y4MzNkYzRlY2M0YTMwMzBkOWFjZjY3YzkyMDI5NGUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+	},
+	"Manta Ray": {
+		"message": "A majestic creature rises from the water. It's a Manta Ray.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "WATER_HOTSPOT",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxNjQzNzcwMjMwNSwKICAicHJvZmlsZUlkIiA6ICJiOThjNGFkOGM2MjY0NGYxOWUzYzhhZTE0ZThhMDI1OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ5cnRlZGR5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UzMWNjNzExOGU0YzQwYjM5OGZmODBkMjNmNWVlNTA3OTdmYzRjMjYwOWZlZDkwM2ZlNWViNzUyOGJhYmExMTAiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.0002,
+			"Fishing Exp Boost": 0.05,
+			"Enchanted Clay Block": 0.1
+		}
+	},
+	"Wetwing": {
+		"message": "Look! A Wetwing emerges!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1NzA3Mzg3OTIyNzEsInByb2ZpbGVJZCI6IjkxOGEwMjk1NTlkZDRjZTZiMTZmN2E1ZDUzZWZiNDEyIiwicHJvZmlsZU5hbWUiOiJCZWV2ZWxvcGVyIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kYmMwZjdjOWU5MjZjMzIwYmE0NzJkNGE4ODc2M2VmOTMyYTY2MGM0NzBmNzg2YWMwYzA0YzE1YTc4ZmQ1MDVmIn19fQ==",
+		"drops": {
+			"Wet Water": 2.5
+		}
+	},
+	"Ent": {
+		"message": "You've hooked an Ent, as ancient as the forest itself.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTU4ODM0OTY2NTM0OCwKICAicHJvZmlsZUlkIiA6ICIyM2YxYTU5ZjQ2OWI0M2RkYmRiNTM3YmZlYzEwNDcxZiIsCiAgInByb2ZpbGVOYW1lIiA6ICIyODA3IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMwNTE5Zjc5ZTU4MjkxMzZjM2RmMTBiNmJkNzI3ZGIyNTU3MTdjODdlNWMxMDI4OTJlZjY3ZTdmNDY5Mjk1MTUiCiAgICB9CiAgfQp9"
+	},
+	"Tadgang": {
+		"message": "A gang of Liltads!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMjI2MDE4NzA4NCwKICAicHJvZmlsZUlkIiA6ICJjMTJkMmY5ZWJhZGI0ZTllYTIxZmM2M2M3YWY3M2E5NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJEcmVhbXlOZW9uIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzE2MDhkODZmZmIyOTdiZjkzYjcxOTBkMjRiYzNiMmRjMDk0ZjgwODY3NDBmNzU0MWE3NTJmYmU2NjFmMTc1ZmMiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 4e-05
+		}
+	},
+	"Bogged": {
+		"message": "You've hooked a Bogged!",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxMzk1ODQ4NzgzNSwKICAicHJvZmlsZUlkIiA6ICI0MDNlYmEzYjhkODg0MDVlYjhjMDlkNTQ4NmFjYzdiZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJWb3J0ZXh0dHYiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTNiOTAwM2JhMmQwNTU2MmM3NTExOWI4YTYyMTg1YzY3MTMwZTkyODJmN2FjYmFjNGJjMjgyNGMyMWViOTVkOSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+	},
+	"Stridersurfer": {
+		"message": "You caught a Stridersurfer.",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczNDQ1NTYzMTM5MSwKICAicHJvZmlsZUlkIiA6ICIxODA1Y2E2MmM0ZDI0M2NiOWQxYmY4YmM5N2E1YjgyNCIsCiAgInByb2ZpbGVOYW1lIiA6ICJ3aG9pc3J1bGxlZCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82MjA5NzFmNGRkNzE1OTJhNjA2NTk0NDQ4N2RhMmFkZjIyOTg3ZDVkMGNjY2Y2MDg1ZGZmN2E2NzY3ZDFiMjFhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Carmine Dye": 2e-05
+		}
+	},
+	"The Loch Emperor": {
+		"message": "The Loch Emperor arises from the depths.",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1ODY3MzY5MDMzNTEsInByb2ZpbGVJZCI6IjczODJkZGZiZTQ4NTQ1NWM4MjVmOTAwZjg4ZmQzMmY4IiwicHJvZmlsZU5hbWUiOiJZYU9PUCIsInNpZ25hdHVyZVJlcXVpcmVkIjp0cnVlLCJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDZjMTViNTI3ZTQ4NzIyNDljOTE3OTc0MzU1MjFjYjc3NjUxYjU2N2U1NzUxODMwNGY1ZjEzMWU0OWRlZDY1MiJ9fX0="
+	},
+	"Nessie": {
+		"message": "You've caused a disturbance in the loch. Could it be... Nessie?",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "MOONGLADE_MARSH",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY5MDg1Mzg5MjQ2NSwKICAicHJvZmlsZUlkIiA6ICI3MDQ0ZDlkY2I5OGI0YzgzYWFjNjIzNjFlYTY5YmNmOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJfV2F0cnlzaGthXyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zZDZjOWY0MzUxMGNiOTBkMjQ0OTNlMDdiN2NmOGNhOWY1NDEzMmQwOWEyNTdmMjBiNzA0ODAyMmUzYjFiNzA3IgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Vibrant Coral": 0.5,
+			"Bobbin' Scriptures": 1.0,
+			"Mound of Seagrass": 2.0
+		}
+	},
+	"Atoll Croaker": {
+		"message": "An inquisitive Atoll Croaker takes the bait!",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "LOTUS_ATOLL",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMTc0MDA5MDYwMSwKICAicHJvZmlsZUlkIiA6ICI0NDAzZGM1NDc1YmM0YjE1YTU0OGNmZGE2YjBlYjdkOSIsCiAgInByb2ZpbGVOYW1lIiA6ICI4Qml0czFCeXRlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2E2YjM0NGM3MjZjZDkzOTc5ZmY1MDA0OTA5YTFjMWU1MmI1YTQxZDU2ZDJmNGRhNTFlNmY2OWU0MjgzODIzOGEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05
+		}
+	},
+	"Lotus Guardian": {
+		"message": "A Lotus Guardian emerges, ready to protect the Atoll.",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "LOTUS_ATOLL",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDE2OTExMzgwNiwKICAicHJvZmlsZUlkIiA6ICI0YjMyOTM3YTgyNWU0ZWZkYjFmYzFkZTZiYmYyOWFhOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xlbSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yMmJjYWNlZWI0MTYyZjQwMGQ0NDc0MzMxNTkzMmFjODIwZDMxMTlhYzg5ODZhMDE2MWE3MjYxNjFjY2M5M2ZjIgogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Frogcoin": 5.0
+		}
+	},
+	"gorF": {
+		"message": "What even is that?! A... gorF?",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "LOTUS_ATOLL",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc3NTYyOTk1Mjk2OCwKICAicHJvZmlsZUlkIiA6ICI2MzA1MDhmN2YyODg0N2E1OTA0ZTk2Mjc3NmFjM2ExMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJkeWxhbmNhdHMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjMzMmRlNWVmN2QxOGNhZDAxNzNkODgwMzJlNTMzYzFkNGZhMDM2NGJkZTQzODFjNjUyOGNjNjI4NGJkMWI5NiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 4e-05,
+			"eroC enotS egrofeR": 1.0,
+			"Silver Lotus": 5.0
+		}
+	},
+	"Drowned Captain": {
+		"message": "A Drowned Captain takes hold of your bobber!",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "LOTUS_ATOLL",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc3MTc4NDc5ODMwNiwKICAicHJvZmlsZUlkIiA6ICJjOTQ0MTdlMTY5M2M0NDQyOWNiNDhlMzU2YWE3NWJjNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJBSlhYVEhFQkVBU1QiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDY4ZGIxMzg5NTc0M2ZkNGQ0Zjg5OWVmOTEwMDQyYjgzMGMwMmFlNzc3MGU0OWEwMDk5MGFlODIwMmExYmU4ZiIKICAgIH0sCiAgICAiQ0FQRSIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWU2ZjMxOTNlNzRjZDE2Y2RkNjYzN2Q5YmFlNTQ4NGUzYTM3ZmYyYTE0YzJkMTU3YzY1OWEwNzgxMGIxYmRjYSIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Enchanted Gold Block": 0.5,
+			"Unlucky Doubloon": 1.0
+		}
+	},
+	"Puddle Jumper": {
+		"message": "A Puddle Jumper is preparing for liftoff—cast your rod into it and hold on tight!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "LOTUS_ATOLL",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NjQ2Mzc5MTAxNSwKICAicHJvZmlsZUlkIiA6ICJjNDIzYjQwMWZiOGU0ODc3YjMzMmVmMjhiZDdlZGZmZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZWFjdGlvbkJyaW5lWVQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDcxYTI0M2U1MzEwMDhiODM5MzhkMDI2NzFlNmYyNjQ0YWQ1ZGQ1MzMwNWJhYmJhMmJlMTI0YzViZTJjMWYxMSIKICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Gold Lotus": 1.0
+		}
+	},
+	"Frog Prince": {
+		"message": "Bow down before the Frog Prince... or pay the hefty price!",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "LOTUS_ATOLL",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc3NTE0Nzk2NTY2MSwKICAicHJvZmlsZUlkIiA6ICI5MDczN2E1N2RlYjk0MWYxYTEyMzE1MmJkZmZjMTBmYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaW5lU2tpbl8xNCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9lYjBiYzk0MTAwNWE4YTZlYWNkMmZhMDQ4ODFjZjMxMjZhYTNkNjg3OTM0ODhkYWMzNGE2ZDMwYjc2NDQ3YTE5IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 0.002,
+			"Prince's Crown Jewel": 0.25,
+			"Gold Lotus": 5.0
+		}
+	},
+	"Haggard": {
+		"message": "A Haggard stumbles to the shore, ready for a fight!",
+		"rarity": "COMMON",
+		"rare": false,
+		"category": "TORRHUS_CANYON",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4NDEyNjAwNjAwMywKICAicHJvZmlsZUlkIiA6ICIxZjk0OTQzN2RlYmQ0ODgyYTlhYzZhZmZmN2RhNDcxMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaWlra2FLIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgzN2JlNzc4MWEzYWU0NDU0ZjQ2NzBlMTY4NmRjMTdhMDdkZDMyMWQ2ZjY3MGJhODBmOTFlMzkxZjA3NjMzMjEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-07,
+			"Enchanted Ruby Veilshroom": 1.0,
+			"Enchanted Bone": 2.0,
+			"Enchanted Helix Log": 5.0
+		}
+	},
+	"Brineling": {
+		"message": "A Brineling interrupts you with a stream of bubbles!",
+		"rarity": "UNCOMMON",
+		"rare": false,
+		"category": "TORRHUS_CANYON",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4NDEyNjkyOTIyOCwKICAicHJvZmlsZUlkIiA6ICI0YzZhZTVkNzc0ZDE0MjBkYmJiNThjNDMzZGM3NjNlMCIsCiAgInByb2ZpbGVOYW1lIiA6ICJKdXN0VHJhbnNHaXJsIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzE4ZGRmNDVmMmExNmU2NjJjNjY3NTQxNDIyY2JiZDk0NDM5OGIxYTkwYzUwMGIwMzMwOGIxYzk5YzEwMDAzZDMiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-07,
+			"Sea Brine": 0.5,
+			"Enchanted Ruby Veilshroom": 2.5
+		}
+	},
+	"Sprawl": {
+		"message": "A Sprawl emerges from the blue, and it's looking for you!",
+		"rarity": "RARE",
+		"rare": false,
+		"category": "TORRHUS_CANYON",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4NDEyNjYyNzI0NywKICAicHJvZmlsZUlkIiA6ICI4ODYyYjU4ZWI4YjE0MTg5OGY3MWE0YjI2MDA3ZWVkNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHYWJyaWV3RiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82YmJlNmE3OGI4YjliMWJlZTQ0NThmYWU2MzNkZWNhN2RjOWRhMzE1ODliOTg5MDNjOWU4NzFlZmNiNDE2YWVhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 2e-07,
+			"Enchanted Ruby Veilshroom": 5.0
+		}
+	},
+	"Torrid": {
+		"message": "The laughter of a Torrid echoes through the air.",
+		"rarity": "EPIC",
+		"rare": false,
+		"category": "TORRHUS_CANYON",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4NDEyNjgwMjE1MCwKICAicHJvZmlsZUlkIiA6ICI2YmU4ODdiZmRmZTk0OWQ0OGViZTcyYzA3OWM3ZGEyMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJGcmFuY3l2b2wiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWRhMTQ1MjU0YTU5ZWZjZTU3MTg2ZTZjOTliNjRiYTBlODY4MDNhNDQ5NmNkYmU4Yzk2Y2MxM2RkYTcxYWEyNCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"drops": {
+			"Aquamarine Dye": 4e-07,
+			"Helixis": 0.2,
+			"Veilshroom Bunch": 0.2,
+			"Water Hyacinth": 1.0
+		}
+	},
+	"Silkbreeze": {
+		"message": "Something zips through the air - it's a Silkbreeze!",
+		"rarity": "LEGENDARY",
+		"rare": true,
+		"category": "TORRHUS_CANYON",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4NDIxNTk4ODQ1MywKICAicHJvZmlsZUlkIiA6ICIxMTM0OTAxMTU3ZTE0Yzg0OTE1YTNjMGY3M2RmYzM0NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJab2xlZWV5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzI2MzBjMzE3MWM0MDI4NTQ0ZmY5NzliYTg3ZmEwMzEwMmFhY2JjMWU5MTdhY2U5OTg0ZDhlZTUxYTliYmQ1YmEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Helixis": 1.0,
+			"Veilshroom Bunch": 1.0,
+			"Distant Echo": 1.0
+		}
+	},
+	"Giant Isopod": {
+		"message": "A Giant Isopod was dredged up from the depths!",
+		"rarity": "MYTHIC",
+		"rare": true,
+		"category": "TORRHUS_CANYON",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4MzYxNDI3ODk3MSwKICAicHJvZmlsZUlkIiA6ICI3Mjc2ZThmYzVkNjE0ODNjYmMwN2IxYjIzNjI3MDA4ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJXYWJvV2ViaSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zZmNiMjAzYjAyOWFhYzQ5NTg0MDdkYWY0MDcyYTAxYTM1MzEwNTE2MjM3M2NlN2U1NTljNjY5ZDc4MzI1YmNiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"drops": {
+			"Aquamarine Dye": 2e-05,
+			"Reinforced Netting": 1.0,
+			"Isopod Husk": 2.0,
+			"Enchanted Ruby Veilshroom": 2.5,
+			"Veilshroom Bunch": 5.0,
+			"Helixis": 5.0
+		}
+	}
+}

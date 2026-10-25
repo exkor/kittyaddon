@@ -272,6 +272,21 @@ public final class ChestReveal {
 		heldMessages.clear();
 	}
 
+	/** Whether a (cleaned) screen title is a dungeon or Kuudra reward chest. */
+	public static boolean isRewardChest(String title) {
+		return CHEST_TITLE.matcher(title).matches();
+	}
+
+	/** Whether a (cleaned) screen title is a Croesus run menu listing that run's chests. */
+	public static boolean isCroesusRun(String title) {
+		return CROESUS_RUN.matcher(title).matches();
+	}
+
+	/** Whether the chest's contents are still hidden (or fading in) behind the case opening. */
+	public static boolean isCovering(Screen current) {
+		return current == screen && (phase != Phase.DONE || Util.getMillis() - revealedMs < UNCOVER_MS);
+	}
+
 	/** Whether a "RARE REWARD!" for this item was just covered by a chest reveal, so it shouldn't play again. */
 	public static boolean recentlyRevealed(String item) {
 		return item.equals(winner) && Util.getMillis() - revealedMs < RECENT_MS;
