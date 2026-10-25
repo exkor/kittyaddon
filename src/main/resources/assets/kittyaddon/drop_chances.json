@@ -207,6 +207,9 @@
 		"slayer": {
 			"Inferno Demonlord III": 1.075,
 			"Inferno Demonlord IV": 1.011
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 42675
 		}
 	},
 	"Archfiend Dye": {
@@ -297,6 +300,9 @@
 			"Tarantula Broodfather III": 0.206,
 			"Tarantula Broodfather IV": 0.416,
 			"Tarantula Broodfather V": 0.356
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 120269
 		}
 	},
 	"Bank I": {
@@ -364,6 +370,9 @@
 			"Revenant Horror III": 0.08,
 			"Revenant Horror IV": 0.16,
 			"Revenant Horror V": 0.1608
+		},
+		"slayerMeter": {
+			"Revenant Horror": 310925
 		}
 	},
 	"Behemoth Pot of Honeycomb": {
@@ -577,6 +586,9 @@
 			"Tarantula Broodfather III": 0.0001,
 			"Tarantula Broodfather IV": 0.0002,
 			"Tarantula Broodfather V": 0.0002
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 75000000
 		}
 	},
 	"Brimstone Handle": {
@@ -613,6 +625,9 @@
 			"Riftstalker Bloodfiend III": 9.37,
 			"Riftstalker Bloodfiend IV": 9.15,
 			"Riftstalker Bloodfiend V": 8.98
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 2250
 		}
 	},
 	"Bunbun Shard": {
@@ -630,6 +645,9 @@
 			"Inferno Demonlord II": 8.427,
 			"Inferno Demonlord III": 8.065,
 			"Inferno Demonlord IV": 7.582
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 5340
 		}
 	},
 	"Burning Eye": {
@@ -672,6 +690,9 @@
 			"Voidgloom Seraph II": 4e-05,
 			"Voidgloom Seraph III": 0.0001,
 			"Voidgloom Seraph IV": 0.0002
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 75000000
 		}
 	},
 	"COMMON Baby Yeti": {
@@ -765,6 +786,9 @@
 			"Sven Packmaster II": 4e-05,
 			"Sven Packmaster III": 0.0001,
 			"Sven Packmaster IV": 0.0002
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 75000000
 		}
 	},
 	"Chain of the End Times": {
@@ -1000,6 +1024,9 @@
 		"slayer": {
 			"Sven Packmaster III": 0.41,
 			"Sven Packmaster IV": 0.82
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 61634
 		}
 	},
 	"Crochet Tiger Plushie": {
@@ -1159,6 +1186,9 @@
 		"slayer": {
 			"Tarantula Broodfather IV": 0.058,
 			"Tarantula Broodfather V": 0.071
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 707650
 		}
 	},
 	"Digested Mushrooms": {
@@ -1415,6 +1445,9 @@
 			"Inferno Demonlord II": 13.171,
 			"Inferno Demonlord III": 12.588,
 			"Inferno Demonlord IV": 11.727
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 3833
 		}
 	},
 	"Enchanted Blaze Rod": {
@@ -1445,6 +1478,9 @@
 			"Tarantula Broodfather III": 0.206,
 			"Tarantula Broodfather IV": 0.416,
 			"Tarantula Broodfather V": 0.356
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 120269
 		}
 	},
 	"Enchanted Book (Bank I)": {
@@ -1499,6 +1535,9 @@
 		"slayer": {
 			"Sven Packmaster III": 0.41,
 			"Sven Packmaster IV": 0.82
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 61634
 		}
 	},
 	"Enchanted Book (Fatal Tempo I)": {
@@ -1522,6 +1561,9 @@
 		"item": "minecraft:enchanted_book",
 		"slayer": {
 			"Inferno Demonlord IV": 1.264
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 37608
 		}
 	},
 	"Enchanted Book (Fire Protection VI)": {
@@ -1641,6 +1683,9 @@
 		"slayer": {
 			"Voidgloom Seraph III": 4.47,
 			"Voidgloom Seraph IV": 4.4709
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 11183
 		}
 	},
 	"Enchanted Book (Missile I)": {
@@ -1690,6 +1735,9 @@
 		"item": "minecraft:enchanted_book",
 		"slayer": {
 			"Inferno Demonlord IV": 1.769
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 26862
 		}
 	},
 	"Enchanted Book (Rejuvenate I)": {
@@ -1723,6 +1771,9 @@
 		"item": "minecraft:enchanted_book",
 		"slayer": {
 			"Voidgloom Seraph IV": 1.7644
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 28338
 		}
 	},
 	"Enchanted Book (Smite VI)": {
@@ -1733,6 +1784,9 @@
 			"Revenant Horror III": 0.4,
 			"Revenant Horror IV": 0.81,
 			"Revenant Horror V": 0.402
+		},
+		"slayerMeter": {
+			"Revenant Horror": 124370
 		}
 	},
 	"Enchanted Book (Smoldering I)": {
@@ -1801,6 +1855,9 @@
 			"Riftstalker Bloodfiend III": 12.5,
 			"Riftstalker Bloodfiend IV": 12.2,
 			"Riftstalker Bloodfiend V": 11.98
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 12525
 		}
 	},
 	"Enchanted Brown Mushroom": {
@@ -2197,6 +2254,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NTg0NTcwNDk4NiwKICAicHJvZmlsZUlkIiA6ICIzY2I3YTA3YWY3ZjM0ZWZiYTlkNGI4ODQ3NDM4Mzc0ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJkaXJtYXJrOTAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzI0ZDQ2NDU5YjcwYjlhZDY0MTUwNmY5N2I4ZDkzMzQ5ZDg3MDVkMDkzNWViYmYxNjAxMmZhZDNhY2EzMmNiNCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.0141
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 3542250
 		}
 	},
 	"End Stone Protector Shard": {
@@ -2285,6 +2345,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODc1NzgzNTc2MSwKICAicHJvZmlsZUlkIiA6ICJjNDIzYjQwMWZiOGU0ODc3YjMzMmVmMjhiZDdlZGZmZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZWFjdGlvbkJyaW5lWVQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjQ1MzJiN2UwZmJkOTc2ZDU1OWZiYjIxOGQ5ZjRlNTNjOTM1NGY2OGIxZjM2M2MwNDgyMTI3MDkyNzI0Mjc0ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Tarantula Broodfather V": 0.043
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 1179416
 		}
 	},
 	"Eternal Flame Ring": {
@@ -2300,6 +2363,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjA3MTMyOCwKICAicHJvZmlsZUlkIiA6ICI2NWUxN2M2Njk5NDU0ODQxYTdhNjc4ZWY2YzBhNGY1ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJPbGRSZWRUViIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zZTUzMTRmNDkxOTY5MWNjYmY4MDc3NDNkYWU0N2FlNDVhYzJlM2ZmMDhmNzllZWNkZDQ1MmZlNjAyZWZmN2Y2IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.4235
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 118075
 		}
 	},
 	"Exceedingly Rare Ender Artifact Upgrade": {
@@ -2309,6 +2375,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxNjQzNTAxODQ5MywKICAicHJvZmlsZUlkIiA6ICIwZjczMDA3NjEyNGU0NGM3YWYxMTE1NDY5YzQ5OTY3OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJPcmVfTWluZXIxMjMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI1OTIzMWE5NDY5ODdlYTUzMTQxNzg5YTA5NDk2ZjA5OGQ2ZWNhYzQxMmEwMWUwYTI0YzkwNmE5OWZkYmQ5YSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.0282
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 1771125
 		}
 	},
 	"Exp Share Core": {
@@ -2362,6 +2431,9 @@
 			"Riftstalker Bloodfiend III": 9.37,
 			"Riftstalker Bloodfiend IV": 9.15,
 			"Riftstalker Bloodfiend V": 8.98
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 2250
 		}
 	},
 	"Farming for Dummies": {
@@ -2448,6 +2520,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODc2MTE3MDUxOSwKICAicHJvZmlsZUlkIiA6ICI4ZjllYTBhNWJhOGE0NTNkYTgzNTBmYjRmNzVmOTJiOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJDeWJlck1pbm55IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U4MjhhZjNmYTgwMTU0Y2NlZTEzNWM2NGNkNTc0MTJmZWRhODk1Y2QxZDIxZjI0MGQ4NzY3NzNiYTlkNmE1NmQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
 		"slayer": {
 			"Revenant Horror V": 0.1361
+		},
+		"slayerMeter": {
+			"Revenant Horror": 367424
 		}
 	},
 	"Field Mouse Shard": {
@@ -2469,6 +2544,9 @@
 		"item": "minecraft:enchanted_book",
 		"slayer": {
 			"Inferno Demonlord IV": 1.264
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 37608
 		}
 	},
 	"Fire Eel Shard": {
@@ -2557,6 +2635,9 @@
 			"Inferno Demonlord II": 4e-05,
 			"Inferno Demonlord III": 0.0001,
 			"Inferno Demonlord IV": 0.0002
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 75000000
 		}
 	},
 	"Flames": {
@@ -2639,6 +2720,9 @@
 			"Tarantula Broodfather III": 0.083,
 			"Tarantula Broodfather IV": 0.166,
 			"Tarantula Broodfather V": 0.214
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 235883
 		}
 	},
 	"Flying Fish": {
@@ -2689,6 +2773,9 @@
 			"Revenant Horror III": 16.08,
 			"Revenant Horror IV": 16.22,
 			"Revenant Horror V": 16.1616
+		},
+		"slayerMeter": {
+			"Revenant Horror": 3093
 		}
 	},
 	"Fourth Master Star": {
@@ -2758,6 +2845,9 @@
 		"slayer": {
 			"Sven Packmaster III": 0.82,
 			"Sven Packmaster IV": 1.62
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 30637
 		}
 	},
 	"Gabagool Distillate": {
@@ -2769,6 +2859,9 @@
 			"Inferno Demonlord II": 7.865,
 			"Inferno Demonlord III": 7.527,
 			"Inferno Demonlord IV": 7.076
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 11955
 		}
 	},
 	"Gazing Pearl": {
@@ -3064,6 +3157,9 @@
 		"item": "minecraft:salmon",
 		"slayer": {
 			"Sven Packmaster IV": 0.06
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 880500
 		}
 	},
 	"Groundhog Shard": {
@@ -3081,6 +3177,9 @@
 			"Riftstalker Bloodfiend III": 6.25,
 			"Riftstalker Bloodfiend IV": 6.1,
 			"Riftstalker Bloodfiend V": 5.99
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 3600
 		}
 	},
 	"Gunpowder": {
@@ -3114,6 +3213,9 @@
 			"Sven Packmaster II": 16.67,
 			"Sven Packmaster III": 16.59,
 			"Sven Packmaster IV": 16.49
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 3000
 		}
 	},
 	"Handy Blood Chalice": {
@@ -3123,6 +3225,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1MjMzNTQwMTA2OCwKICAicHJvZmlsZUlkIiA6ICIzOTg5OGFiODFmMjU0NmQxOGIyY2ExMTE1MDRkZGU1MCIsCiAgInByb2ZpbGVOYW1lIiA6ICI4YjJjYTExMTUwNGRkZTUwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQzMWNkN2VkNGU0YmYwN2MzZGZkOWJhNDk4NzA4ZTczMGU2OWQ4MDczMzVhZmZhYmMxMmQ4N2ZmNTQyZjZhODgiCiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.1764
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 283380
 		}
 	},
 	"Hard Stone": {
@@ -3143,6 +3248,9 @@
 		"slayer": {
 			"Voidgloom Seraph III": 1.04,
 			"Voidgloom Seraph IV": 1.5527
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 32202
 		}
 	},
 	"Heavy Boots": {
@@ -3236,6 +3344,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMjgzMDc4NiwKICAicHJvZmlsZUlkIiA6ICJiODU0NWMxMDlhZjE0ZGRjYmY4ZjhmZjg4ZTU2NzI4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJQdGFrb3B5c2tDWiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xNjVjMTk0ZmFjMWFlZWZlMDNmNzNlNTgxYTZhZDMxZjcwNmUyYTZhZDI1ZmM4M2QxMjdlOTllNmI1ZWVlNTEwIgogICAgfQogIH0KfQ==",
 		"slayer": {
 			"Inferno Demonlord IV": 0.217
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 188040
 		}
 	},
 	"Hilt of Revelations": {
@@ -3484,6 +3595,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1ODkwNDIzNTQ3MywKICAicHJvZmlsZUlkIiA6ICIxNDU1MDNhNDRjZmI0NzcwYmM3NWNjMTRjYjUwMDE4NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJMaWtlbHlFcmljIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk1ZjM3MjZmNmJmYmM4MWYwNzAyNWYxZDZjYmVjN2Y4ZjdmYTdhYmRmM2EwYTg2YjgxOTdlMDkyMjE0ODYwYmEiCiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.0565
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 885562
 		}
 	},
 	"Jumbo Pot of Honeycomb": {
@@ -3536,6 +3650,9 @@
 			"Inferno Demonlord II": 2.809,
 			"Inferno Demonlord III": 2.688,
 			"Inferno Demonlord IV": 2.527
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 16020
 		}
 	},
 	"Krampus Helmet": {
@@ -3964,6 +4081,9 @@
 			"Inferno Demonlord II": 3.933,
 			"Inferno Demonlord III": 3.763,
 			"Inferno Demonlord IV": 3.538
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 11442
 		}
 	},
 	"Mana Steal I": {
@@ -3973,6 +4093,9 @@
 		"slayer": {
 			"Voidgloom Seraph III": 4.47,
 			"Voidgloom Seraph IV": 4.4709
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 11183
 		}
 	},
 	"Mandraa": {
@@ -4062,6 +4185,9 @@
 			"Revenant Horror III": 0.0001,
 			"Revenant Horror IV": 0.0002,
 			"Revenant Horror V": 0.0004
+		},
+		"slayerMeter": {
+			"Revenant Horror": 75000000
 		}
 	},
 	"Matcho Shard": {
@@ -4086,6 +4212,9 @@
 		"slayer": {
 			"Riftstalker Bloodfiend IV": 1.22,
 			"Riftstalker Bloodfiend V": 1.2
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 18450
 		}
 	},
 	"Megalodon": {
@@ -4417,6 +4546,9 @@
 		"slayer": {
 			"Voidgloom Seraph III": 3.73,
 			"Voidgloom Seraph IV": 4.9404
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 10120
 		}
 	},
 	"Null Sphere": {
@@ -4541,6 +4673,9 @@
 		"item": "minecraft:quartz",
 		"slayer": {
 			"Sven Packmaster IV": 0.04
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 1232700
 		}
 	},
 	"Overload I": {
@@ -4566,6 +4701,13 @@
 			"Tarantula Broodfather IV": 0.25,
 			"Tarantula Broodfather V": 0.25,
 			"Voidgloom Seraph IV": 0.25
+		},
+		"slayerMeter": {
+			"Revenant Horror": 250000,
+			"Tarantula Broodfather": 250000,
+			"Sven Packmaster": 250000,
+			"Voidgloom Seraph": 250000,
+			"Inferno Demonlord": 250000
 		}
 	},
 	"Parched Shard": {
@@ -4674,6 +4816,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY5Mzc3MTY1NDc2MCwKICAicHJvZmlsZUlkIiA6ICJkN2Y4OTAyMWMxNmQ0ZjFhODg3ODQyNDQyZjc3NGI0ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJQYW5kYXRvSG9wZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82NjYwNzBjZTAzYTU0NWVlNGQyNjNiY2YyN2YzNjMzOGQyNDlkN2NiN2EyMzc2ZjkyYzE2NzNhZTEzNGUwNGI2IgogICAgfQogIH0KfQ==",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.3882
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 128809
 		}
 	},
 	"Poison Sample": {
@@ -4759,6 +4904,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODI0MzI4OTc5MSwKICAicHJvZmlsZUlkIiA6ICJlMjc5NjliODYyNWY0NDg1YjkyNmM5NTBhMDljMWMwMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaVp6YVhQIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2FhZDQ0YjRjNDYzNTY0OGQ1YmQyMTIxMGRjYjZiMzE0ZDQ4OWRjZDc1YmM3OTMyYzU2OTBlMTJkODg5ODJhMzQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
 		"slayer": {
 			"Tarantula Broodfather V": 0.014
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 3538250
 		}
 	},
 	"Prince's Crown Jewel": {
@@ -5016,6 +5164,9 @@
 		"slayer": {
 			"Sven Packmaster III": 0.04,
 			"Sven Packmaster IV": 0.12
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 410900
 		}
 	},
 	"Red Gift": {
@@ -5072,6 +5223,9 @@
 		"item": "minecraft:enchanted_book",
 		"slayer": {
 			"Inferno Demonlord IV": 1.769
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 26862
 		}
 	},
 	"Rejuvenate I": {
@@ -5109,6 +5263,9 @@
 			"Revenant Horror III": 1.01,
 			"Revenant Horror IV": 1.01,
 			"Revenant Horror V": 1.0101
+		},
+		"slayerMeter": {
+			"Revenant Horror": 49500
 		}
 	},
 	"Revenant Flesh": {
@@ -5131,6 +5288,9 @@
 		"model": "hypixel_skyblock:item/slayer/zombie/revenant_viscera",
 		"slayer": {
 			"Revenant Horror V": 13.6082
+		},
+		"slayerMeter": {
+			"Revenant Horror": 3674
 		}
 	},
 	"Robotron Reflector": {
@@ -5215,6 +5375,9 @@
 			"Riftstalker Bloodfiend III": 0.00167,
 			"Riftstalker Bloodfiend IV": 0.0025,
 			"Riftstalker Bloodfiend V": 0.01
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 750000
 		}
 	},
 	"Santa Minion Skin": {
@@ -5250,6 +5413,9 @@
 			"Inferno Demonlord II": 2.247,
 			"Inferno Demonlord III": 2.151,
 			"Inferno Demonlord IV": 2.022
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 20025
 		}
 	},
 	"Scorched Crab Stick": {
@@ -5266,6 +5432,9 @@
 		"slayer": {
 			"Inferno Demonlord III": 3.226,
 			"Inferno Demonlord IV": 3.033
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 14224
 		}
 	},
 	"Scribe Crux": {
@@ -5287,6 +5456,9 @@
 		"slayer": {
 			"Revenant Horror IV": 0.06,
 			"Revenant Horror V": 0.1021
+		},
+		"slayerMeter": {
+			"Revenant Horror": 489900
 		}
 	},
 	"Sea Brine": {
@@ -5350,6 +5522,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NTU0MzYyOTE3MCwKICAicHJvZmlsZUlkIiA6ICIyMDZlMWZkYjI5Yzk0NGYxOTQ5OTg4NzAwNTQxMGQ2NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJoNHlsMzMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTExZWU2NWI1NmQ1MGNkMWVmODFhN2QzM2FlMjQyMTkyNzU5MmNjZDkyYWQ3YzJlYzRmYjFhYWMyOWJhNDIyZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Revenant Horror V": 0.0476
+		},
+		"slayerMeter": {
+			"Revenant Horror": 1049785
 		}
 	},
 	"Severed Pincer": {
@@ -5460,6 +5635,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMjEyNDkwMzA5MSwKICAicHJvZmlsZUlkIiA6ICJiNjM2OWQ0MzMwNTU0NGIzOWE5OTBhODYyNWY5MmEwNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJCb2JpbmhvXyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iMTA4NTdlODcyNzExZTdlNjkyNWM5ZWYxMTE1MzUzYjQ3ZjU4ZWYwN2ViNWMyZDU2NWYxZjg2MDIzZTdhMjg0IgogICAgfQogIH0KfQ==",
 		"slayer": {
 			"Revenant Horror V": 0.0544
+		},
+		"slayerMeter": {
+			"Revenant Horror": 918562
 		}
 	},
 	"Shrieky Tiki Shard": {
@@ -5475,6 +5653,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODU4NDU2NTIxNCwKICAicHJvZmlsZUlkIiA6ICI5YjhhN2NlMmJlYjI0NjdkYTJjZmU4MzQ1YTNjOTZkOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdGFyR2FtZXJTaGFsb20iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWRkYzkwM2JhODBmNDQwMDBmZWNlZjdjY2NmMjdmYWU2ZjBkY2IyZDA5NGM1Njc1OTJiZjJjMWRiNGIyZTk3MCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Tarantula Broodfather V": 0.071
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 353825
 		}
 	},
 	"Shy Crux": {
@@ -5520,6 +5701,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyNjQ2MjgwNTg4MywKICAicHJvZmlsZUlkIiA6ICJkYmNlZjMyZjI5ZDc0Y2UzOTUzOWMwYjBhMTE1YjZiZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJyYW1waXJlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzViN2E4ODRmZWE3OTJiODNiMjdiMDY0YmU3ZTQzNjAyMzY4MWNmZTQyNTEwZDIyOTdkNDhkZmRkNzVmZmIyOTYiCiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.4587
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 108992
 		}
 	},
 	"Singed Powder": {
@@ -5667,6 +5851,9 @@
 		"item": "minecraft:enchanted_book",
 		"slayer": {
 			"Voidgloom Seraph IV": 1.7644
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 28338
 		}
 	},
 	"Smite VI": {
@@ -5677,6 +5864,9 @@
 			"Revenant Horror III": 0.4,
 			"Revenant Horror IV": 0.81,
 			"Revenant Horror V": 0.402
+		},
+		"slayerMeter": {
+			"Revenant Horror": 124370
 		}
 	},
 	"Smoldering I": {
@@ -5825,6 +6015,9 @@
 			"Tarantula Broodfather III": 2.062,
 			"Tarantula Broodfather IV": 0.624,
 			"Tarantula Broodfather V": 0.178
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 24250
 		}
 	},
 	"Spider Essence": {
@@ -6085,6 +6278,9 @@
 		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter",
 		"slayer": {
 			"Inferno Demonlord IV": 0.086
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 553058
 		}
 	},
 	"Sulphur": {
@@ -6102,6 +6298,9 @@
 			"Voidgloom Seraph II": 0.67,
 			"Voidgloom Seraph III": 0.6,
 			"Voidgloom Seraph IV": 0.6734
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 74250
 		}
 	},
 	"Summoning Ring": {
@@ -6245,6 +6444,9 @@
 			"Tarantula Broodfather III": 0.247,
 			"Tarantula Broodfather IV": 0.378,
 			"Tarantula Broodfather V": 0.427
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 117941
 		}
 	},
 	"Tarantula Talisman": {
@@ -6256,6 +6458,9 @@
 			"Tarantula Broodfather III": 0.083,
 			"Tarantula Broodfather IV": 0.166,
 			"Tarantula Broodfather V": 0.214
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 235883
 		}
 	},
 	"Tarantula Web": {
@@ -6409,6 +6614,9 @@
 			"Tarantula Broodfather III": 14.845,
 			"Tarantula Broodfather IV": 14.966,
 			"Tarantula Broodfather V": 12.809
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 3277
 		}
 	},
 	"Transmission Tuner": {
@@ -6419,6 +6627,9 @@
 		"slayer": {
 			"Voidgloom Seraph III": 2.23,
 			"Voidgloom Seraph IV": 2.2355
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 22366
 		}
 	},
 	"Travel Scroll to Howling Cave": {
@@ -6481,6 +6692,9 @@
 			"Voidgloom Seraph II": 15.15,
 			"Voidgloom Seraph III": 13.41,
 			"Voidgloom Seraph IV": 15.1515
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 3300
 		}
 	},
 	"UNCOMMON Enderman": {
@@ -6511,6 +6725,9 @@
 			"Revenant Horror III": 2.01,
 			"Revenant Horror IV": 0.6,
 			"Revenant Horror V": 2.0202
+		},
+		"slayerMeter": {
+			"Revenant Horror": 24750
 		}
 	},
 	"Unfanged Vampire Part": {
@@ -6521,6 +6738,9 @@
 		"slayer": {
 			"Riftstalker Bloodfiend IV": 1.22,
 			"Riftstalker Bloodfiend V": 1.2
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 18450
 		}
 	},
 	"Unlucky Doubloon": {
@@ -6589,6 +6809,9 @@
 		"slayer": {
 			"Tarantula Broodfather IV": 0.083,
 			"Tarantula Broodfather V": 0.142
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 353825
 		}
 	},
 	"Vibrant Coral": {
@@ -6609,6 +6832,9 @@
 		"texture": "eyJ0aW1lc3RhbXAiOjE1ODY5MTE5MTcyODAsInByb2ZpbGVJZCI6IjNmYzdmZGY5Mzk2MzRjNDE5MTE5OWJhM2Y3Y2MzZmVkIiwicHJvZmlsZU5hbWUiOiJZZWxlaGEiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhmZmY0MWUxYWZjNTk3YjE0Zjc3YjhlNDRlMmExMzRkYWJlMTYxYTE1MjZhZGU4MGU2MjkwZjJkZjMzMWRjMTEifX19",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.1656
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 302020
 		}
 	},
 	"Volt Crux": {
@@ -6648,6 +6874,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDQwMjM1OTkxMSwKICAicHJvZmlsZUlkIiA6ICJiYjdjY2E3MTA0MzQ0NDEyOGQzMDg5ZTEzYmRmYWI1OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJsYXVyZW5jaW8wMSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xOWEzYjVmYWIwMWRmYWJmMWY4YTgxNDQ0MGE4Y2U4MGRlMTA5YjEzNWE1MWFlZjIyNWM5ZWU5OGZlNDQ3ZTAiCiAgICB9CiAgfQp9",
 		"slayer": {
 			"Revenant Horror V": 0.0136
+		},
+		"slayerMeter": {
+			"Revenant Horror": 3674250
 		}
 	},
 	"Warped Stone": {
@@ -6741,6 +6970,9 @@
 		"item": "minecraft:paper",
 		"slayer": {
 			"Inferno Demonlord IV": 0.086
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 553058
 		}
 	},
 	"Wings of Harmony Vinyl": {
@@ -7107,6 +7339,9 @@
 			"Tarantula Broodfather III": 2.674,
 			"Tarantula Broodfather IV": 6.48,
 			"Tarantula Broodfather V": 6.48
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 7657
 		}
 	},
 	"◆ Couture Rune I": {
@@ -7116,6 +7351,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzU0NzI1NywKICAicHJvZmlsZUlkIiA6ICJhNTdmZDE5MGZmM2U0YjBkYTEzMmY2OGUzOTU3ZjViMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ4SGFubmFoNyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83MzRmYjMyMDMyMzNlZmJhZTgyNjI4YmQ0ZmNhNzM0OGNkMDcxZTViN2I1MjQwN2YxZDFkMjc5NGUzMTc5OWZmIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
 		"slayer": {
 			"Sven Packmaster IV": 0.24
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 219833
 		}
 	},
 	"◆ Darkness Within Rune I": {
@@ -7126,6 +7364,9 @@
 		"slayer": {
 			"Tarantula Broodfather IV": 0.39,
 			"Tarantula Broodfather V": 0.77
+		},
+		"slayerMeter": {
+			"Tarantula Broodfather": 75430
 		}
 	},
 	"◆ Enchant Rune I": {
@@ -7135,6 +7376,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY3MDQ3OTgyMTg3NCwKICAicHJvZmlsZUlkIiA6ICJmODFhNzJhZWZjMjY0MjU0YTQ5NzE0OWYzMjJiZjJlNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJEZXJsYW5fODgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTlmZmFjZWM2ZWU1YTIzZDljYjI0YTJmZTlkYzE1YjI0NDg4ZjVmNzEwMDY5MjQ1NjBiZjEyMTQ4NDIxYWU2ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.0464
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 1078642
 		}
 	},
 	"◆ End Rune I": {
@@ -7144,6 +7388,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyODYzNTU3NDI0OSwKICAicHJvZmlsZUlkIiA6ICI0ZTMwZjUwZTdiYWU0M2YzYWZkMmE3NDUyY2ViZTI5YyIsCiAgInByb2ZpbGVOYW1lIiA6ICJfdG9tYXRvel8iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2IxMWZiOTBkYjdmNTdiZWI0MzU5NTQwMTNiMWM3ZWY3NzZjNmJkOTZjYmYzMzA4YWE4ZWJhYzI5NTkxZWJiZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Voidgloom Seraph IV": 0.6622
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 75505
 		}
 	},
 	"◆ Endersnake Rune I": {
@@ -7154,6 +7401,9 @@
 		"slayer": {
 			"Voidgloom Seraph III": 2.42,
 			"Voidgloom Seraph IV": 5.2977
+		},
+		"slayerMeter": {
+			"Voidgloom Seraph": 9438
 		}
 	},
 	"◆ Fading Blue Rune I": {
@@ -7181,6 +7431,9 @@
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1Nzk5NDkxODg4NiwKICAicHJvZmlsZUlkIiA6ICJhNzdkNmQ2YmFjOWE0NzY3YTFhNzU1NjYxOTllYmY5MiIsCiAgInByb2ZpbGVOYW1lIiA6ICIwOEJFRDUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ2MjBlNGUzZDNhYmZlZDZhZDgxYTU4YTU2YmNkMDg1ZDllOWVmYzgwM2NhYmIyMWZhNmM5ZTM5NjllMmQyZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
 		"slayer": {
 			"Inferno Demonlord IV": 0.174
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 241175
 		}
 	},
 	"◆ Ice Rune I": {
@@ -7197,6 +7450,9 @@
 		"slayer": {
 			"Inferno Demonlord III": 0.93,
 			"Inferno Demonlord IV": 1.955
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 21437
 		}
 	},
 	"◆ Pestilence Rune I": {
@@ -7209,6 +7465,9 @@
 			"Revenant Horror III": 2.61,
 			"Revenant Horror IV": 6.33,
 			"Revenant Horror V": 6.2679
+		},
+		"slayerMeter": {
+			"Revenant Horror": 7977
 		}
 	},
 	"◆ Snake Rune I": {
@@ -7219,6 +7478,9 @@
 		"slayer": {
 			"Revenant Horror IV": 0.16,
 			"Revenant Horror V": 0.1505
+		},
+		"slayerMeter": {
+			"Revenant Horror": 332250
 		}
 	},
 	"◆ Soultwist Rune I": {
@@ -7231,6 +7493,9 @@
 			"Riftstalker Bloodfiend III": 12.5,
 			"Riftstalker Bloodfiend IV": 10.87,
 			"Riftstalker Bloodfiend V": 10.7
+		},
+		"slayerMeter": {
+			"Riftstalker Bloodfiend": 1912
 		}
 	},
 	"◆ Spirit Rune I": {
@@ -7242,6 +7507,9 @@
 			"Sven Packmaster II": 0.68,
 			"Sven Packmaster III": 2.68,
 			"Sven Packmaster IV": 6.42
+		},
+		"slayerMeter": {
+			"Sven Packmaster": 7917
 		}
 	},
 	" Fine Sapphire Gemstone": {
@@ -7353,6 +7621,9 @@
 		"model": "hypixel_skyblock:item/slayer/blaze/gemstones/flawed_opal_gem",
 		"slayer": {
 			"Inferno Demonlord IV": 2.78
+		},
+		"slayerMeter": {
+			"Inferno Demonlord": 17094
 		}
 	},
 	" Fine Peridot Gemstone": {

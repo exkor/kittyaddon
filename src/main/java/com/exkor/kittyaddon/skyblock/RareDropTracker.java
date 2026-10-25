@@ -51,7 +51,9 @@ public final class RareDropTracker {
 		if (overlay || !SkyBlockState.isOnSkyBlock()) {
 			return;
 		}
-		OverdueTracker.onChat(SkyBlockState.clean(message.getString()));
+		String text = SkyBlockState.clean(message.getString());
+		OverdueTracker.onChat(text);
+		Slayer.onChat(text);
 		handle(message);
 	}
 

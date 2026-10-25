@@ -44,6 +44,12 @@ public final class Modules {
 							new Setting.Choice<>("Multiplier", "Crop odds x this before picking a tier (higher = less hype)",
 									List.of(10, 30, 100, 300, 1000), () -> cfg().cropMultiplier, v -> cfg().cropMultiplier = v, v -> v + "x"))),
 
+			new Module("BossAlerts", Category.SLAYER, "Title and sound when your boss spawns and dies, with kill times",
+					() -> cfg().bossAlerts, v -> cfg().bossAlerts = v, List.of(
+							new Setting.Bool("Timer", "Kill timer on screen during the fight", () -> cfg().bossTimer, v -> cfg().bossTimer = v))),
+			new Module("RngMeter", Category.SLAYER, "Progress toward your selected slayer RNG meter drop",
+					() -> cfg().rngMeterHud, v -> cfg().rngMeterHud = v, List.of()),
+
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),
 			new Module("InfoHUD", Category.HUD, "SkyBlock area and last drop", () -> cfg().infoHud, v -> cfg().infoHud = v, List.of()),

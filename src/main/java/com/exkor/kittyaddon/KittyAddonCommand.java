@@ -20,6 +20,7 @@ import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
+import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
 import com.exkor.kittyaddon.skyblock.LootSource;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
@@ -37,6 +38,7 @@ import net.minecraft.network.chat.Component;
  * /kittyaddon [config] — click GUI (also Right Shift).
  * /kittyaddon drops — drop inventory screen; "drops chat" / "drops all" print the history in chat.
  * /kittyaddon overdue — attempts since each rare drop vs. its odds.
+ * /kittyaddon slayers — slayer drop collection.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
  * /kittyaddon simulate &lt;chat line&gt; — runs a fake drop message through detection, using &amp; for color codes.
@@ -50,6 +52,10 @@ final class KittyAddonCommand {
 				.executes(KittyAddonCommand::openConfig)
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
+				.then(literal("slayers").executes(ctx -> {
+					KittyAddon.openNextTick(new SlayerCollectionScreen());
+					return 1;
+				}))
 				.then(literal("drops")
 						.executes(ctx -> {
 							KittyAddon.openNextTick(new DropInventoryScreen());

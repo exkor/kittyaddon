@@ -45,9 +45,10 @@ public final class DropChances {
 	 * @param color   dye color for leather armor, or {@code null}
 	 * @param chest   best chance per Kuudra paid chest in percent, or {@code null}
 	 * @param slayer  drop chance per slayer boss ("Revenant Horror V" to percent), empty if not a slayer drop
+	 * @param slayerMeter slayer RNG meter XP needed per slayer ("Revenant Horror" to XP), empty if none
 	 */
 	public record DropInfo(Double chance, Long meter, boolean crop, String id, String item, String model, String texture,
-			Integer color, Double chest, Map<String, Double> slayer) {
+			Integer color, Double chest, Map<String, Double> slayer, Map<String, Long> slayerMeter) {
 	}
 
 	private DropChances() {
@@ -111,6 +112,15 @@ public final class DropChances {
 		return Map.copyOf(sources);
 	}
 
+	private static Map<String, Long> slayerMeter(JsonObject drop) {
+		if (!drop.has("slayerMeter")) {
+			return Map.of();
+		}
+		Map<String, Long> goals = new HashMap<>();
+		drop.getAsJsonObject("slayerMeter").entrySet().forEach(e -> goals.put(e.getKey(), e.getValue().getAsLong()));
+		return Map.copyOf(goals);
+	}
+
 	private static Map<String, DropInfo> load() {
 		Map<String, DropInfo> drops = new HashMap<>();
 		try (InputStream in = DropChances.class.getResourceAsStream(RESOURCE)) {
@@ -131,7 +141,8 @@ public final class DropChances {
 						drop.has("texture") ? drop.get("texture").getAsString() : null,
 						drop.has("color") ? drop.get("color").getAsInt() : null,
 						drop.has("chest") ? drop.get("chest").getAsDouble() : null,
-						slayer(drop)));
+						slayer(drop),
+						slayerMeter(drop)));
 			}
 			KittyAddon.LOGGER.info("Loaded drop chances for {} items", drops.size());
 		} catch (Exception e) {

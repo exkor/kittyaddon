@@ -12,6 +12,7 @@ public record Module(String name, Category category, String description, Boolean
 		DROPS("Drops"),
 		DUNGEONS("Dungeons"),
 		FARMING("Farming"),
+		SLAYER("Slayer"),
 		HUD("HUD"),
 		CLIENT("Client");
 

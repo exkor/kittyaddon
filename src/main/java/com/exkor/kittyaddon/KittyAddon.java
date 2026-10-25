@@ -8,11 +8,13 @@ import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.hud.InfoHud;
 import com.exkor.kittyaddon.hud.OverdueHud;
+import com.exkor.kittyaddon.hud.SlayerHud;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
+import com.exkor.kittyaddon.skyblock.Slayer;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -63,9 +65,12 @@ public class KittyAddon implements ClientModInitializer {
 					client.setScreen(new ClickGui());
 				}
 			}
-			// The sidebar only changes about once a second, no need to rescan every tick
-			if (++ticks % 20 == 0) {
+			// Sidebar four times a second: often enough for boss spawn/kill times, cheap enough to not matter
+			if (++ticks % 5 == 0) {
 				SkyBlockState.update(client);
+				Slayer.update();
+			}
+			if (ticks % 20 == 0) {
 				// Keep prices warm so they're ready the moment something drops
 				if (SkyBlockState.isOnSkyBlock()) {
 					Prices.refreshIfStale();
@@ -79,11 +84,13 @@ public class KittyAddon implements ClientModInitializer {
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> KittyAddonCommand.register(dispatcher));
 		HudElementRegistry.addLast(id("client_hud"), ClientHud::render);
 		HudElementRegistry.addLast(id("info_hud"), InfoHud::render);
+		HudElementRegistry.addLast(id("slayer_hud"), SlayerHud::render);
 		HudElementRegistry.addLast(id("overdue_hud"), OverdueHud::render);
 		HudElementRegistry.addLast(id("drop_animation"), Overlay::renderHud);
 		Overlay.register();
 		ChestReveal.register();
 		OverdueTracker.register();
+		Slayer.register();
 
 		LOGGER.info("KittyAddon loaded");
 	}

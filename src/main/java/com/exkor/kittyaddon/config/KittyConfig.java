@@ -90,6 +90,11 @@ public final class KittyConfig {
 	public boolean logDrops = true;
 	public boolean overdueHud = true;
 
+	// Slayer
+	public boolean bossAlerts = true;
+	public boolean bossTimer = true;
+	public boolean rngMeterHud = true;
+
 	public static KittyConfig get() {
 		return instance;
 	}

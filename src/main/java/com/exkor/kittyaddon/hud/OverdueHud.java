@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Locale;
 
 import com.exkor.kittyaddon.config.KittyConfig;
-import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
 
@@ -39,7 +38,7 @@ public final class OverdueHud {
 		}
 
 		int x = 4;
-		int y = 4 + ClientHud.watermarkHeight() + (config.infoHud ? 24 : 0);
+		int y = SlayerHud.top() + SlayerHud.height();
 		graphics.text(client.font, "Overdue: " + OverdueTracker.activityName(activity), x, y, 0xFFFF5FA8, true);
 		y += 11;
 		for (OverdueTracker.Row row : rows) {

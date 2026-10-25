@@ -21,6 +21,8 @@ public final class SkyBlockState {
 	private static String area = "";
 	/** Active slayer quest boss and tier from the sidebar, e.g. "Voidgloom Seraph IV", or {@code null}. */
 	private static String slayerQuest;
+	/** The line under the quest's boss: "Slay the boss!", "Boss slain!" or the kill/XP progress. */
+	private static String slayerStatus;
 	private static List<String> sidebar = List.of();
 
 	private SkyBlockState() {
@@ -53,9 +55,11 @@ public final class SkyBlockState {
 		sidebar = List.copyOf(lines);
 
 		slayerQuest = null;
+		slayerStatus = null;
 		int quest = lines.indexOf("Slayer Quest");
 		if (quest >= 0 && quest + 1 < lines.size()) {
 			slayerQuest = lines.get(quest + 1);
+			slayerStatus = quest + 2 < lines.size() ? lines.get(quest + 2) : null;
 		}
 
 		area = "";
@@ -71,6 +75,7 @@ public final class SkyBlockState {
 	private static void reset() {
 		onSkyBlock = false;
 		slayerQuest = null;
+		slayerStatus = null;
 		area = "";
 		sidebar = List.of();
 	}
@@ -83,6 +88,10 @@ public final class SkyBlockState {
 
 	public static boolean isOnSkyBlock() {
 		return onSkyBlock;
+	}
+
+	public static String getSlayerStatus() {
+		return slayerStatus;
 	}
 
 	public static String getSlayerQuest() {

@@ -9,6 +9,7 @@ looks like (its vanilla item model and, for custom player heads, the skin textur
   - "crop": true for Rare Crops (Cropie, Harvest Feast crops like Aggourdian, ...), whose "chance" is per
     crop broken rather than per kill, from the wiki.
   - "slayer": {"Revenant Horror V": 0.0136, ...} per-boss drop chance for slayer drops, for the overdue tracker.
+  - "slayerMeter": {"Revenant Horror": 3674250} slayer RNG meter XP needed for the drop, per slayer.
   - "chest": best per-chest chance for Kuudra paid chest loot (from the wiki's Kuudra/Loot tables).
   - "meter": lowest RNG meter score across Catacombs floors, for dungeon chest loot. Chest odds depend
     on chest type and score so there's no single chance, but Hypixel scales the meter score by rarity.
@@ -306,6 +307,15 @@ def add_kuudra_loot(items, chances):
     return pools
 
 
+def add_slayer_meter(items, rngscore, chances):
+    for slayer, goals in rngscore.get("slayer", {}).items():
+        for item_id, goal in goals.items():
+            item = items.get(item_id)
+            for name in display_names(item) if item else []:
+                if name in chances:
+                    chances[name].setdefault("slayerMeter", {})[slayer] = goal
+
+
 def add_dungeon_loot(items, rngscore, chances):
     for floor in rngscore.get("catacombs", {}).values():
         for item_id, score in floor.items():
@@ -345,6 +355,7 @@ def main():
     add_wiki_dyes(items, chances)
     add_rare_crops(items, chances)
     add_dungeon_loot(items, rngscore, chances)
+    add_slayer_meter(items, rngscore, chances)
     kuudra = add_kuudra_loot(items, chances)
 
     loot = {}
