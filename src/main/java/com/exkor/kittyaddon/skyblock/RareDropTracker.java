@@ -51,6 +51,7 @@ public final class RareDropTracker {
 		if (overlay || !SkyBlockState.isOnSkyBlock()) {
 			return;
 		}
+		OverdueTracker.onChat(SkyBlockState.clean(message.getString()));
 		handle(message);
 	}
 
@@ -135,6 +136,7 @@ public final class RareDropTracker {
 		int color = findColor(message, item, tier.color);
 		String priceId = info != null ? info.id() : null;
 		if (!simulating) {
+			OverdueTracker.onDrop(item);
 			String source = chest ? "chest" : info != null && info.crop() ? "crop" : !key.equals(item) ? "pet" : "drop";
 			DropLog.record(item, tier, source, chance, meter, priceId);
 		}
@@ -143,7 +145,7 @@ public final class RareDropTracker {
 		}
 		if (chest && meter != null && KittyConfig.get().caseOpening) {
 			// Dungeon chest loot gets a case opening that lands on the item, then the drop animation
-			CaseOpening.open(DungeonLoot.currentFloor(), item, tier, color, subtitle, priceId);
+			CaseOpening.open(LootSource.dungeon(DungeonLoot.currentFloor()), item, tier, color, subtitle, priceId);
 		} else {
 			DropAnimations.play(tier, item, color, subtitle, priceId);
 		}

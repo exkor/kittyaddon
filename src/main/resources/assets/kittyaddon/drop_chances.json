@@ -78,6 +78,17 @@
 		"item": "minecraft:green_dye",
 		"model": "hypixel_skyblock:item/fishing/misc/alligator_skin"
 	},
+	"Ananke Feather": {
+		"id": "ANANKE_FEATHER",
+		"item": "minecraft:feather",
+		"chest": 0.27
+	},
+	"Ananke Shard": {
+		"id": "ATTRIBUTE_SHARD_WINGS_OF_DESTINY;1",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyOTcwOTQ1ODEzMSwKICAicHJvZmlsZUlkIiA6ICJkODBlMGYyNjU2M2U0NzI3YWNiZDNlMmRlNDkxYzFiZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWxvemVyb3ZrYSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mMzgxOTBjMDk5ODc3ZGJmNGFjMjBlNGU2NThmNjMzZWM0OTllNTZmYWM3MzZkNzA3ZmJmMGMzOWJkZjRhMmU0IgogICAgfQogIH0KfQ==",
+		"chest": 0.05
+	},
 	"Ancient Claw": {
 		"chance": 100.0,
 		"id": "ANCIENT_CLAW",
@@ -192,7 +203,11 @@
 		"chance": 1.075,
 		"id": "ARCHFIEND_DICE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMjY4MzY3MiwKICAicHJvZmlsZUlkIiA6ICI4NzczZWRiODZmYWQ0MTczOGFiYWJhNTUxMWM3MDcwZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJjb3NtaWNwb3RhdG9lcyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kNzcxMWJkMzY4ZGZjMDdmZmM4YzY4MWU4YTM1NzllZTQ0YThlN2U4ZWRhNGM5ODg1Mzk0NGY0MmYzM2QzMGU1IgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMjY4MzY3MiwKICAicHJvZmlsZUlkIiA6ICI4NzczZWRiODZmYWQ0MTczOGFiYWJhNTUxMWM3MDcwZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJjb3NtaWNwb3RhdG9lcyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kNzcxMWJkMzY4ZGZjMDdmZmM4YzY4MWU4YTM1NzllZTQ0YThlN2U4ZWRhNGM5ODg1Mzk0NGY0MmYzM2QzMGU1IgogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Inferno Demonlord III": 1.075,
+			"Inferno Demonlord IV": 1.011
+		}
 	},
 	"Archfiend Dye": {
 		"chance": 0.15,
@@ -211,6 +226,36 @@
 		"id": "ATMOSPHERIC_FILTER",
 		"item": "minecraft:player_head",
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY5Njk0NTA0NTgxMCwKICAicHJvZmlsZUlkIiA6ICI0NDAzZGM1NDc1YmM0YjE1YTU0OGNmZGE2YjBlYjdkOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTa3lSZWFsbVNwaWVsZXIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDNjZjVjZDkyYzFiYTBhN2Q3YmIxZjg3MmNjZGI5NTFjYTg5N2QzNDAwNDA0NTdhMzI0MjcxNjA2YzViYmM1NiIKICAgIH0KICB9Cn0="
+	},
+	"Aurora Boots": {
+		"id": "AURORA_BOOTS",
+		"item": "minecraft:leather_boots",
+		"color": 6391036,
+		"chest": 4.32
+	},
+	"Aurora Chestplate": {
+		"id": "AURORA_CHESTPLATE",
+		"item": "minecraft:leather_chestplate",
+		"color": 2638321,
+		"chest": 4.32
+	},
+	"Aurora Helmet": {
+		"id": "AURORA_HELMET",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NTUwMzc3ODA5MSwKICAicHJvZmlsZUlkIiA6ICJjNjc3MGJjZWMzZjE0ODA3ODc4MTU0NWRhMGFmMDI1NCIsCiAgInByb2ZpbGVOYW1lIiA6ICJDVUNGTDE2IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc2M2QyZmU5Mzg4MWI0ZjI2Y2JlMWRkM2IwOWRhN2NjNDhkYmNkYzU2OGQxOTg1MmFkNjM1ZDVkMTY4NTk2MTEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"chest": 4.32
+	},
+	"Aurora Leggings": {
+		"id": "AURORA_LEGGINGS",
+		"item": "minecraft:leather_leggings",
+		"color": 4151035,
+		"chest": 4.32
+	},
+	"Aurora Staff": {
+		"id": "RUNIC_STAFF",
+		"item": "minecraft:blaze_rod",
+		"model": "hypixel_skyblock:item/uncategorized/aurora_staff",
+		"chest": 1.05
 	},
 	"Auto Recombobulator": {
 		"chance": 0.89,
@@ -247,7 +292,12 @@
 	"Bane of Arthropods VI": {
 		"chance": 0.416,
 		"id": "BANE_OF_ARTHROPODS;6",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Tarantula Broodfather III": 0.206,
+			"Tarantula Broodfather IV": 0.416,
+			"Tarantula Broodfather V": 0.356
+		}
 	},
 	"Bank I": {
 		"id": "ULTIMATE_BANK;1",
@@ -268,7 +318,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_WARRIOR;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MTI0OTU1MzM1NiwKICAicHJvZmlsZUlkIiA6ICI5ZDQyNWFiOGFmZjg0MGU1OWM3NzUzZjc5Mjg5YjMyZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUb21wa2luNDIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzExNjg5NmQ3ZDBhMTUzMWU0NDE5ZTM4ZDhlMGMyOGFjODRjM2EwNWY4MTJlODA5YmE0NTAzZWQ3MThlYjM2ZCIKICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MTI0OTU1MzM1NiwKICAicHJvZmlsZUlkIiA6ICI5ZDQyNWFiOGFmZjg0MGU1OWM3NzUzZjc5Mjg5YjMyZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUb21wa2luNDIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzExNjg5NmQ3ZDBhMTUzMWU0NDE5ZTM4ZDhlMGMyOGFjODRjM2EwNWY4MTJlODA5YmE0NTAzZWQ3MThlYjM2ZCIKICAgIH0KICB9Cn0=",
+		"chest": 2.17
 	},
 	"Bat Talisman": {
 		"chance": 1.0,
@@ -308,13 +359,24 @@
 		"chance": 0.1608,
 		"id": "BEHEADED_HORROR",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMjIzNjA5NzQ0NCwKICAicHJvZmlsZUlkIiA6ICI5ZDIyZGRhOTVmZGI0MjFmOGZhNjAzNTI1YThkZmE4ZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTYWZlRHJpZnQ0OCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kYmFkOTllZDNjODIwYjc5NzgxOTBhZDA4YTkzNGE2OGRmYTkwZDk5ODY4MjVkYTFjOTdmNmYyMWY0OWFkNjI2IgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMjIzNjA5NzQ0NCwKICAicHJvZmlsZUlkIiA6ICI5ZDIyZGRhOTVmZGI0MjFmOGZhNjAzNTI1YThkZmE4ZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTYWZlRHJpZnQ0OCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kYmFkOTllZDNjODIwYjc5NzgxOTBhZDA4YTkzNGE2OGRmYTkwZDk5ODY4MjVkYTFjOTdmNmYyMWY0OWFkNjI2IgogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Revenant Horror III": 0.08,
+			"Revenant Horror IV": 0.16,
+			"Revenant Horror V": 0.1608
+		}
 	},
 	"Behemoth Pot of Honeycomb": {
 		"chance": 1.0,
 		"id": "BEHEMOTH_POT_OF_HONEYCOMB",
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_behemoth"
+	},
+	"Bezal Shard": {
+		"id": "ATTRIBUTE_SHARD_BLAZING_RESISTANCE;1",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyNjUwNTY5NzYzMCwKICAicHJvZmlsZUlkIiA6ICJjYjYxY2U5ODc4ZWI0NDljODA5MzliNWYxNTkwMzE1MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJWb2lkZWRUcmFzaDUxODUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjY5MGQzMDk3YTk3ZGE4ZmQ4NzI2ODBmM2ZiODk3Yzc3ZTQwYjFiMWViODhkMDgyYTdlMmY2YTQ4MTc5ZGM2YyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"chest": 9.65
 	},
 	"Bezos": {
 		"chance": 10.0,
@@ -360,7 +422,12 @@
 		"chance": 3.933,
 		"id": "BLAZE_ROD_DISTILLATE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/blaze_rod_distillate"
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/blaze_rod_distillate",
+		"slayer": {
+			"Inferno Demonlord II": 3.933,
+			"Inferno Demonlord III": 3.763,
+			"Inferno Demonlord IV": 3.538
+		}
 	},
 	"Blazen Sphere": {
 		"chance": 1.0,
@@ -503,7 +570,14 @@
 		"chance": 0.0002,
 		"id": "DYE_BRICK_RED",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk0Njc4NSwKICAicHJvZmlsZUlkIiA6ICJlYTA4ZjhlZTdiOTg0YmFlYWM3N2JhYzk3ZWVkYzE4NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJXYXlkZXJUTSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jZTExMzE5OGE1NTg5NDZhZTM2ZTg4MGRiOWM1MTg1NzIyMWIyY2JlYzA5ZjRmZjUxOTJlMTM4NWU4ZjhlYzJhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk0Njc4NSwKICAicHJvZmlsZUlkIiA6ICJlYTA4ZjhlZTdiOTg0YmFlYWM3N2JhYzk3ZWVkYzE4NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJXYXlkZXJUTSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jZTExMzE5OGE1NTg5NDZhZTM2ZTg4MGRiOWM1MTg1NzIyMWIyY2JlYzA5ZjRmZjUxOTJlMTM4NWU4ZjhlYzJhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Tarantula Broodfather I": 1e-05,
+			"Tarantula Broodfather II": 4e-05,
+			"Tarantula Broodfather III": 0.0001,
+			"Tarantula Broodfather IV": 0.0002,
+			"Tarantula Broodfather V": 0.0002
+		}
 	},
 	"Brimstone Handle": {
 		"chance": 0.5,
@@ -533,7 +607,13 @@
 		"chance": 10.0,
 		"id": "BUBBA_BLISTER",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/power_stones/bubba_blister"
+		"model": "hypixel_skyblock:item/power_stones/bubba_blister",
+		"slayer": {
+			"Riftstalker Bloodfiend II": 10.0,
+			"Riftstalker Bloodfiend III": 9.37,
+			"Riftstalker Bloodfiend IV": 9.15,
+			"Riftstalker Bloodfiend V": 8.98
+		}
 	},
 	"Bunbun Shard": {
 		"chance": 100.0,
@@ -545,13 +625,24 @@
 		"chance": 8.427,
 		"id": "ARROW_BUNDLE_MAGMA",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/arrows/bundle_of_magma_arrows"
+		"model": "hypixel_skyblock:item/slayer/blaze/arrows/bundle_of_magma_arrows",
+		"slayer": {
+			"Inferno Demonlord II": 8.427,
+			"Inferno Demonlord III": 8.065,
+			"Inferno Demonlord IV": 7.582
+		}
 	},
 	"Burning Eye": {
 		"chance": 20.0,
 		"id": "BURNING_EYE",
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/uncategorized/burning_eye"
+	},
+	"Burning Kuudra Core": {
+		"id": "BURNING_KUUDRA_CORE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NzA0MDIzMTE0NCwKICAicHJvZmlsZUlkIiA6ICIzYzE0YmVkNDFiOGE0MDIzOGM3MDgzMTA1NzEwMTZmYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb2Jpa28iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzY4NzQzNDk3ODIwYzA4NjI3ZDJjYzVlODkxYzBmOWZjMzc5M2Y3NWI2ZTQxZTE0MGFjOWIwMDdkM2I1MDVhNSIKICAgIH0KICB9Cn0=",
+		"chest": 0.51
 	},
 	"Burnt Texts": {
 		"chance": 0.25,
@@ -575,7 +666,13 @@
 		"chance": 0.0002,
 		"id": "DYE_BYZANTIUM",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk1ODAyNiwKICAicHJvZmlsZUlkIiA6ICJmZDJlZDMzMzI0Mjk0ZThmOWVlZGNiN2RhMWJiNzlkZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJkcmFtYWdnIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzlmMThjMDVlMTJjZmE0MTA4Y2UwZDlhYWY5MzMyYWMzZTI3Yzg4M2U4ZjRlZDIzODM0OWZlN2ZjZDBiYTU5NzEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk1ODAyNiwKICAicHJvZmlsZUlkIiA6ICJmZDJlZDMzMzI0Mjk0ZThmOWVlZGNiN2RhMWJiNzlkZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJkcmFtYWdnIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzlmMThjMDVlMTJjZmE0MTA4Y2UwZDlhYWY5MzMyYWMzZTI3Yzg4M2U4ZjRlZDIzODM0OWZlN2ZjZDBiYTU5NzEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Voidgloom Seraph I": 1e-05,
+			"Voidgloom Seraph II": 4e-05,
+			"Voidgloom Seraph III": 0.0001,
+			"Voidgloom Seraph IV": 0.0002
+		}
 	},
 	"COMMON Baby Yeti": {
 		"chance": 2.0,
@@ -662,7 +759,13 @@
 		"chance": 0.0002,
 		"id": "DYE_CELESTE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk5NzIyMywKICAicHJvZmlsZUlkIiA6ICJjZjc4YzFkZjE3ZTI0Y2Q5YTIxYmU4NWQ0NDk5ZWE4ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXR0c0FybW9yU3RhbmRzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgwMjg5MTgxMmE1MmVkNmVkNDM3NjcyYjNlNmIyMTQ0OTViOTY1MTgwMGFlZjg3NTQ0YWM1YmQxOTM3NTgyOTciLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MDk5NzIyMywKICAicHJvZmlsZUlkIiA6ICJjZjc4YzFkZjE3ZTI0Y2Q5YTIxYmU4NWQ0NDk5ZWE4ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXR0c0FybW9yU3RhbmRzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgwMjg5MTgxMmE1MmVkNmVkNDM3NjcyYjNlNmIyMTQ0OTViOTY1MTgwMGFlZjg3NTQ0YWM1YmQxOTM3NTgyOTciLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Sven Packmaster I": 1e-05,
+			"Sven Packmaster II": 4e-05,
+			"Sven Packmaster III": 0.0001,
+			"Sven Packmaster IV": 0.0002
+		}
 	},
 	"Chain of the End Times": {
 		"chance": 1.0,
@@ -713,7 +816,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_MAGIC_FIND;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMTczNzYzMTQxOSwKICAicHJvZmlsZUlkIiA6ICJjMWE3ZjlkZjgyYTU0NjZmOGQ2YjdkYTk3OTA4NGY0OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJuZWFnZXIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTM4MDk1MTU0Zjg1MjliNjExNDU4MTI3NDZmODkzOWIwMDk3YTQ4YTViYjMyOGZhMzk2ODIxYmI0ODY1NjBjNiIKICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMTczNzYzMTQxOSwKICAicHJvZmlsZUlkIiA6ICJjMWE3ZjlkZjgyYTU0NjZmOGQ2YjdkYTk3OTA4NGY0OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJuZWFnZXIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTM4MDk1MTU0Zjg1MjliNjExNDU4MTI3NDZmODkzOWIwMDk3YTQ4YTViYjMyOGZhMzk2ODIxYmI0ODY1NjBjNiIKICAgIH0KICB9Cn0=",
+		"chest": 0.69
 	},
 	"Clay Ball": {
 		"chance": 100.0,
@@ -839,7 +943,14 @@
 	"Coven Seal": {
 		"chance": 100.0,
 		"id": "COVEN_SEAL",
-		"item": "minecraft:nether_wart"
+		"item": "minecraft:nether_wart",
+		"slayer": {
+			"Riftstalker Bloodfiend I": 100.0,
+			"Riftstalker Bloodfiend II": 100.0,
+			"Riftstalker Bloodfiend III": 100.0,
+			"Riftstalker Bloodfiend IV": 100.0,
+			"Riftstalker Bloodfiend V": 100.0
+		}
 	},
 	"Cretan Urn": {
 		"chance": 0.5,
@@ -852,16 +963,44 @@
 		"id": "VINYL_CRICKET_CHOIR",
 		"item": "minecraft:music_disc_chirp"
 	},
+	"Crimson Boots": {
+		"id": "CRIMSON_BOOTS",
+		"item": "minecraft:leather_boots",
+		"color": 15094528,
+		"chest": 4.32
+	},
+	"Crimson Chestplate": {
+		"id": "CRIMSON_CHESTPLATE",
+		"item": "minecraft:leather_chestplate",
+		"color": 16740108,
+		"chest": 4.32
+	},
 	"Crimson Essence": {
 		"chance": 100.0,
 		"id": "ESSENCE_CRIMSON",
 		"item": "minecraft:player_head",
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NDc4ODQzMzE5NSwKICAicHJvZmlsZUlkIiA6ICIxZjEyNTNhYTVkYTQ0ZjU5YWU1YWI1NmFhZjRlNTYxNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RNaUt5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzY3YzQxOTMwZjhmZjBmMmIwNDMwZTE2OWFlNWYzOGU5ODRkZjEyNDQyMTU3MDVjNmYxNzM4NjI4NDQ1NDNlOWQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
 	},
+	"Crimson Helmet": {
+		"id": "CRIMSON_HELMET",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NTUwNDQxNDE3MywKICAicHJvZmlsZUlkIiA6ICI5MThhMDI5NTU5ZGQ0Y2U2YjE2ZjdhNWQ1M2VmYjQxMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWV2ZWxvcGVyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzUwNTFjODNkOWViZjY5MDEzZjFlYzhjOWVmYzk3OWVjMmQ5MjVhOTIxY2M4NzdmZjY0YWJlMDlhYWRkMmY2Y2MiCiAgICB9CiAgfQp9",
+		"chest": 4.32
+	},
+	"Crimson Leggings": {
+		"id": "CRIMSON_LEGGINGS",
+		"item": "minecraft:leather_leggings",
+		"color": 15098117,
+		"chest": 4.32
+	},
 	"Critical VI": {
 		"chance": 0.82,
 		"id": "CRITICAL;6",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Sven Packmaster III": 0.41,
+			"Sven Packmaster IV": 0.82
+		}
 	},
 	"Crochet Tiger Plushie": {
 		"chance": 1.0,
@@ -911,6 +1050,12 @@
 		"chance": 0.16,
 		"id": "DAEDALUS_STICK",
 		"item": "minecraft:stick"
+	},
+	"Daemon Shard": {
+		"id": "ATTRIBUTE_SHARD_PITY;1",
+		"item": "minecraft:player_head",
+		"texture": "eyJ0aW1lc3RhbXAiOjE1MjMwOTY1Nzk3OTIsInByb2ZpbGVJZCI6IjkwNTQ2MzYyY2MyNDQzZjRhODcwY2ZmZjdkM2Y0Njg3IiwicHJvZmlsZU5hbWUiOiJTYXRhbiIsInNpZ25hdHVyZVJlcXVpcmVkIjp0cnVlLCJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWNiMzNkOTY1NDM5YzM4YTg3NWU4NTllNGVlZTc3ODVhOWE2ZGFkOTc5YmYxMWJiNmZiOTU4NDllZGUyODQxIn19fQ==",
+		"chest": 0.53
 	},
 	"Dark Bait": {
 		"chance": 50.0,
@@ -976,7 +1121,13 @@
 		"chance": 100.0,
 		"id": "DERELICT_ASHE",
 		"item": "minecraft:gunpowder",
-		"model": "hypixel_skyblock:item/slayer/blaze/tokens/derelict_ashe"
+		"model": "hypixel_skyblock:item/slayer/blaze/tokens/derelict_ashe",
+		"slayer": {
+			"Inferno Demonlord I": 100.0,
+			"Inferno Demonlord II": 100.0,
+			"Inferno Demonlord III": 100.0,
+			"Inferno Demonlord IV": 100.0
+		}
 	},
 	"Desert Whispers": {
 		"chance": 100.0,
@@ -1004,7 +1155,11 @@
 	"Digested Mosquito": {
 		"chance": 0.071,
 		"id": "DIGESTED_MOSQUITO",
-		"item": "minecraft:rotten_flesh"
+		"item": "minecraft:rotten_flesh",
+		"slayer": {
+			"Tarantula Broodfather IV": 0.058,
+			"Tarantula Broodfather V": 0.071
+		}
 	},
 	"Digested Mushrooms": {
 		"chance": 20.0,
@@ -1083,6 +1238,11 @@
 		"id": "DYE_DUNG",
 		"item": "minecraft:player_head",
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTA2ODA5OCwKICAicHJvZmlsZUlkIiA6ICJkNWRmZDkzNjA4MTg0YTdlYTgyOTNlMzFlZDY4MmI5OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJzY2htZWtlbGRvcmYiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjM2MWU4NjQ4NjQ5MzZlNjgzYjRmZTBhNGQ0MTMxZTNmN2FlMjJmZTkwMDg0NzQ3MTczZTMwNzFlZjBkZGM4MiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+	},
+	"Dusty Travel Scroll to the Kuudra Skull": {
+		"id": "NETHER_FORTRESS_BOSS_TRAVEL_SCROLL",
+		"item": "minecraft:map",
+		"chest": 0.8
 	},
 	"Dustybit Shard": {
 		"chance": 100.0,
@@ -1249,7 +1409,13 @@
 	"Enchanted Blaze Powder": {
 		"chance": 100.0,
 		"id": "ENCHANTED_BLAZE_POWDER",
-		"item": "minecraft:blaze_powder"
+		"item": "minecraft:blaze_powder",
+		"slayer": {
+			"Inferno Demonlord I": 21.26,
+			"Inferno Demonlord II": 13.171,
+			"Inferno Demonlord III": 12.588,
+			"Inferno Demonlord IV": 11.727
+		}
 	},
 	"Enchanted Blaze Rod": {
 		"chance": 0.5,
@@ -1274,7 +1440,12 @@
 	"Enchanted Book (Bane of Arthropods VI)": {
 		"chance": 0.416,
 		"id": "BANE_OF_ARTHROPODS;6",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Tarantula Broodfather III": 0.206,
+			"Tarantula Broodfather IV": 0.416,
+			"Tarantula Broodfather V": 0.356
+		}
 	},
 	"Enchanted Book (Bank I)": {
 		"id": "ULTIMATE_BANK;1",
@@ -1324,7 +1495,16 @@
 	"Enchanted Book (Critical VI)": {
 		"chance": 0.82,
 		"id": "CRITICAL;6",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Sven Packmaster III": 0.41,
+			"Sven Packmaster IV": 0.82
+		}
+	},
+	"Enchanted Book (Fatal Tempo I)": {
+		"id": "ULTIMATE_FATAL_TEMPO;1",
+		"item": "minecraft:enchanted_book",
+		"chest": 0.17
 	},
 	"Enchanted Book (Feather Falling VI)": {
 		"id": "FEATHER_FALLING;6",
@@ -1339,7 +1519,10 @@
 	"Enchanted Book (Fire Aspect III)": {
 		"chance": 1.264,
 		"id": "FIRE_ASPECT;3",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Inferno Demonlord IV": 1.264
+		}
 	},
 	"Enchanted Book (Fire Protection VI)": {
 		"chance": 0.01,
@@ -1370,6 +1553,11 @@
 		"chance": 4.88,
 		"id": "ICE_COLD;1",
 		"item": "minecraft:enchanted_book"
+	},
+	"Enchanted Book (Inferno I)": {
+		"id": "ULTIMATE_INFERNO;1",
+		"item": "minecraft:enchanted_book",
+		"chest": 0.17
 	},
 	"Enchanted Book (Infinite Quiver VI)": {
 		"id": "INFINITE_QUIVER;6",
@@ -1449,7 +1637,11 @@
 	"Enchanted Book (Mana Steal I)": {
 		"chance": 4.4709,
 		"id": "MANA_STEAL;1",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Voidgloom Seraph III": 4.47,
+			"Voidgloom Seraph IV": 4.4709
+		}
 	},
 	"Enchanted Book (Missile I)": {
 		"chance": 0.2,
@@ -1495,7 +1687,10 @@
 	"Enchanted Book (Reiterate I)": {
 		"chance": 1.769,
 		"id": "ULTIMATE_REITERATE;1",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Inferno Demonlord IV": 1.769
+		}
 	},
 	"Enchanted Book (Rejuvenate I)": {
 		"id": "REJUVENATE;1",
@@ -1525,12 +1720,20 @@
 	"Enchanted Book (Smarty Pants I)": {
 		"chance": 1.7644,
 		"id": "SMARTY_PANTS;1",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Voidgloom Seraph IV": 1.7644
+		}
 	},
 	"Enchanted Book (Smite VI)": {
 		"chance": 0.81,
 		"id": "SMITE;6",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Revenant Horror III": 0.4,
+			"Revenant Horror IV": 0.81,
+			"Revenant Horror V": 0.402
+		}
 	},
 	"Enchanted Book (Smoldering I)": {
 		"chance": 0.016,
@@ -1592,7 +1795,13 @@
 		"chance": 13.33,
 		"id": "ENCHANTED_BOOK_BUNDLE_QUANTUM",
 		"item": "minecraft:player_head",
-		"texture": "eyJ0aW1lc3RhbXAiOjE1MTgyODU4NTc4NDQsInByb2ZpbGVJZCI6IjdkYTJhYjNhOTNjYTQ4ZWU4MzA0OGFmYzNiODBlNjhlIiwicHJvZmlsZU5hbWUiOiJHb2xkYXBmZWwiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U1YmUyMmI1ZDRhODc1ZDc3ZGYzZjc3MTBmZjQ1NzhlZjI3OTM5YTk2ODRjYmRiM2QzMWQ5NzNmMTY2ODQ5In19fQ=="
+		"texture": "eyJ0aW1lc3RhbXAiOjE1MTgyODU4NTc4NDQsInByb2ZpbGVJZCI6IjdkYTJhYjNhOTNjYTQ4ZWU4MzA0OGFmYzNiODBlNjhlIiwicHJvZmlsZU5hbWUiOiJHb2xkYXBmZWwiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U1YmUyMmI1ZDRhODc1ZDc3ZGYzZjc3MTBmZjQ1NzhlZjI3OTM5YTk2ODRjYmRiM2QzMWQ5NzNmMTY2ODQ5In19fQ==",
+		"slayer": {
+			"Riftstalker Bloodfiend II": 13.33,
+			"Riftstalker Bloodfiend III": 12.5,
+			"Riftstalker Bloodfiend IV": 12.2,
+			"Riftstalker Bloodfiend V": 11.98
+		}
 	},
 	"Enchanted Brown Mushroom": {
 		"chance": 100.0,
@@ -1985,7 +2194,10 @@
 		"chance": 0.0141,
 		"id": "ENDSTONE_IDOL",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NTg0NTcwNDk4NiwKICAicHJvZmlsZUlkIiA6ICIzY2I3YTA3YWY3ZjM0ZWZiYTlkNGI4ODQ3NDM4Mzc0ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJkaXJtYXJrOTAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzI0ZDQ2NDU5YjcwYjlhZDY0MTUwNmY5N2I4ZDkzMzQ5ZDg3MDVkMDkzNWViYmYxNjAxMmZhZDNhY2EzMmNiNCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NTg0NTcwNDk4NiwKICAicHJvZmlsZUlkIiA6ICIzY2I3YTA3YWY3ZjM0ZWZiYTlkNGI4ODQ3NDM4Mzc0ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJkaXJtYXJrOTAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzI0ZDQ2NDU5YjcwYjlhZDY0MTUwNmY5N2I4ZDkzMzQ5ZDg3MDVkMDkzNWViYmYxNjAxMmZhZDNhY2EzMmNiNCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.0141
+		}
 	},
 	"End Stone Protector Shard": {
 		"chance": 100.0,
@@ -2070,7 +2282,10 @@
 		"chance": 0.043,
 		"id": "ENSNARED_SNAIL",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODc1NzgzNTc2MSwKICAicHJvZmlsZUlkIiA6ICJjNDIzYjQwMWZiOGU0ODc3YjMzMmVmMjhiZDdlZGZmZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZWFjdGlvbkJyaW5lWVQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjQ1MzJiN2UwZmJkOTc2ZDU1OWZiYjIxOGQ5ZjRlNTNjOTM1NGY2OGIxZjM2M2MwNDgyMTI3MDkyNzI0Mjc0ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODc1NzgzNTc2MSwKICAicHJvZmlsZUlkIiA6ICJjNDIzYjQwMWZiOGU0ODc3YjMzMmVmMjhiZDdlZGZmZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZWFjdGlvbkJyaW5lWVQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjQ1MzJiN2UwZmJkOTc2ZDU1OWZiYjIxOGQ5ZjRlNTNjOTM1NGY2OGIxZjM2M2MwNDgyMTI3MDkyNzI0Mjc0ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Tarantula Broodfather V": 0.043
+		}
 	},
 	"Eternal Flame Ring": {
 		"chance": 0.5,
@@ -2082,13 +2297,19 @@
 		"chance": 0.4235,
 		"id": "ETHERWARP_MERGER",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjA3MTMyOCwKICAicHJvZmlsZUlkIiA6ICI2NWUxN2M2Njk5NDU0ODQxYTdhNjc4ZWY2YzBhNGY1ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJPbGRSZWRUViIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zZTUzMTRmNDkxOTY5MWNjYmY4MDc3NDNkYWU0N2FlNDVhYzJlM2ZmMDhmNzllZWNkZDQ1MmZlNjAyZWZmN2Y2IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjA3MTMyOCwKICAicHJvZmlsZUlkIiA6ICI2NWUxN2M2Njk5NDU0ODQxYTdhNjc4ZWY2YzBhNGY1ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJPbGRSZWRUViIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zZTUzMTRmNDkxOTY5MWNjYmY4MDc3NDNkYWU0N2FlNDVhYzJlM2ZmMDhmNzllZWNkZDQ1MmZlNjAyZWZmN2Y2IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.4235
+		}
 	},
 	"Exceedingly Rare Ender Artifact Upgrade": {
 		"chance": 0.0282,
 		"id": "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxNjQzNTAxODQ5MywKICAicHJvZmlsZUlkIiA6ICIwZjczMDA3NjEyNGU0NGM3YWYxMTE1NDY5YzQ5OTY3OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJPcmVfTWluZXIxMjMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI1OTIzMWE5NDY5ODdlYTUzMTQxNzg5YTA5NDk2ZjA5OGQ2ZWNhYzQxMmEwMWUwYTI0YzkwNmE5OWZkYmQ5YSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxNjQzNTAxODQ5MywKICAicHJvZmlsZUlkIiA6ICIwZjczMDA3NjEyNGU0NGM3YWYxMTE1NDY5YzQ5OTY3OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJPcmVfTWluZXIxMjMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTI1OTIzMWE5NDY5ODdlYTUzMTQxNzg5YTA5NDk2ZjA5OGQ2ZWNhYzQxMmEwMWUwYTI0YzkwNmE5OWZkYmQ5YSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.0282
+		}
 	},
 	"Exp Share Core": {
 		"chance": 0.01,
@@ -2135,12 +2356,23 @@
 		"chance": 10.0,
 		"id": "CHOCOLATE_CHIP",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/power_stones/chocolate_chip"
+		"model": "hypixel_skyblock:item/power_stones/chocolate_chip",
+		"slayer": {
+			"Riftstalker Bloodfiend II": 10.0,
+			"Riftstalker Bloodfiend III": 9.37,
+			"Riftstalker Bloodfiend IV": 9.15,
+			"Riftstalker Bloodfiend V": 8.98
+		}
 	},
 	"Farming for Dummies": {
 		"chance": 4.8054,
 		"id": "FARMING_FOR_DUMMIES",
 		"item": "minecraft:book"
+	},
+	"Fatal Tempo I": {
+		"id": "ULTIMATE_FATAL_TEMPO;1",
+		"item": "minecraft:enchanted_book",
+		"chest": 0.17
 	},
 	"Fateful Stinger": {
 		"chance": 0.5,
@@ -2185,11 +2417,38 @@
 		"chance": 0.007,
 		"crop": true
 	},
+	"Fervor Boots": {
+		"id": "FERVOR_BOOTS",
+		"item": "minecraft:leather_boots",
+		"color": 501364,
+		"chest": 4.32
+	},
+	"Fervor Chestplate": {
+		"id": "FERVOR_CHESTPLATE",
+		"item": "minecraft:leather_chestplate",
+		"color": 15746857,
+		"chest": 4.32
+	},
+	"Fervor Helmet": {
+		"id": "FERVOR_HELMET",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NTUwNDMxOTYxMiwKICAicHJvZmlsZUlkIiA6ICIwNDNkZWIzOGIyNjE0MTg1YTIzYzU4ZmI2YTc5ZWZkYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJWaXRhbFNpZ256MiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iYzZlMTM3ZTJhNmE1MDFkZmM4NTRjYTkwMGI1YjY4MTIyN2RlYTRkNWE5NjE2ODQ5YTNhNjhmMDljNmRjMzI3IgogICAgfQogIH0KfQ==",
+		"chest": 4.32
+	},
+	"Fervor Leggings": {
+		"id": "FERVOR_LEGGINGS",
+		"item": "minecraft:leather_leggings",
+		"color": 1556361,
+		"chest": 4.32
+	},
 	"Festering Maggot": {
 		"chance": 0.1361,
 		"id": "FESTERING_MAGGOT",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODc2MTE3MDUxOSwKICAicHJvZmlsZUlkIiA6ICI4ZjllYTBhNWJhOGE0NTNkYTgzNTBmYjRmNzVmOTJiOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJDeWJlck1pbm55IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U4MjhhZjNmYTgwMTU0Y2NlZTEzNWM2NGNkNTc0MTJmZWRhODk1Y2QxZDIxZjI0MGQ4NzY3NzNiYTlkNmE1NmQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODc2MTE3MDUxOSwKICAicHJvZmlsZUlkIiA6ICI4ZjllYTBhNWJhOGE0NTNkYTgzNTBmYjRmNzVmOTJiOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJDeWJlck1pbm55IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U4MjhhZjNmYTgwMTU0Y2NlZTEzNWM2NGNkNTc0MTJmZWRhODk1Y2QxZDIxZjI0MGQ4NzY3NzNiYTlkNmE1NmQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Revenant Horror V": 0.1361
+		}
 	},
 	"Field Mouse Shard": {
 		"chance": 100.0,
@@ -2207,13 +2466,17 @@
 	"Fire Aspect III": {
 		"chance": 1.264,
 		"id": "FIRE_ASPECT;3",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Inferno Demonlord IV": 1.264
+		}
 	},
 	"Fire Eel Shard": {
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_TROPHY_HUNTER;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzgzMTA5NzU4NywKICAicHJvZmlsZUlkIiA6ICJmMjU5MTFiOTZkZDU0MjJhYTcwNzNiOTBmOGI4MTUyMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJmYXJsb3VjaDEwMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jNjM3MDRhN2ZjN2Q0MzdmN2I5MjNlMjNlOWEwOGFlM2JiZTI4OTM3ZGY0ZGFmYTllM2U4NzI1YjJjZTRhZmE1IgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzgzMTA5NzU4NywKICAicHJvZmlsZUlkIiA6ICJmMjU5MTFiOTZkZDU0MjJhYTcwNzNiOTBmOGI4MTUyMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJmYXJsb3VjaDEwMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jNjM3MDRhN2ZjN2Q0MzdmN2I5MjNlMjNlOWEwOGFlM2JiZTI4OTM3ZGY0ZGFmYTllM2U4NzI1YjJjZTRhZmE1IgogICAgfQogIH0KfQ==",
+		"chest": 2.17
 	},
 	"Fire Freeze Staff": {
 		"chance": 0.5,
@@ -2288,7 +2551,13 @@
 		"chance": 0.0002,
 		"id": "DYE_FLAME",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTA5ODA0MSwKICAicHJvZmlsZUlkIiA6ICJmZDIwMGYwMDE4OTI0NzgxODI5OWIzZjE5Yzc4Y2E3MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0dXNnIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UwNzIyNTBjNjIzN2ZiYTRmN2FkNzk1YzU0YzAxYzAyNTQyZTJkNzk1MGQzOTIwMzI4MmUwY2M1MTA5NWRlZGUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTA5ODA0MSwKICAicHJvZmlsZUlkIiA6ICJmZDIwMGYwMDE4OTI0NzgxODI5OWIzZjE5Yzc4Y2E3MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ0dXNnIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UwNzIyNTBjNjIzN2ZiYTRmN2FkNzk1YzU0YzAxYzAyNTQyZTJkNzk1MGQzOTIwMzI4MmUwY2M1MTA5NWRlZGUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Inferno Demonlord I": 1e-05,
+			"Inferno Demonlord II": 4e-05,
+			"Inferno Demonlord III": 0.0001,
+			"Inferno Demonlord IV": 0.0002
+		}
 	},
 	"Flames": {
 		"chance": 1.0,
@@ -2330,7 +2599,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_BLAZING;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcwNDI2NDYzMTM0MiwKICAicHJvZmlsZUlkIiA6ICI5NDczNjdlMTE1N2Q0ZjQzYTZmYmY0MGQwOTY3MjY3MyIsCiAgInByb2ZpbGVOYW1lIiA6ICJzdG9ybWtpbGxlcjAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzM3NjIzZjc5ZjdlYjRmM2Y4MGRhNjViNjUyY2M0NGIyMTQ4ZWVhNDFmOWZmZTJlODZhMjNiZGY0OWFiNzdiMSIKICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcwNDI2NDYzMTM0MiwKICAicHJvZmlsZUlkIiA6ICI5NDczNjdlMTE1N2Q0ZjQzYTZmYmY0MGQwOTY3MjY3MyIsCiAgInByb2ZpbGVOYW1lIiA6ICJzdG9ybWtpbGxlcjAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzM3NjIzZjc5ZjdlYjRmM2Y4MGRhNjViNjUyY2M0NGIyMTQ4ZWVhNDFmOWZmZTJlODZhMjNiZGY0OWFiNzdiMSIKICAgIH0KICB9Cn0=",
+		"chest": 2.17
 	},
 	"Flash I": {
 		"chance": 1.5,
@@ -2364,7 +2634,12 @@
 		"chance": 0.214,
 		"id": "FLY_SWATTER",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/spider/fly_swatter"
+		"model": "hypixel_skyblock:item/slayer/spider/fly_swatter",
+		"slayer": {
+			"Tarantula Broodfather III": 0.083,
+			"Tarantula Broodfather IV": 0.166,
+			"Tarantula Broodfather V": 0.214
+		}
 	},
 	"Flying Fish": {
 		"chance": 4.0,
@@ -2408,7 +2683,13 @@
 	"Foul Flesh": {
 		"chance": 16.22,
 		"id": "FOUL_FLESH",
-		"item": "minecraft:charcoal"
+		"item": "minecraft:charcoal",
+		"slayer": {
+			"Revenant Horror II": 16.16,
+			"Revenant Horror III": 16.08,
+			"Revenant Horror IV": 16.22,
+			"Revenant Horror V": 16.1616
+		}
 	},
 	"Fourth Master Star": {
 		"chance": 0.359,
@@ -2473,13 +2754,22 @@
 		"chance": 1.62,
 		"id": "FURBALL",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/power_stones/furball"
+		"model": "hypixel_skyblock:item/power_stones/furball",
+		"slayer": {
+			"Sven Packmaster III": 0.82,
+			"Sven Packmaster IV": 1.62
+		}
 	},
 	"Gabagool Distillate": {
 		"chance": 7.865,
 		"id": "CRUDE_GABAGOOL_DISTILLATE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/gabagool_distillate"
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/gabagool_distillate",
+		"slayer": {
+			"Inferno Demonlord II": 7.865,
+			"Inferno Demonlord III": 7.527,
+			"Inferno Demonlord IV": 7.076
+		}
 	},
 	"Gazing Pearl": {
 		"chance": 5.0,
@@ -2613,7 +2903,12 @@
 		"chance": 3.933,
 		"id": "GLOWSTONE_DUST_DISTILLATE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/glowstone_distillate"
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/glowstone_distillate",
+		"slayer": {
+			"Inferno Demonlord II": 3.933,
+			"Inferno Demonlord III": 3.763,
+			"Inferno Demonlord IV": 3.538
+		}
 	},
 	"Glowstone Dust": {
 		"chance": 100.0,
@@ -2766,7 +3061,10 @@
 	"Grizzly Salmon": {
 		"chance": 0.06,
 		"id": "GRIZZLY_BAIT",
-		"item": "minecraft:salmon"
+		"item": "minecraft:salmon",
+		"slayer": {
+			"Sven Packmaster IV": 0.06
+		}
 	},
 	"Groundhog Shard": {
 		"chance": 100.0,
@@ -2778,7 +3076,12 @@
 		"chance": 6.25,
 		"id": "GUARDIAN_LUCKY_BLOCK",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxNjAxOTE1NDMzNiwKICAicHJvZmlsZUlkIiA6ICI5ZDQyNWFiOGFmZjg0MGU1OWM3NzUzZjc5Mjg5YjMyZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUb21wa2luNDIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDZlZjIxYzg1NzVhMzA2OTk5MTQyYjA4MTRmMTYzY2I0MDNlYzBmYTUxYmVjYTgxZGQwNzRiMDJkZmUyNjZhZiIKICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxNjAxOTE1NDMzNiwKICAicHJvZmlsZUlkIiA6ICI5ZDQyNWFiOGFmZjg0MGU1OWM3NzUzZjc5Mjg5YjMyZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUb21wa2luNDIiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDZlZjIxYzg1NzVhMzA2OTk5MTQyYjA4MTRmMTYzY2I0MDNlYzBmYTUxYmVjYTgxZGQwNzRiMDJkZmUyNjZhZiIKICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Riftstalker Bloodfiend III": 6.25,
+			"Riftstalker Bloodfiend IV": 6.1,
+			"Riftstalker Bloodfiend V": 5.99
+		}
 	},
 	"Gunpowder": {
 		"chance": 100.0,
@@ -2806,13 +3109,21 @@
 	"Hamster Wheel": {
 		"chance": 16.67,
 		"id": "HAMSTER_WHEEL",
-		"item": "minecraft:oak_trapdoor"
+		"item": "minecraft:oak_trapdoor",
+		"slayer": {
+			"Sven Packmaster II": 16.67,
+			"Sven Packmaster III": 16.59,
+			"Sven Packmaster IV": 16.49
+		}
 	},
 	"Handy Blood Chalice": {
 		"chance": 0.1764,
 		"id": "HANDY_BLOOD_CHALICE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1MjMzNTQwMTA2OCwKICAicHJvZmlsZUlkIiA6ICIzOTg5OGFiODFmMjU0NmQxOGIyY2ExMTE1MDRkZGU1MCIsCiAgInByb2ZpbGVOYW1lIiA6ICI4YjJjYTExMTUwNGRkZTUwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQzMWNkN2VkNGU0YmYwN2MzZGZkOWJhNDk4NzA4ZTczMGU2OWQ4MDczMzVhZmZhYmMxMmQ4N2ZmNTQyZjZhODgiCiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1MjMzNTQwMTA2OCwKICAicHJvZmlsZUlkIiA6ICIzOTg5OGFiODFmMjU0NmQxOGIyY2ExMTE1MDRkZGU1MCIsCiAgInByb2ZpbGVOYW1lIiA6ICI4YjJjYTExMTUwNGRkZTUwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQzMWNkN2VkNGU0YmYwN2MzZGZkOWJhNDk4NzA4ZTczMGU2OWQ4MDczMzVhZmZhYmMxMmQ4N2ZmNTQyZjZhODgiCiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.1764
+		}
 	},
 	"Hard Stone": {
 		"chance": 100.0,
@@ -2828,7 +3139,11 @@
 		"chance": 1.5527,
 		"id": "HAZMAT_ENDERMAN",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/power_stones/hazmat_enderman"
+		"model": "hypixel_skyblock:item/power_stones/hazmat_enderman",
+		"slayer": {
+			"Voidgloom Seraph III": 1.04,
+			"Voidgloom Seraph IV": 1.5527
+		}
 	},
 	"Heavy Boots": {
 		"chance": 5.0,
@@ -2854,6 +3169,12 @@
 		"item": "minecraft:leather_leggings",
 		"color": 8553090
 	},
+	"Heavy Pearl": {
+		"id": "HEAVY_PEARL",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/heavy_pearl",
+		"chest": 5.7
+	},
 	"Helianthus": {
 		"id": "HELIANTHUS",
 		"item": "minecraft:player_head",
@@ -2872,6 +3193,18 @@
 		"id": "HELIXIS",
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/island_relevant/foraging_3/logs/helixis"
+	},
+	"Hellstorm Wand": {
+		"id": "HELLSTORM_STAFF",
+		"item": "minecraft:redstone_torch",
+		"model": "hypixel_skyblock:item/uncategorized/hellstorm_wand",
+		"chest": 0.1
+	},
+	"Hellwisp Shard": {
+		"id": "ATTRIBUTE_SHARD_MATRIARCH_CUBS;1",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MjQ0MzYwNzg3OSwKICAicHJvZmlsZUlkIiA6ICJmMTA0NzMxZjljYTU0NmI0OTkzNjM4NTlkZWY5N2NjNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJ6aWFkODciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTk5YzM0NzBiYTQzMTc5MTM3MTdhYjM2YjYyNmFlYzBiNTYzMjY2ZTI4YjNhNTE3ZDcxZTlhMGFmMGM5MGY5NiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"chest": 1.77
 	},
 	"Hemovibe": {
 		"chance": 100.0,
@@ -2900,7 +3233,10 @@
 		"chance": 0.217,
 		"id": "HIGH_CLASS_ARCHFIEND_DICE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMjgzMDc4NiwKICAicHJvZmlsZUlkIiA6ICJiODU0NWMxMDlhZjE0ZGRjYmY4ZjhmZjg4ZTU2NzI4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJQdGFrb3B5c2tDWiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xNjVjMTk0ZmFjMWFlZWZlMDNmNzNlNTgxYTZhZDMxZjcwNmUyYTZhZDI1ZmM4M2QxMjdlOTllNmI1ZWVlNTEwIgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMjgzMDc4NiwKICAicHJvZmlsZUlkIiA6ICJiODU0NWMxMDlhZjE0ZGRjYmY4ZjhmZjg4ZTU2NzI4OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJQdGFrb3B5c2tDWiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xNjVjMTk0ZmFjMWFlZWZlMDNmNzNlNTgxYTZhZDMxZjcwNmUyYTZhZDI1ZmM4M2QxMjdlOTllNmI1ZWVlNTEwIgogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Inferno Demonlord IV": 0.217
+		}
 	},
 	"Hilt of Revelations": {
 		"chance": 2.0,
@@ -2912,6 +3248,36 @@
 		"id": "ATTRIBUTE_SHARD_CUBIC_FORTUNE;1",
 		"item": "minecraft:player_head",
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4NDEyNjM3MjM3NCwKICAicHJvZmlsZUlkIiA6ICJjOWZkZjFiMThhZGI0MGE3OTQwMzMyMTg3NThhZDJkMCIsCiAgInByb2ZpbGVOYW1lIiA6ICJfc3BhY2VfODAiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjBjN2FhZTIxZWY4ODA3ZjY5YTdlYzhlMjk0NWU2MmVhZTI0OTY5MmJiYmU5M2IzM2M4ZGFlMTUwMGI5Mzg1NyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+	},
+	"Hollow Boots": {
+		"id": "HOLLOW_BOOTS",
+		"item": "minecraft:leather_boots",
+		"color": 14942202,
+		"chest": 4.32
+	},
+	"Hollow Chestplate": {
+		"id": "HOLLOW_CHESTPLATE",
+		"item": "minecraft:leather_chestplate",
+		"color": 16763661,
+		"chest": 4.32
+	},
+	"Hollow Helmet": {
+		"id": "HOLLOW_HELMET",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NTUwNDI0MjExMCwKICAicHJvZmlsZUlkIiA6ICIxZjEyNTNhYTVkYTQ0ZjU5YWU1YWI1NmFhZjRlNTYxNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RNaUt5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzRhYWNkNzA1YTI5Yjc5MDUyOGE3MGVlOTNhMWNiZDkyYzAyOTYwMWE3NjJkNTI4MDVmNjA0NjBlN2E3ZmY4ZjciCiAgICB9CiAgfQp9",
+		"chest": 4.32
+	},
+	"Hollow Leggings": {
+		"id": "HOLLOW_LEGGINGS",
+		"item": "minecraft:leather_leggings",
+		"color": 16774819,
+		"chest": 4.32
+	},
+	"Hollow Wand": {
+		"id": "HOLLOW_WAND",
+		"item": "minecraft:feather",
+		"model": "hypixel_skyblock:item/island_relevant/crimson_isle/armors/hollow/hollow_wand",
+		"chest": 1.05
 	},
 	"Holly Dye": {
 		"chance": 0.0125,
@@ -3046,6 +3412,11 @@
 		"item": "minecraft:writable_book",
 		"meter": 166728
 	},
+	"Inferno I": {
+		"id": "ULTIMATE_INFERNO;1",
+		"item": "minecraft:enchanted_book",
+		"chest": 0.17
+	},
 	"Infinite Quiver VI": {
 		"id": "INFINITE_QUIVER;6",
 		"item": "minecraft:enchanted_book",
@@ -3110,7 +3481,10 @@
 		"chance": 0.0565,
 		"id": "JUDGEMENT_CORE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1ODkwNDIzNTQ3MywKICAicHJvZmlsZUlkIiA6ICIxNDU1MDNhNDRjZmI0NzcwYmM3NWNjMTRjYjUwMDE4NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJMaWtlbHlFcmljIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk1ZjM3MjZmNmJmYmM4MWYwNzAyNWYxZDZjYmVjN2Y4ZjdmYTdhYmRmM2EwYTg2YjgxOTdlMDkyMjE0ODYwYmEiCiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1ODkwNDIzNTQ3MywKICAicHJvZmlsZUlkIiA6ICIxNDU1MDNhNDRjZmI0NzcwYmM3NWNjMTRjYjUwMDE4NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJMaWtlbHlFcmljIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk1ZjM3MjZmNmJmYmM4MWYwNzAyNWYxZDZjYmVjN2Y4ZjdmYTdhYmRmM2EwYTg2YjgxOTdlMDkyMjE0ODYwYmEiCiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.0565
+		}
 	},
 	"Jumbo Pot of Honeycomb": {
 		"chance": 10.0,
@@ -3133,7 +3507,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_LIFELINE;1",
 		"item": "minecraft:player_head",
-		"texture": "eyJ0aW1lc3RhbXAiOjE1MTU4NTkzMDEyMTEsInByb2ZpbGVJZCI6IjE4YTJiYjUwMzM0YTQwODQ5MTg0MmMzODAyNTFhMjRiIiwicHJvZmlsZU5hbWUiOiJNSEZfUGlnWm9tYmllIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83NGU5YzZlOTg1ODJmZmQ4ZmY4ZmViMzMyMmNkMTg0OWM0M2ZiMTZiMTU4YWJiMTFjYTdiNDJlZGE3NzQzZWIifX19"
+		"texture": "eyJ0aW1lc3RhbXAiOjE1MTU4NTkzMDEyMTEsInByb2ZpbGVJZCI6IjE4YTJiYjUwMzM0YTQwODQ5MTg0MmMzODAyNTFhMjRiIiwicHJvZmlsZU5hbWUiOiJNSEZfUGlnWm9tYmllIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83NGU5YzZlOTg1ODJmZmQ4ZmY4ZmViMzMyMmNkMTg0OWM0M2ZiMTZiMTU4YWJiMTFjYTdiNDJlZGE3NzQzZWIifX19",
+		"chest": 4.19
 	},
 	"Kada Lead": {
 		"chance": 20.0,
@@ -3156,7 +3531,12 @@
 		"chance": 2.809,
 		"id": "KELVIN_INVERTER",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/kelvin_inverter"
+		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/kelvin_inverter",
+		"slayer": {
+			"Inferno Demonlord II": 2.809,
+			"Inferno Demonlord III": 2.688,
+			"Inferno Demonlord IV": 2.527
+		}
 	},
 	"Krampus Helmet": {
 		"chance": 0.1,
@@ -3169,6 +3549,24 @@
 		"id": "KUUDRA_TIER_KEY",
 		"item": "minecraft:player_head",
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzY1MjgzNTU0NCwKICAicHJvZmlsZUlkIiA6ICJkYmQ4MDQ2M2EwMzY0Y2FjYjI3OGNhODBhMDBkZGIxMyIsCiAgInByb2ZpbGVOYW1lIiA6ICJ4bG9nMjEiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmZkM2U3MTgzOGMwZTc2Zjg5MDIxMzEyMGI0Y2U3NDQ5NTc3NzM2NjA0MzM4YThkMjhiNGM4NmRiMjU0N2U3MSIKICAgIH0KICB9Cn0="
+	},
+	"Kuudra Mandible": {
+		"id": "KUUDRA_MANDIBLE",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/reforge_stones/kuudra_mandible",
+		"chest": 1.6
+	},
+	"Kuudra Teeth": {
+		"id": "KUUDRA_TEETH",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/kuudra_teeth",
+		"chest": 6.87
+	},
+	"Kuudra Tentacle": {
+		"id": "KUUDRA_TENTACLE",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/island_relevant/crimson_isle/kuudra/kuudra_tentacle",
+		"chest": 17.16
 	},
 	"LEGENDARY Ender Dragon": {
 		"chance": 0.01,
@@ -3315,7 +3713,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_BLAZING_FORTUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAzNjk1MTEsInByb2ZpbGVJZCI6IjRjMzhlZDExNTk2YTRmZDRhYjFkMjZmMzg2YzFjYmFjIiwicHJvZmlsZU5hbWUiOiJNSEZfQmxhemUiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I3OGVmMmU0Y2YyYzQxYTJkMTRiZmRlOWNhZmYxMDIxOWY1YjFiZjViMzVhNDllYjUxYzY0Njc4ODJjYjVmMCJ9fX0="
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAzNjk1MTEsInByb2ZpbGVJZCI6IjRjMzhlZDExNTk2YTRmZDRhYjFkMjZmMzg2YzFjYmFjIiwicHJvZmlsZU5hbWUiOiJNSEZfQmxhemUiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2I3OGVmMmU0Y2YyYzQxYTJkMTRiZmRlOWNhZmYxMDIxOWY1YjFiZjViMzVhNDllYjUxYzY0Njc4ODJjYjVmMCJ9fX0=",
+		"chest": 3.43
 	},
 	"Leather": {
 		"chance": 100.0,
@@ -3399,7 +3798,8 @@
 		"chance": 2.0,
 		"id": "ATTRIBUTE_SHARD_DOUBLE_HOOK;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczMDMyMTE2NTcyNywKICAicHJvZmlsZUlkIiA6ICIzZDIxZTYyMTk2NzQ0Y2QwYjM3NjNkNTU3MWNlNGJlZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTcl83MUJsYWNrYmlyZCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hMGRiYjUwOTNhM2Y5ZDc3MGU4ZGE0ZDk3Njc1YzdjYTI2YjA2MzhmMmRhM2EzYjY1NmY3Y2NhZDVjMTk4YjcxIgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczMDMyMTE2NTcyNywKICAicHJvZmlsZUlkIiA6ICIzZDIxZTYyMTk2NzQ0Y2QwYjM3NjNkNTU3MWNlNGJlZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTcl83MUJsYWNrYmlyZCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hMGRiYjUwOTNhM2Y5ZDc3MGU4ZGE0ZDk3Njc1YzdjYTI2YjA2MzhmMmRhM2EzYjY1NmY3Y2NhZDVjMTk4YjcxIgogICAgfQogIH0KfQ==",
+		"chest": 0.53
 	},
 	"Lost Bottle of Jyrre": {
 		"chance": 1.504,
@@ -3501,7 +3901,12 @@
 		"chance": 3.933,
 		"id": "MAGMA_CREAM_DISTILLATE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/magma_cream_distillate"
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/magma_cream_distillate",
+		"slayer": {
+			"Inferno Demonlord II": 3.933,
+			"Inferno Demonlord III": 3.763,
+			"Inferno Demonlord IV": 3.538
+		}
 	},
 	"Magma Cube": {
 		"chance": 1.5,
@@ -3519,7 +3924,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_INFECTION;1",
 		"item": "minecraft:player_head",
-		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAwODQ4OTEsInByb2ZpbGVJZCI6IjA5NzJiZGQxNGI4NjQ5ZmI5ZWNjYTM1M2Y4NDkxYTUxIiwicHJvZmlsZU5hbWUiOiJNSEZfTGF2YVNsaW1lIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zODk1N2Q1MDIzYzkzN2M0YzQxYWEyNDEyZDQzNDEwYmRhMjNjZjc5YTlmNmFiMzZiNzZmZWYyZDdjNDI5In19fQ=="
+		"texture": "eyJ0aW1lc3RhbXAiOjE0OTk3MTAwODQ4OTEsInByb2ZpbGVJZCI6IjA5NzJiZGQxNGI4NjQ5ZmI5ZWNjYTM1M2Y4NDkxYTUxIiwicHJvZmlsZU5hbWUiOiJNSEZfTGF2YVNsaW1lIiwic2lnbmF0dXJlUmVxdWlyZWQiOnRydWUsInRleHR1cmVzIjp7IlNLSU4iOnsidXJsIjoiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8zODk1N2Q1MDIzYzkzN2M0YzQxYWEyNDEyZDQzNDEwYmRhMjNjZjc5YTlmNmFiMzZiNzZmZWYyZDdjNDI5In19fQ==",
+		"chest": 7.39
 	},
 	"Magma Urchin": {
 		"chance": 2.0,
@@ -3553,12 +3959,27 @@
 		"chance": 3.933,
 		"id": "MANA_DISINTEGRATOR",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1OTc5NzgyNzMyNCwKICAicHJvZmlsZUlkIiA6ICI3NTA5NzZmODRmMDE0NWFhYTc0MzAwYWJhMzc5MTIzNCIsCiAgInByb2ZpbGVOYW1lIiA6ICIwY2hlYXRzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzYxNTY1YzFjMjY1ZjUwMzk4YzA2NDZhOWI3ZDY0Mjg5NTIyYzBiMDg5MDkxYmE1YTA0ZjFkMThiYWE4NjBkODUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1OTc5NzgyNzMyNCwKICAicHJvZmlsZUlkIiA6ICI3NTA5NzZmODRmMDE0NWFhYTc0MzAwYWJhMzc5MTIzNCIsCiAgInByb2ZpbGVOYW1lIiA6ICIwY2hlYXRzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzYxNTY1YzFjMjY1ZjUwMzk4YzA2NDZhOWI3ZDY0Mjg5NTIyYzBiMDg5MDkxYmE1YTA0ZjFkMThiYWE4NjBkODUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Inferno Demonlord II": 3.933,
+			"Inferno Demonlord III": 3.763,
+			"Inferno Demonlord IV": 3.538
+		}
 	},
 	"Mana Steal I": {
 		"chance": 4.4709,
 		"id": "MANA_STEAL;1",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Voidgloom Seraph III": 4.47,
+			"Voidgloom Seraph IV": 4.4709
+		}
+	},
+	"Mandraa": {
+		"id": "MANDRAA",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/power_stones/mandraa",
+		"chest": 1.24
 	},
 	"Mangcore": {
 		"chance": 15.0,
@@ -3634,13 +4055,21 @@
 		"chance": 0.0004,
 		"id": "DYE_MATCHA",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTIxOTgwMCwKICAicHJvZmlsZUlkIiA6ICI5MWYwNGZlOTBmMzY0M2I1OGYyMGUzMzc1Zjg2ZDM5ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdG9ybVN0b3JteSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84NjQwMmI3ZjcyOGZmMjk5ZGYxMjM4NzIxMjY0MTMxODYwZjIzOWNkODAxNWUzZjAyNjAwNTE5NzMwN2Q1M2VhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTIxOTgwMCwKICAicHJvZmlsZUlkIiA6ICI5MWYwNGZlOTBmMzY0M2I1OGYyMGUzMzc1Zjg2ZDM5ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdG9ybVN0b3JteSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84NjQwMmI3ZjcyOGZmMjk5ZGYxMjM4NzIxMjY0MTMxODYwZjIzOWNkODAxNWUzZjAyNjAwNTE5NzMwN2Q1M2VhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Revenant Horror I": 1e-05,
+			"Revenant Horror II": 4e-05,
+			"Revenant Horror III": 0.0001,
+			"Revenant Horror IV": 0.0002,
+			"Revenant Horror V": 0.0004
+		}
 	},
 	"Matcho Shard": {
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_IGNITION;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NDYxMTExNjAxOSwKICAicHJvZmlsZUlkIiA6ICI0ZjU2ZTg2ODk2OGU0ZWEwYmNjM2M2NzRlNzQ3ODdjOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJDVUNGTDE1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2VmMmRhYWJiNzhhMWY3YWExMmQxNDVkODhjMGNhNDZiOWU4NTZmNTUzNGU5Mjg2ZTU1NWZhZjBjMjkxZjRmZDUiCiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NDYxMTExNjAxOSwKICAicHJvZmlsZUlkIiA6ICI0ZjU2ZTg2ODk2OGU0ZWEwYmNjM2M2NzRlNzQ3ODdjOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJDVUNGTDE1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2VmMmRhYWJiNzhhMWY3YWExMmQxNDVkODhjMGNhNDZiOWU4NTZmNTUzNGU5Mjg2ZTU1NWZhZjBjMjkxZjRmZDUiCiAgICB9CiAgfQp9",
+		"chest": 4.19
 	},
 	"Maxor the Fish": {
 		"chance": 0.32,
@@ -3653,7 +4082,11 @@
 		"chance": 1.22,
 		"id": "MCGRUBBER_BURGER",
 		"item": "minecraft:player_head",
-		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDMzZGRiOTJjYjZiM2E3OTI4MGI4YmRjZWQ4OTc2YWVhYjEzYTRiZmZlYWVmMmQ0NmQ4MjhiZDkxZGVlMGYzZSJ9fX0="
+		"texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDMzZGRiOTJjYjZiM2E3OTI4MGI4YmRjZWQ4OTc2YWVhYjEzYTRiZmZlYWVmMmQ0NmQ4MjhiZDkxZGVlMGYzZSJ9fX0=",
+		"slayer": {
+			"Riftstalker Bloodfiend IV": 1.22,
+			"Riftstalker Bloodfiend V": 1.2
+		}
 	},
 	"Megalodon": {
 		"chance": 1.0,
@@ -3768,11 +4201,41 @@
 		"item": "minecraft:player_head",
 		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyNTUxNTM0MTk5NCwKICAicHJvZmlsZUlkIiA6ICJjMTJkMmY5ZWJhZGI0ZTllYTIxZmM2M2M3YWY3M2E5NSIsCiAgInByb2ZpbGVOYW1lIiA6ICJEcmVhbXlOZW9uIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Y2Yzc0N2YyM2JmMWIxM2ExYWRiNGE2YWNjZWZkZDkzYWU4ZWMxMGQzMGQ5NGNkMWYxYWQ0YzM3YTZjNzNiOTEiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
 	},
+	"Molten Belt": {
+		"id": "MOLTEN_BELT",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/molten_belt",
+		"chest": 1.27
+	},
+	"Molten Bracelet": {
+		"id": "MOLTEN_BRACELET",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/molten_bracelet",
+		"chest": 1.27
+	},
+	"Molten Cloak": {
+		"id": "MOLTEN_CLOAK",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/molten_cloak",
+		"chest": 1.27
+	},
 	"Molten Cube": {
 		"chance": 0.5,
 		"id": "MOLTEN_CUBE",
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/reforge_stones/molten_cube"
+	},
+	"Molten Necklace": {
+		"id": "MOLTEN_NECKLACE",
+		"item": "minecraft:paper",
+		"model": "hypixel_skyblock:item/uncategorized/molten_necklace",
+		"chest": 1.27
+	},
+	"Moltenfish Shard": {
+		"id": "ATTRIBUTE_SHARD_STAR_BAIT;1",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyOTcwOTQyMTQ0NCwKICAicHJvZmlsZUlkIiA6ICIxNmQ4NjI4NzYzMWY0NDY2OGQ0NDM2ZTJlY2IwNTllNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJSZXphVG91cm5leSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iNDAzZWExYWI0MzU5YTc3NWJmNjE2MWMzYzM5ZmU4Y2Q4YjMzMTg5M2U5YzkzNmNhYjc3ZmU1Yjc2NTFkMDY2IgogICAgfQogIH0KfQ==",
+		"chest": 0.53
 	},
 	"Moogma Leggings": {
 		"chance": 2.0,
@@ -3918,7 +4381,12 @@
 		"chance": 3.933,
 		"id": "NETHER_STALK_DISTILLATE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/nether_wart_distillate"
+		"model": "hypixel_skyblock:item/slayer/blaze/minion/fuel/distillate/nether_wart_distillate",
+		"slayer": {
+			"Inferno Demonlord II": 3.933,
+			"Inferno Demonlord III": 3.763,
+			"Inferno Demonlord IV": 3.538
+		}
 	},
 	"Netherrack-Looking Sunshade": {
 		"chance": 1.0,
@@ -3945,13 +4413,23 @@
 		"chance": 4.9404,
 		"id": "NULL_ATOM",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/enderman/crafts/null_atom"
+		"model": "hypixel_skyblock:item/slayer/enderman/crafts/null_atom",
+		"slayer": {
+			"Voidgloom Seraph III": 3.73,
+			"Voidgloom Seraph IV": 4.9404
+		}
 	},
 	"Null Sphere": {
 		"chance": 100.0,
 		"id": "NULL_SPHERE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/enderman/null_sphere"
+		"model": "hypixel_skyblock:item/slayer/enderman/null_sphere",
+		"slayer": {
+			"Voidgloom Seraph I": 100.0,
+			"Voidgloom Seraph II": 100.0,
+			"Voidgloom Seraph III": 100.0,
+			"Voidgloom Seraph IV": 100.0
+		}
 	},
 	"Nullified Metal": {
 		"chance": 100.0,
@@ -4060,7 +4538,10 @@
 	"Overflux Capacitor": {
 		"chance": 0.04,
 		"id": "OVERFLUX_CAPACITOR",
-		"item": "minecraft:quartz"
+		"item": "minecraft:quartz",
+		"slayer": {
+			"Sven Packmaster IV": 0.04
+		}
 	},
 	"Overload I": {
 		"id": "OVERLOAD;1",
@@ -4077,7 +4558,15 @@
 		"chance": 0.25,
 		"id": "ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4MjgzMjk3MzE1NCwKICAicHJvZmlsZUlkIiA6ICJmNjhhMmE2NTNkNjU0NTQ1ODE0ZDg0OWI5NmU0MDllOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJMdWdhdHR1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc1YjQ0OTQyMGYzYzE4OTFiZjY2M2MwNjIzZjEyMTBiYmJlMDY2ODY2Y2RjNGM4ZGExY2QxZjljYmZhMWVlZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc4MjgzMjk3MzE1NCwKICAicHJvZmlsZUlkIiA6ICJmNjhhMmE2NTNkNjU0NTQ1ODE0ZDg0OWI5NmU0MDllOSIsCiAgInByb2ZpbGVOYW1lIiA6ICJMdWdhdHR1IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc1YjQ0OTQyMGYzYzE4OTFiZjY2M2MwNjIzZjEyMTBiYmJlMDY2ODY2Y2RjNGM4ZGExY2QxZjljYmZhMWVlZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Inferno Demonlord IV": 0.25,
+			"Revenant Horror IV": 0.25,
+			"Revenant Horror V": 0.25,
+			"Tarantula Broodfather IV": 0.25,
+			"Tarantula Broodfather V": 0.25,
+			"Voidgloom Seraph IV": 0.25
+		}
 	},
 	"Parched Shard": {
 		"chance": 100.0,
@@ -4182,7 +4671,10 @@
 		"chance": 0.3882,
 		"id": "POCKET_ESPRESSO_MACHINE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY5Mzc3MTY1NDc2MCwKICAicHJvZmlsZUlkIiA6ICJkN2Y4OTAyMWMxNmQ0ZjFhODg3ODQyNDQyZjc3NGI0ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJQYW5kYXRvSG9wZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82NjYwNzBjZTAzYTU0NWVlNGQyNjNiY2YyN2YzNjMzOGQyNDlkN2NiN2EyMzc2ZjkyYzE2NzNhZTEzNGUwNGI2IgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY5Mzc3MTY1NDc2MCwKICAicHJvZmlsZUlkIiA6ICJkN2Y4OTAyMWMxNmQ0ZjFhODg3ODQyNDQyZjc3NGI0ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJQYW5kYXRvSG9wZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82NjYwNzBjZTAzYTU0NWVlNGQyNjNiY2YyN2YzNjMzOGQyNDlkN2NiN2EyMzc2ZjkyYzE2NzNhZTEzNGUwNGI2IgogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.3882
+		}
 	},
 	"Poison Sample": {
 		"chance": 5.0,
@@ -4264,7 +4756,10 @@
 		"chance": 0.014,
 		"id": "PRIMORDIAL_EYE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODI0MzI4OTc5MSwKICAicHJvZmlsZUlkIiA6ICJlMjc5NjliODYyNWY0NDg1YjkyNmM5NTBhMDljMWMwMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaVp6YVhQIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2FhZDQ0YjRjNDYzNTY0OGQ1YmQyMTIxMGRjYjZiMzE0ZDQ4OWRjZDc1YmM3OTMyYzU2OTBlMTJkODg5ODJhMzQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODI0MzI4OTc5MSwKICAicHJvZmlsZUlkIiA6ICJlMjc5NjliODYyNWY0NDg1YjkyNmM5NTBhMDljMWMwMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNaVp6YVhQIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2FhZDQ0YjRjNDYzNTY0OGQ1YmQyMTIxMGRjYjZiMzE0ZDQ4OWRjZDc1YmM3OTMyYzU2OTBlMTJkODg5ODJhMzQiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Tarantula Broodfather V": 0.014
+		}
 	},
 	"Prince's Crown Jewel": {
 		"chance": 0.25,
@@ -4517,7 +5012,11 @@
 	"Red Claw Egg": {
 		"chance": 0.12,
 		"id": "RED_CLAW_EGG",
-		"item": "minecraft:mooshroom_spawn_egg"
+		"item": "minecraft:mooshroom_spawn_egg",
+		"slayer": {
+			"Sven Packmaster III": 0.04,
+			"Sven Packmaster IV": 0.12
+		}
 	},
 	"Red Gift": {
 		"chance": 100.0,
@@ -4570,7 +5069,10 @@
 	"Reiterate I": {
 		"chance": 1.769,
 		"id": "ULTIMATE_REITERATE;1",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Inferno Demonlord IV": 1.769
+		}
 	},
 	"Rejuvenate I": {
 		"id": "REJUVENATE;1",
@@ -4602,19 +5104,34 @@
 		"chance": 1.0101,
 		"id": "REVENANT_CATALYST",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/zombie/catalysts/revenant_catalyst"
+		"model": "hypixel_skyblock:item/slayer/zombie/catalysts/revenant_catalyst",
+		"slayer": {
+			"Revenant Horror III": 1.01,
+			"Revenant Horror IV": 1.01,
+			"Revenant Horror V": 1.0101
+		}
 	},
 	"Revenant Flesh": {
 		"chance": 100.0,
 		"id": "REVENANT_FLESH",
 		"item": "minecraft:rotten_flesh",
-		"model": "hypixel_skyblock:item/slayer/zombie/revenant_flesh"
+		"model": "hypixel_skyblock:item/slayer/zombie/revenant_flesh",
+		"slayer": {
+			"Revenant Horror I": 100.0,
+			"Revenant Horror II": 100.0,
+			"Revenant Horror III": 100.0,
+			"Revenant Horror IV": 100.0,
+			"Revenant Horror V": 100.0
+		}
 	},
 	"Revenant Viscera": {
 		"chance": 13.6082,
 		"id": "REVENANT_VISCERA",
 		"item": "minecraft:cooked_porkchop",
-		"model": "hypixel_skyblock:item/slayer/zombie/revenant_viscera"
+		"model": "hypixel_skyblock:item/slayer/zombie/revenant_viscera",
+		"slayer": {
+			"Revenant Horror V": 13.6082
+		}
 	},
 	"Robotron Reflector": {
 		"chance": 2.0,
@@ -4691,7 +5208,14 @@
 		"chance": 0.01,
 		"id": "DYE_SANGRIA",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTQyNTQ3MywKICAicHJvZmlsZUlkIiA6ICIxMTM1Njg1ZTk3ZGE0ZjYyYTliNDQ3MzA0NGFiZjQ0MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXJpb1dsZXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTJmYzFiOTgyYTYyMDZhZGI4MDc2MGEyOGNiZWQwYTgzNTAwNjI3NjhhMDQxMDY1MTkwOTNhNGRlMDQ0ODYyOSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0MTE2MTQyNTQ3MywKICAicHJvZmlsZUlkIiA6ICIxMTM1Njg1ZTk3ZGE0ZjYyYTliNDQ3MzA0NGFiZjQ0MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJNYXJpb1dsZXMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTJmYzFiOTgyYTYyMDZhZGI4MDc2MGEyOGNiZWQwYTgzNTAwNjI3NjhhMDQxMDY1MTkwOTNhNGRlMDQ0ODYyOSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Riftstalker Bloodfiend I": 0.001,
+			"Riftstalker Bloodfiend II": 0.00125,
+			"Riftstalker Bloodfiend III": 0.00167,
+			"Riftstalker Bloodfiend IV": 0.0025,
+			"Riftstalker Bloodfiend V": 0.01
+		}
 	},
 	"Santa Minion Skin": {
 		"chance": 0.627,
@@ -4721,7 +5245,12 @@
 		"chance": 2.247,
 		"id": "SCORCHED_BOOKS",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/power_stones/scorched_books"
+		"model": "hypixel_skyblock:item/power_stones/scorched_books",
+		"slayer": {
+			"Inferno Demonlord II": 2.247,
+			"Inferno Demonlord III": 2.151,
+			"Inferno Demonlord IV": 2.022
+		}
 	},
 	"Scorched Crab Stick": {
 		"chance": 100.0,
@@ -4733,7 +5262,11 @@
 		"chance": 3.226,
 		"id": "SCORCHED_POWER_CRYSTAL",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1OTc5NzQwMDEzNCwKICAicHJvZmlsZUlkIiA6ICI0NDA3OTk4M2Q0ZTU0MTZiYmY4NzAzNDU2YzczYTc5MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBeWFhbjEzMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mMDk5ZDRlMjVhNTY5ZTJkMDE4YmQ4ZDdlMWE0MGFkMmNjYmM5YmQxZmQyZWQ0ODY4OGJjYzNmNjJhOTYyMTNhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1OTc5NzQwMDEzNCwKICAicHJvZmlsZUlkIiA6ICI0NDA3OTk4M2Q0ZTU0MTZiYmY4NzAzNDU2YzczYTc5MSIsCiAgInByb2ZpbGVOYW1lIiA6ICJBeWFhbjEzMCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mMDk5ZDRlMjVhNTY5ZTJkMDE4YmQ4ZDdlMWE0MGFkMmNjYmM5YmQxZmQyZWQ0ODY4OGJjYzNmNjJhOTYyMTNhIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Inferno Demonlord III": 3.226,
+			"Inferno Demonlord IV": 3.033
+		}
 	},
 	"Scribe Crux": {
 		"chance": 100.0,
@@ -4750,7 +5283,11 @@
 	"Scythe Blade": {
 		"chance": 0.1021,
 		"id": "SCYTHE_BLADE",
-		"item": "minecraft:diamond"
+		"item": "minecraft:diamond",
+		"slayer": {
+			"Revenant Horror IV": 0.06,
+			"Revenant Horror V": 0.1021
+		}
 	},
 	"Sea Brine": {
 		"chance": 0.5,
@@ -4810,7 +5347,10 @@
 		"chance": 0.0476,
 		"id": "SEVERED_HAND",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NTU0MzYyOTE3MCwKICAicHJvZmlsZUlkIiA6ICIyMDZlMWZkYjI5Yzk0NGYxOTQ5OTg4NzAwNTQxMGQ2NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJoNHlsMzMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTExZWU2NWI1NmQ1MGNkMWVmODFhN2QzM2FlMjQyMTkyNzU5MmNjZDkyYWQ3YzJlYzRmYjFhYWMyOWJhNDIyZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTc0NTU0MzYyOTE3MCwKICAicHJvZmlsZUlkIiA6ICIyMDZlMWZkYjI5Yzk0NGYxOTQ5OTg4NzAwNTQxMGQ2NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJoNHlsMzMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTExZWU2NWI1NmQ1MGNkMWVmODFhN2QzM2FlMjQyMTkyNzU5MmNjZDkyYWQ3YzJlYzRmYjFhYWMyOWJhNDIyZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Revenant Horror V": 0.0476
+		}
 	},
 	"Severed Pincer": {
 		"chance": 0.2,
@@ -4917,7 +5457,10 @@
 		"chance": 0.0544,
 		"id": "SHARD_OF_THE_SHREDDED",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMjEyNDkwMzA5MSwKICAicHJvZmlsZUlkIiA6ICJiNjM2OWQ0MzMwNTU0NGIzOWE5OTBhODYyNWY5MmEwNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJCb2JpbmhvXyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iMTA4NTdlODcyNzExZTdlNjkyNWM5ZWYxMTE1MzUzYjQ3ZjU4ZWYwN2ViNWMyZDU2NWYxZjg2MDIzZTdhMjg0IgogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyMjEyNDkwMzA5MSwKICAicHJvZmlsZUlkIiA6ICJiNjM2OWQ0MzMwNTU0NGIzOWE5OTBhODYyNWY5MmEwNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJCb2JpbmhvXyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iMTA4NTdlODcyNzExZTdlNjkyNWM5ZWYxMTE1MzUzYjQ3ZjU4ZWYwN2ViNWMyZDU2NWYxZjg2MDIzZTdhMjg0IgogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Revenant Horror V": 0.0544
+		}
 	},
 	"Shrieky Tiki Shard": {
 		"chance": 100.0,
@@ -4929,7 +5472,10 @@
 		"chance": 0.071,
 		"id": "SHRIVELED_WASP",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODU4NDU2NTIxNCwKICAicHJvZmlsZUlkIiA6ICI5YjhhN2NlMmJlYjI0NjdkYTJjZmU4MzQ1YTNjOTZkOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdGFyR2FtZXJTaGFsb20iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWRkYzkwM2JhODBmNDQwMDBmZWNlZjdjY2NmMjdmYWU2ZjBkY2IyZDA5NGM1Njc1OTJiZjJjMWRiNGIyZTk3MCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODU4NDU2NTIxNCwKICAicHJvZmlsZUlkIiA6ICI5YjhhN2NlMmJlYjI0NjdkYTJjZmU4MzQ1YTNjOTZkOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdGFyR2FtZXJTaGFsb20iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWRkYzkwM2JhODBmNDQwMDBmZWNlZjdjY2NmMjdmYWU2ZjBkY2IyZDA5NGM1Njc1OTJiZjJjMWRiNGIyZTk3MCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Tarantula Broodfather V": 0.071
+		}
 	},
 	"Shy Crux": {
 		"chance": 100.0,
@@ -4971,7 +5517,10 @@
 		"chance": 0.4587,
 		"id": "SINFUL_DICE",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyNjQ2MjgwNTg4MywKICAicHJvZmlsZUlkIiA6ICJkYmNlZjMyZjI5ZDc0Y2UzOTUzOWMwYjBhMTE1YjZiZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJyYW1waXJlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzViN2E4ODRmZWE3OTJiODNiMjdiMDY0YmU3ZTQzNjAyMzY4MWNmZTQyNTEwZDIyOTdkNDhkZmRkNzVmZmIyOTYiCiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyNjQ2MjgwNTg4MywKICAicHJvZmlsZUlkIiA6ICJkYmNlZjMyZjI5ZDc0Y2UzOTUzOWMwYjBhMTE1YjZiZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJyYW1waXJlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzViN2E4ODRmZWE3OTJiODNiMjdiMDY0YmU3ZTQzNjAyMzY4MWNmZTQyNTEwZDIyOTdkNDhkZmRkNzVmZmIyOTYiCiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.4587
+		}
 	},
 	"Singed Powder": {
 		"chance": 2.5,
@@ -5115,12 +5664,20 @@
 	"Smarty Pants I": {
 		"chance": 1.7644,
 		"id": "SMARTY_PANTS;1",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Voidgloom Seraph IV": 1.7644
+		}
 	},
 	"Smite VI": {
 		"chance": 0.81,
 		"id": "SMITE;6",
-		"item": "minecraft:enchanted_book"
+		"item": "minecraft:enchanted_book",
+		"slayer": {
+			"Revenant Horror III": 0.4,
+			"Revenant Horror IV": 0.81,
+			"Revenant Horror V": 0.402
+		}
 	},
 	"Smoldering I": {
 		"chance": 0.016,
@@ -5262,7 +5819,13 @@
 		"chance": 2.062,
 		"id": "SPIDER_CATALYST",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/spider/spider_catalyst"
+		"model": "hypixel_skyblock:item/slayer/spider/spider_catalyst",
+		"slayer": {
+			"Tarantula Broodfather II": 1.048,
+			"Tarantula Broodfather III": 2.062,
+			"Tarantula Broodfather IV": 0.624,
+			"Tarantula Broodfather V": 0.178
+		}
 	},
 	"Spider Essence": {
 		"chance": 100.0,
@@ -5519,7 +6082,10 @@
 		"chance": 0.086,
 		"id": "SUBZERO_INVERTER",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter"
+		"model": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter",
+		"slayer": {
+			"Inferno Demonlord IV": 0.086
+		}
 	},
 	"Sulphur": {
 		"chance": 100.0,
@@ -5531,7 +6097,12 @@
 		"chance": 100.0,
 		"id": "SUMMONING_EYE",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/uncategorized/summoning_eye"
+		"model": "hypixel_skyblock:item/uncategorized/summoning_eye",
+		"slayer": {
+			"Voidgloom Seraph II": 0.67,
+			"Voidgloom Seraph III": 0.6,
+			"Voidgloom Seraph IV": 0.6734
+		}
 	},
 	"Summoning Ring": {
 		"chance": 0.375,
@@ -5669,19 +6240,36 @@
 		"chance": 0.427,
 		"id": "TARANTULA_CATALYST",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/combat_1/tarantula_catalyst"
+		"model": "hypixel_skyblock:item/combat_1/tarantula_catalyst",
+		"slayer": {
+			"Tarantula Broodfather III": 0.247,
+			"Tarantula Broodfather IV": 0.378,
+			"Tarantula Broodfather V": 0.427
+		}
 	},
 	"Tarantula Talisman": {
 		"chance": 0.214,
 		"id": "TARANTULA_TALISMAN",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMjAzOTM2NTg4NiwKICAicHJvZmlsZUlkIiA6ICJiYzRlZGZiNWYzNmM0OGE3YWM5ZjFhMzlkYzIzZjRmOCIsCiAgInByb2ZpbGVOYW1lIiA6ICI4YWNhNjgwYjIyNDYxMzQwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzJmMGYxMjNmMTBjOWExOTY2NWQ1NTYxNzkyZDJjOWFlYTA2NzQxOGEwZjkyZGMyMDQ5MGRhZGU3MGVkMzhjYjEiCiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYwMjAzOTM2NTg4NiwKICAicHJvZmlsZUlkIiA6ICJiYzRlZGZiNWYzNmM0OGE3YWM5ZjFhMzlkYzIzZjRmOCIsCiAgInByb2ZpbGVOYW1lIiA6ICI4YWNhNjgwYjIyNDYxMzQwIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzJmMGYxMjNmMTBjOWExOTY2NWQ1NTYxNzkyZDJjOWFlYTA2NzQxOGEwZjkyZGMyMDQ5MGRhZGU3MGVkMzhjYjEiCiAgICB9CiAgfQp9",
+		"slayer": {
+			"Tarantula Broodfather III": 0.083,
+			"Tarantula Broodfather IV": 0.166,
+			"Tarantula Broodfather V": 0.214
+		}
 	},
 	"Tarantula Web": {
 		"chance": 100.0,
 		"id": "TARANTULA_WEB",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/spider/tarantula_web"
+		"model": "hypixel_skyblock:item/slayer/spider/tarantula_web",
+		"slayer": {
+			"Tarantula Broodfather I": 100.0,
+			"Tarantula Broodfather II": 100.0,
+			"Tarantula Broodfather III": 100.0,
+			"Tarantula Broodfather IV": 100.0,
+			"Tarantula Broodfather V": 100.0
+		}
 	},
 	"Tasty Cheese": {
 		"chance": 100.0,
@@ -5699,7 +6287,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_MAXIMAL_TORMENT;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzU0MTIyNDQ3OSwKICAicHJvZmlsZUlkIiA6ICJlZDUzZGQ4MTRmOWQ0YTNjYjRlYjY1MWRjYmE3N2U2NiIsCiAgInByb2ZpbGVOYW1lIiA6ICI0MTQxNDE0MWgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0MmEwNmNkNzVlZjMwN2MxOTEzYmE3YTIyNGZiMjA4MmQ4YTJjNTI1NGZkMWJmMDA2MTI1YTA4N2E5YTg2OCIKICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0MzU0MTIyNDQ3OSwKICAicHJvZmlsZUlkIiA6ICJlZDUzZGQ4MTRmOWQ0YTNjYjRlYjY1MWRjYmE3N2U2NiIsCiAgInByb2ZpbGVOYW1lIiA6ICI0MTQxNDE0MWgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTY0MmEwNmNkNzVlZjMwN2MxOTEzYmE3YTIyNGZiMjA4MmQ4YTJjNTI1NGZkMWJmMDA2MTI1YTA4N2E5YTg2OCIKICAgIH0KICB9Cn0=",
+		"chest": 0.69
 	},
 	"Tender Wood": {
 		"chance": 100.0,
@@ -5712,6 +6301,30 @@
 		"id": "TENTACLE_MEAT",
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/uncategorized/tentacle_meat"
+	},
+	"Terror Boots": {
+		"id": "TERROR_BOOTS",
+		"item": "minecraft:leather_boots",
+		"color": 8144108,
+		"chest": 4.32
+	},
+	"Terror Chestplate": {
+		"id": "TERROR_CHESTPLATE",
+		"item": "minecraft:leather_chestplate",
+		"color": 4064687,
+		"chest": 4.32
+	},
+	"Terror Helmet": {
+		"id": "TERROR_HELMET",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NTUwNDE2MDk4NSwKICAicHJvZmlsZUlkIiA6ICI4ZGU4ZWU3MTMyMTY0NGNhYTllZjJlNTVjODRjNGU4ZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJIdW5kZXNjaG9uVE0iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTJhZjg4MzM2OTdjODFiNDZlODNjOGYxODk1MjY2ZTYwNmVmYmIzYTU5ZjFjM2I0Y2EyODE2ZGEyYmNmYTlkNiIKICAgIH0KICB9Cn0=",
+		"chest": 4.32
+	},
+	"Terror Leggings": {
+		"id": "TERROR_LEGGINGS",
+		"item": "minecraft:leather_leggings",
+		"color": 6104017,
+		"chest": 4.32
 	},
 	"Third Master Star": {
 		"chance": 0.615,
@@ -5767,6 +6380,12 @@
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/fishing/misc/titanboa_shed"
 	},
+	"Tormentor": {
+		"id": "TORMENTOR",
+		"item": "minecraft:iron_sword",
+		"model": "hypixel_skyblock:item/island_relevant/crimson_isle/tormentor",
+		"chest": 0.1
+	},
 	"Torn Cloth": {
 		"chance": 3.0,
 		"id": "TORN_CLOTH",
@@ -5783,13 +6402,24 @@
 		"chance": 15.254,
 		"id": "TOXIC_ARROW_POISON",
 		"item": "minecraft:lime_dye",
-		"model": "hypixel_skyblock:item/slayer/spider/toxic_arrow_poison"
+		"model": "hypixel_skyblock:item/slayer/spider/toxic_arrow_poison",
+		"slayer": {
+			"Tarantula Broodfather I": 15.254,
+			"Tarantula Broodfather II": 15.094,
+			"Tarantula Broodfather III": 14.845,
+			"Tarantula Broodfather IV": 14.966,
+			"Tarantula Broodfather V": 12.809
+		}
 	},
 	"Transmission Tuner": {
 		"chance": 2.2355,
 		"id": "TRANSMISSION_TUNER",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjAxNzkwNSwKICAicHJvZmlsZUlkIiA6ICIxMWNkOTMzYmU1OGQ0MzYxOTdlYTc1MjU4MzM2Mzg0YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNb29ubGl0TUMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTI2MjYxNzhiODRkYmQzOTRjZjI0MDk0NjcyMTAyODJlNTIxMDMyMTc2ZGIyMWIyODFmZGM4YWU5Y2JlMmIyZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjAxNzkwNSwKICAicHJvZmlsZUlkIiA6ICIxMWNkOTMzYmU1OGQ0MzYxOTdlYTc1MjU4MzM2Mzg0YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJNb29ubGl0TUMiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTI2MjYxNzhiODRkYmQzOTRjZjI0MDk0NjcyMTAyODJlNTIxMDMyMTc2ZGIyMWIyODFmZGM4YWU5Y2JlMmIyZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph III": 2.23,
+			"Voidgloom Seraph IV": 2.2355
+		}
 	},
 	"Travel Scroll to Howling Cave": {
 		"chance": 0.02,
@@ -5846,7 +6476,12 @@
 		"chance": 15.1515,
 		"id": "TWILIGHT_ARROW_POISON",
 		"item": "minecraft:purple_dye",
-		"model": "hypixel_skyblock:item/slayer/enderman/twilight_arrow_poison"
+		"model": "hypixel_skyblock:item/slayer/enderman/twilight_arrow_poison",
+		"slayer": {
+			"Voidgloom Seraph II": 15.15,
+			"Voidgloom Seraph III": 13.41,
+			"Voidgloom Seraph IV": 15.1515
+		}
 	},
 	"UNCOMMON Enderman": {
 		"chance": 0.05,
@@ -5870,13 +6505,23 @@
 		"chance": 2.0202,
 		"id": "UNDEAD_CATALYST",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/zombie/catalysts/undead_catalyst"
+		"model": "hypixel_skyblock:item/slayer/zombie/catalysts/undead_catalyst",
+		"slayer": {
+			"Revenant Horror II": 2.02,
+			"Revenant Horror III": 2.01,
+			"Revenant Horror IV": 0.6,
+			"Revenant Horror V": 2.0202
+		}
 	},
 	"Unfanged Vampire Part": {
 		"chance": 1.22,
 		"id": "UNFANGED_VAMPIRE_PART",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjM0MTc0MiwKICAicHJvZmlsZUlkIiA6ICJhYWZmMDUwYTExOTk0NzM1YjEyNDVlNDk0MGFlZjY4NCIsCiAgInByb2ZpbGVOYW1lIiA6ICJMYXN0SW1tb3J0YWwiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTE4ODNlYjVlNDdjZWVlZDAyMDYzZmI4ZWMwZjc1ODQ3MTdhYzhjNzk1MjFhZTMyY2YwNjA2ZWJjZjc0MGU3MCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcyMDA0MjM0MTc0MiwKICAicHJvZmlsZUlkIiA6ICJhYWZmMDUwYTExOTk0NzM1YjEyNDVlNDk0MGFlZjY4NCIsCiAgInByb2ZpbGVOYW1lIiA6ICJMYXN0SW1tb3J0YWwiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTE4ODNlYjVlNDdjZWVlZDAyMDYzZmI4ZWMwZjc1ODQ3MTdhYzhjNzk1MjFhZTMyY2YwNjA2ZWJjZjc0MGU3MCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Riftstalker Bloodfiend IV": 1.22,
+			"Riftstalker Bloodfiend V": 1.2
+		}
 	},
 	"Unlucky Doubloon": {
 		"chance": 1.0,
@@ -5940,7 +6585,11 @@
 		"chance": 0.142,
 		"id": "VIAL_OF_VENOM",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODY4NzQwMzg4NywKICAicHJvZmlsZUlkIiA6ICJhYWMxYjA2OWNkMjE0NWE2ODNlNzQxNzE4MDcxMGU4MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJqdXNhbXUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzc4MDY3YzAzNGRhN2JmZTQ5ODhlMGJmNTE1YjA0OTlmOGFjMmM5OTJmZDdmZDA2MDZmYTAyMjU5ZjVhOGM2ZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTczODY4NzQwMzg4NywKICAicHJvZmlsZUlkIiA6ICJhYWMxYjA2OWNkMjE0NWE2ODNlNzQxNzE4MDcxMGU4MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJqdXNhbXUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzc4MDY3YzAzNGRhN2JmZTQ5ODhlMGJmNTE1YjA0OTlmOGFjMmM5OTJmZDdmZDA2MDZmYTAyMjU5ZjVhOGM2ZiIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Tarantula Broodfather IV": 0.083,
+			"Tarantula Broodfather V": 0.142
+		}
 	},
 	"Vibrant Coral": {
 		"chance": 0.5,
@@ -5957,7 +6606,10 @@
 		"chance": 0.1656,
 		"id": "PET_SKIN_ENDERMAN_SLAYER",
 		"item": "minecraft:player_head",
-		"texture": "eyJ0aW1lc3RhbXAiOjE1ODY5MTE5MTcyODAsInByb2ZpbGVJZCI6IjNmYzdmZGY5Mzk2MzRjNDE5MTE5OWJhM2Y3Y2MzZmVkIiwicHJvZmlsZU5hbWUiOiJZZWxlaGEiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhmZmY0MWUxYWZjNTk3YjE0Zjc3YjhlNDRlMmExMzRkYWJlMTYxYTE1MjZhZGU4MGU2MjkwZjJkZjMzMWRjMTEifX19"
+		"texture": "eyJ0aW1lc3RhbXAiOjE1ODY5MTE5MTcyODAsInByb2ZpbGVJZCI6IjNmYzdmZGY5Mzk2MzRjNDE5MTE5OWJhM2Y3Y2MzZmVkIiwicHJvZmlsZU5hbWUiOiJZZWxlaGEiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhmZmY0MWUxYWZjNTk3YjE0Zjc3YjhlNDRlMmExMzRkYWJlMTYxYTE1MjZhZGU4MGU2MjkwZjJkZjMzMWRjMTEifX19",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.1656
+		}
 	},
 	"Volt Crux": {
 		"chance": 100.0,
@@ -5993,7 +6645,10 @@
 		"chance": 0.0136,
 		"id": "WARDEN_HEART",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDQwMjM1OTkxMSwKICAicHJvZmlsZUlkIiA6ICJiYjdjY2E3MTA0MzQ0NDEyOGQzMDg5ZTEzYmRmYWI1OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJsYXVyZW5jaW8wMSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xOWEzYjVmYWIwMWRmYWJmMWY4YTgxNDQ0MGE4Y2U4MGRlMTA5YjEzNWE1MWFlZjIyNWM5ZWU5OGZlNDQ3ZTAiCiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDQwMjM1OTkxMSwKICAicHJvZmlsZUlkIiA6ICJiYjdjY2E3MTA0MzQ0NDEyOGQzMDg5ZTEzYmRmYWI1OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJsYXVyZW5jaW8wMSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xOWEzYjVmYWIwMWRmYWJmMWY4YTgxNDQ0MGE4Y2U4MGRlMTA5YjEzNWE1MWFlZjIyNWM5ZWU5OGZlNDQ3ZTAiCiAgICB9CiAgfQp9",
+		"slayer": {
+			"Revenant Horror V": 0.0136
+		}
 	},
 	"Warped Stone": {
 		"chance": 0.615,
@@ -6056,6 +6711,12 @@
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/fishing/bait/whale_bait"
 	},
+	"Wheel of Fate": {
+		"id": "WHEEL_OF_FATE",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxNzE0MDQ2MTMyOSwKICAicHJvZmlsZUlkIiA6ICIyMWUzNjdkNzI1Y2Y0ZTNiYjI2OTJjNGEzMDBhNGRlYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJHZXlzZXJNQyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS81Yzg3ZjU5YjAyODg2ZmVmNTk0ZWFlYmI0NmRjMzM3YWFiYjg0NWIyYzQxYmI0ZDIzOGMxMjYwN2Q4YTA5NTQ0IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"chest": 2.76
+	},
 	"White Gift": {
 		"chance": 100.0,
 		"id": "WHITE_GIFT",
@@ -6077,7 +6738,10 @@
 	"Wilson's Engineering Plans": {
 		"chance": 0.086,
 		"id": "WILSON_ENGINEERING_PLANS",
-		"item": "minecraft:paper"
+		"item": "minecraft:paper",
+		"slayer": {
+			"Inferno Demonlord IV": 0.086
+		}
 	},
 	"Wings of Harmony Vinyl": {
 		"chance": 2.0,
@@ -6154,7 +6818,12 @@
 	"Wisp's Ice-Flavored Water I Splash Potion": {
 		"chance": 2.809,
 		"id": "POTION_WISP_ICE;1",
-		"item": "minecraft:splash_potion"
+		"item": "minecraft:splash_potion",
+		"slayer": {
+			"Inferno Demonlord II": 2.809,
+			"Inferno Demonlord III": 2.688,
+			"Inferno Demonlord IV": 2.527
+		}
 	},
 	"Wither Blood": {
 		"chance": 6.73,
@@ -6221,7 +6890,8 @@
 		"chance": 100.0,
 		"id": "ATTRIBUTE_SHARD_BREEZE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYzOTUxMjkwNTczNywKICAicHJvZmlsZUlkIiA6ICI3MzgyZGRmYmU0ODU0NTVjODI1ZjkwMGY4OGZkMzJmOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJCdUlJZXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjZhYTVhY2ZkOTczZjY3YmE4ZTI0OWFlMDdhMTFhZTdjYTcxM2M5MDBkOTBkMDljZTA5MDNjNzlkZGQ3ZGQ5ZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYzOTUxMjkwNTczNywKICAicHJvZmlsZUlkIiA6ICI3MzgyZGRmYmU0ODU0NTVjODI1ZjkwMGY4OGZkMzJmOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJCdUlJZXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjZhYTVhY2ZkOTczZjY3YmE4ZTI0OWFlMDdhMTFhZTdjYTcxM2M5MDBkOTBkMDljZTA5MDNjNzlkZGQ3ZGQ5ZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"chest": 4.19
 	},
 	"Wolf Talisman": {
 		"chance": 0.1,
@@ -6233,7 +6903,13 @@
 		"chance": 100.0,
 		"id": "WOLF_TOOTH",
 		"item": "minecraft:ghast_tear",
-		"model": "hypixel_skyblock:item/slayer/wolf/wolf_tooth"
+		"model": "hypixel_skyblock:item/slayer/wolf/wolf_tooth",
+		"slayer": {
+			"Sven Packmaster I": 100.0,
+			"Sven Packmaster II": 100.0,
+			"Sven Packmaster III": 100.0,
+			"Sven Packmaster IV": 100.0
+		}
 	},
 	"Woodlouse Shard": {
 		"chance": 100.0,
@@ -6258,6 +6934,12 @@
 		"id": "WRIGGLING_LARVA",
 		"item": "minecraft:paper",
 		"model": "hypixel_skyblock:item/island_relevant/garden/pests/wriggling_larva"
+	},
+	"XYZ Shard": {
+		"id": "ATTRIBUTE_SHARD_MANA_REGENERATION;1",
+		"item": "minecraft:player_head",
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY0NjA2NzIyODA3MywKICAicHJvZmlsZUlkIiA6ICJhOGJhMGY1YTFmNjQ0MTgzODZkZGI3OWExZmY5ZWRlYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJDcmVlcGVyOTA3NSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS80ZThmMTlkZWYzMzA4NWRiNTY0OTA5ZmM4YzFiMmVhYmMwZWJjNTljZDg5NjY1ZjMxZTU4MGYxZmMyNDk3YjU4IgogICAgfQogIH0KfQ==",
+		"chest": 1.43
 	},
 	"Yellow Goblin Egg": {
 		"chance": 4.17,
@@ -6419,37 +7101,60 @@
 		"chance": 6.48,
 		"id": "BITE_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDQ3MDQ3NywKICAicHJvZmlsZUlkIiA6ICIzOTVkZTJlYjVjNjU0ZmRkOWQ2NDAwY2JhNmNmNjFhNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJzcGFyZXN0ZXZlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQzYTFhZDRmY2M0MmZiNjNjNjgxMzI4ZTQyZDYzYzgzY2ExOTNiMzMzYWYyYTQyNjcyOGEyNWE4Y2M2MDA2OTIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDQ3MDQ3NywKICAicHJvZmlsZUlkIiA6ICIzOTVkZTJlYjVjNjU0ZmRkOWQ2NDAwY2JhNmNmNjFhNyIsCiAgInByb2ZpbGVOYW1lIiA6ICJzcGFyZXN0ZXZlIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQzYTFhZDRmY2M0MmZiNjNjNjgxMzI4ZTQyZDYzYzgzY2ExOTNiMzMzYWYyYTQyNjcyOGEyNWE4Y2M2MDA2OTIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Tarantula Broodfather II": 0.698,
+			"Tarantula Broodfather III": 2.674,
+			"Tarantula Broodfather IV": 6.48,
+			"Tarantula Broodfather V": 6.48
+		}
 	},
 	"◆ Couture Rune I": {
 		"chance": 0.24,
 		"id": "COUTURE_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzU0NzI1NywKICAicHJvZmlsZUlkIiA6ICJhNTdmZDE5MGZmM2U0YjBkYTEzMmY2OGUzOTU3ZjViMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ4SGFubmFoNyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83MzRmYjMyMDMyMzNlZmJhZTgyNjI4YmQ0ZmNhNzM0OGNkMDcxZTViN2I1MjQwN2YxZDFkMjc5NGUzMTc5OWZmIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzU0NzI1NywKICAicHJvZmlsZUlkIiA6ICJhNTdmZDE5MGZmM2U0YjBkYTEzMmY2OGUzOTU3ZjViMSIsCiAgInByb2ZpbGVOYW1lIiA6ICJ4SGFubmFoNyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83MzRmYjMyMDMyMzNlZmJhZTgyNjI4YmQ0ZmNhNzM0OGNkMDcxZTViN2I1MjQwN2YxZDFkMjc5NGUzMTc5OWZmIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Sven Packmaster IV": 0.24
+		}
 	},
 	"◆ Darkness Within Rune I": {
 		"chance": 0.77,
 		"id": "DARKNESS_WITHIN_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzQyNTYyNywKICAicHJvZmlsZUlkIiA6ICI2ZjhlYWI1MTVmNTc0MmRhOWYxZDYzMzY1ODAxMDU4YyIsCiAgInByb2ZpbGVOYW1lIiA6ICJDaW5kZXJGb3hfMjAwNiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iOGQwNWZkNGZjNmZkMWNiMzJjY2JhYmU4NzA0MGEyOTZiNTE0MjdiNGZhNWNlNTdiZTViNDExZDg2ZTIzNGM4IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzQyNTYyNywKICAicHJvZmlsZUlkIiA6ICI2ZjhlYWI1MTVmNTc0MmRhOWYxZDYzMzY1ODAxMDU4YyIsCiAgInByb2ZpbGVOYW1lIiA6ICJDaW5kZXJGb3hfMjAwNiIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iOGQwNWZkNGZjNmZkMWNiMzJjY2JhYmU4NzA0MGEyOTZiNTE0MjdiNGZhNWNlNTdiZTViNDExZDg2ZTIzNGM4IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Tarantula Broodfather IV": 0.39,
+			"Tarantula Broodfather V": 0.77
+		}
 	},
 	"◆ Enchant Rune I": {
 		"chance": 0.0464,
 		"id": "ENCHANT_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY3MDQ3OTgyMTg3NCwKICAicHJvZmlsZUlkIiA6ICJmODFhNzJhZWZjMjY0MjU0YTQ5NzE0OWYzMjJiZjJlNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJEZXJsYW5fODgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTlmZmFjZWM2ZWU1YTIzZDljYjI0YTJmZTlkYzE1YjI0NDg4ZjVmNzEwMDY5MjQ1NjBiZjEyMTQ4NDIxYWU2ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY3MDQ3OTgyMTg3NCwKICAicHJvZmlsZUlkIiA6ICJmODFhNzJhZWZjMjY0MjU0YTQ5NzE0OWYzMjJiZjJlNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJEZXJsYW5fODgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTlmZmFjZWM2ZWU1YTIzZDljYjI0YTJmZTlkYzE1YjI0NDg4ZjVmNzEwMDY5MjQ1NjBiZjEyMTQ4NDIxYWU2ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.0464
+		}
 	},
 	"◆ End Rune I": {
 		"chance": 0.6622,
 		"id": "DRAGON_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyODYzNTU3NDI0OSwKICAicHJvZmlsZUlkIiA6ICI0ZTMwZjUwZTdiYWU0M2YzYWZkMmE3NDUyY2ViZTI5YyIsCiAgInByb2ZpbGVOYW1lIiA6ICJfdG9tYXRvel8iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2IxMWZiOTBkYjdmNTdiZWI0MzU5NTQwMTNiMWM3ZWY3NzZjNmJkOTZjYmYzMzA4YWE4ZWJhYzI5NTkxZWJiZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTYyODYzNTU3NDI0OSwKICAicHJvZmlsZUlkIiA6ICI0ZTMwZjUwZTdiYWU0M2YzYWZkMmE3NDUyY2ViZTI5YyIsCiAgInByb2ZpbGVOYW1lIiA6ICJfdG9tYXRvel8iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2IxMWZiOTBkYjdmNTdiZWI0MzU5NTQwMTNiMWM3ZWY3NzZjNmJkOTZjYmYzMzA4YWE4ZWJhYzI5NTkxZWJiZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Voidgloom Seraph IV": 0.6622
+		}
 	},
 	"◆ Endersnake Rune I": {
 		"chance": 5.2977,
 		"id": "ENDERSNAKE_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzYzMjkyMiwKICAicHJvZmlsZUlkIiA6ICI1ZjU5NmViY2JlOTQ0NmQxYmI0M2JlNGYzZjRiOGJlNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUZWlsMHNzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MzYTlhY2JiN2QzZDQ5YjFkNTRkMjYxMTExMDRkMGRhNTdkOGI0YWIzNzg4NWI0YmJkMjQwYWM3MTA3NGNhZDIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwMzYzMjkyMiwKICAicHJvZmlsZUlkIiA6ICI1ZjU5NmViY2JlOTQ0NmQxYmI0M2JlNGYzZjRiOGJlNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJUZWlsMHNzIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MzYTlhY2JiN2QzZDQ5YjFkNTRkMjYxMTExMDRkMGRhNTdkOGI0YWIzNzg4NWI0YmJkMjQwYWM3MTA3NGNhZDIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Voidgloom Seraph III": 2.42,
+			"Voidgloom Seraph IV": 5.2977
+		}
 	},
 	"◆ Fading Blue Rune I": {
 		"chance": 0.02,
@@ -6473,7 +7178,10 @@
 		"chance": 0.174,
 		"id": "FIERY_BURST_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1Nzk5NDkxODg4NiwKICAicHJvZmlsZUlkIiA6ICJhNzdkNmQ2YmFjOWE0NzY3YTFhNzU1NjYxOTllYmY5MiIsCiAgInByb2ZpbGVOYW1lIiA6ICIwOEJFRDUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ2MjBlNGUzZDNhYmZlZDZhZDgxYTU4YTU2YmNkMDg1ZDllOWVmYzgwM2NhYmIyMWZhNmM5ZTM5NjllMmQyZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY1Nzk5NDkxODg4NiwKICAicHJvZmlsZUlkIiA6ICJhNzdkNmQ2YmFjOWE0NzY3YTFhNzU1NjYxOTllYmY5MiIsCiAgInByb2ZpbGVOYW1lIiA6ICIwOEJFRDUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ2MjBlNGUzZDNhYmZlZDZhZDgxYTU4YTU2YmNkMDg1ZDllOWVmYzgwM2NhYmIyMWZhNmM5ZTM5NjllMmQyZSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Inferno Demonlord IV": 0.174
+		}
 	},
 	"◆ Ice Rune I": {
 		"chance": 10.032,
@@ -6485,31 +7193,56 @@
 		"chance": 1.955,
 		"id": "LAVATEARS_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDcyMTAxMiwKICAicHJvZmlsZUlkIiA6ICJmNmYxY2IxMmYzNDU0MDRlYjZlNjU2NGE2ZDlmMjU2NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJBdXJlbGl1c0dlbWluaSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84YzhjY2Q1Zjg2M2Q4MmJiMDk3YjkyNmJjNWY0Y2NhOTdiMTlmNDZlMTFiM2EzYTU5ZDAwMWFkYjg5ODg2NzczIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDcyMTAxMiwKICAicHJvZmlsZUlkIiA6ICJmNmYxY2IxMmYzNDU0MDRlYjZlNjU2NGE2ZDlmMjU2NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJBdXJlbGl1c0dlbWluaSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84YzhjY2Q1Zjg2M2Q4MmJiMDk3YjkyNmJjNWY0Y2NhOTdiMTlmNDZlMTFiM2EzYTU5ZDAwMWFkYjg5ODg2NzczIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Inferno Demonlord III": 0.93,
+			"Inferno Demonlord IV": 1.955
+		}
 	},
 	"◆ Pestilence Rune I": {
 		"chance": 6.33,
 		"id": "ZOMBIE_SLAYER_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDEyOTIyMiwKICAicHJvZmlsZUlkIiA6ICIxNzM1MGE5OWQ3MzQ0NDBjYTY0YzJjMDU3YTNjMWM4ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHaWxkZWRoZXJvNTY5MSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hOGM0ODExMzk1ZmJmN2Y2MjBmMDVjYzMxNzVjZWYxNTE1YWFmNzc1YmEwNGEwMTA0NTAyN2YwNjkzYTkwMTQ3IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDEyOTIyMiwKICAicHJvZmlsZUlkIiA6ICIxNzM1MGE5OWQ3MzQ0NDBjYTY0YzJjMDU3YTNjMWM4ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJHaWxkZWRoZXJvNTY5MSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9hOGM0ODExMzk1ZmJmN2Y2MjBmMDVjYzMxNzVjZWYxNTE1YWFmNzc1YmEwNGEwMTA0NTAyN2YwNjkzYTkwMTQ3IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=",
+		"slayer": {
+			"Revenant Horror II": 0.67,
+			"Revenant Horror III": 2.61,
+			"Revenant Horror IV": 6.33,
+			"Revenant Horror V": 6.2679
+		}
 	},
 	"◆ Snake Rune I": {
 		"chance": 0.16,
 		"id": "SNAKE_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcwOTMwNjAwOTQ3NywKICAicHJvZmlsZUlkIiA6ICI1ZjQ5N2JmZDQwODU0NjRhOTNiMTRjN2Y3OTc5ZGYyNCIsCiAgInByb2ZpbGVOYW1lIiA6ICJUVEs5ODciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM0YTY1YzY4OWIyZDM2NDA5MTAwYTYwYzJhYjhkM2QwYTY3Y2U5NGVlYTNjMWY3YWM5NzRmZDg5MzU2OGI1ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcwOTMwNjAwOTQ3NywKICAicHJvZmlsZUlkIiA6ICI1ZjQ5N2JmZDQwODU0NjRhOTNiMTRjN2Y3OTc5ZGYyNCIsCiAgInByb2ZpbGVOYW1lIiA6ICJUVEs5ODciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM0YTY1YzY4OWIyZDM2NDA5MTAwYTYwYzJhYjhkM2QwYTY3Y2U5NGVlYTNjMWY3YWM5NzRmZDg5MzU2OGI1ZCIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Revenant Horror IV": 0.16,
+			"Revenant Horror V": 0.1505
+		}
 	},
 	"◆ Soultwist Rune I": {
 		"chance": 12.5,
 		"id": "SOULTWIST_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY4MTUxOTM1Mjc5NCwKICAicHJvZmlsZUlkIiA6ICI4N2YzOGM1MWE4Yzc0MmNmYTY2YTgxNWExZTI2NzMzYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWR3YXJzQ3V0aWUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjVmZmRmYmQ0OTBmYzczMTBkNjFhMWM0YzM1YTRlMGNkMmY5ZmNjYzEyMzljNmE0YmNkN2RlYzA1ZTI1ZWE2NyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTY4MTUxOTM1Mjc5NCwKICAicHJvZmlsZUlkIiA6ICI4N2YzOGM1MWE4Yzc0MmNmYTY2YTgxNWExZTI2NzMzYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJCZWR3YXJzQ3V0aWUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjVmZmRmYmQ0OTBmYzczMTBkNjFhMWM0YzM1YTRlMGNkMmY5ZmNjYzEyMzljNmE0YmNkN2RlYzA1ZTI1ZWE2NyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9",
+		"slayer": {
+			"Riftstalker Bloodfiend II": 11.76,
+			"Riftstalker Bloodfiend III": 12.5,
+			"Riftstalker Bloodfiend IV": 10.87,
+			"Riftstalker Bloodfiend V": 10.7
+		}
 	},
 	"◆ Spirit Rune I": {
 		"chance": 6.42,
 		"id": "SPIRIT_RUNE;1",
 		"item": "minecraft:player_head",
-		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDE1NTc5MSwKICAicHJvZmlsZUlkIiA6ICI4YjA2ZmU5ZGNjNjg0NDNmYWNmM2QzODA0NWNkNTMyNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDYXN0aWVsY3ZyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2M3MzhiOGFmOGQ3Y2UxYTI2ZGM2ZDQwMTgwYjM1ODk0MDNlMTFlZjM2YTY2ZDdjNDU5MDAzNzczMjgyOTU0MmUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+		"texture": "ewogICJ0aW1lc3RhbXAiIDogMTcxOTUwNDE1NTc5MSwKICAicHJvZmlsZUlkIiA6ICI4YjA2ZmU5ZGNjNjg0NDNmYWNmM2QzODA0NWNkNTMyNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJDYXN0aWVsY3ZyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2M3MzhiOGFmOGQ3Y2UxYTI2ZGM2ZDQwMTgwYjM1ODk0MDNlMTFlZjM2YTY2ZDdjNDU5MDAzNzczMjgyOTU0MmUiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ==",
+		"slayer": {
+			"Sven Packmaster II": 0.68,
+			"Sven Packmaster III": 2.68,
+			"Sven Packmaster IV": 6.42
+		}
 	},
 	" Fine Sapphire Gemstone": {
 		"chance": 10.0,
@@ -6617,7 +7350,10 @@
 		"chance": 2.78,
 		"id": "FLAWED_OPAL_GEM",
 		"item": "minecraft:paper",
-		"model": "hypixel_skyblock:item/slayer/blaze/gemstones/flawed_opal_gem"
+		"model": "hypixel_skyblock:item/slayer/blaze/gemstones/flawed_opal_gem",
+		"slayer": {
+			"Inferno Demonlord IV": 2.78
+		}
 	},
 	" Fine Peridot Gemstone": {
 		"chance": 10.7,

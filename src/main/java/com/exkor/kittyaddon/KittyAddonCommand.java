@@ -19,7 +19,9 @@ import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.gui.ClickGui;
-import com.exkor.kittyaddon.skyblock.DungeonLoot;
+import com.exkor.kittyaddon.gui.DropInventoryScreen;
+import com.exkor.kittyaddon.skyblock.LootSource;
+import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.mojang.brigadier.CommandDispatcher;
@@ -33,7 +35,8 @@ import net.minecraft.network.chat.Component;
 
 /**
  * /kittyaddon [config] — click GUI (also Right Shift).
- * /kittyaddon drops [all] — rare drop history.
+ * /kittyaddon drops — drop inventory screen; "drops chat" / "drops all" print the history in chat.
+ * /kittyaddon overdue — attempts since each rare drop vs. its odds.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
  * /kittyaddon simulate &lt;chat line&gt; — runs a fake drop message through detection, using &amp; for color codes.
@@ -46,8 +49,13 @@ final class KittyAddonCommand {
 		dispatcher.register(literal("kittyaddon")
 				.executes(KittyAddonCommand::openConfig)
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
+				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("drops")
-						.executes(ctx -> drops(ctx, false))
+						.executes(ctx -> {
+							KittyAddon.openNextTick(new DropInventoryScreen());
+							return 1;
+						})
+						.then(literal("chat").executes(ctx -> drops(ctx, false)))
 						.then(literal("all").executes(ctx -> drops(ctx, true))))
 				.then(literal("simulate")
 						.then(argument("message", StringArgumentType.greedyString())
@@ -56,7 +64,8 @@ final class KittyAddonCommand {
 						.executes(ctx -> testCase(ctx, "M7", "Necron's Handle"))
 						.then(argument("floor", StringArgumentType.word())
 								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-										new String[] {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "M1", "M2", "M3", "M4", "M5", "M6", "M7"}, builder))
+										new String[] {"F1", "F2", "F3", "F4", "F5", "F6", "F7", "M1", "M2", "M3", "M4", "M5", "M6", "M7",
+												"K1", "K2", "K3", "K4", "K5"}, builder))
 								.then(argument("item", StringArgumentType.greedyString())
 										.executes(ctx -> testCase(ctx,
 												StringArgumentType.getString(ctx, "floor").toUpperCase(Locale.ROOT),
@@ -112,12 +121,37 @@ final class KittyAddonCommand {
 						.append(entryLine(e))));
 
 		int shown = all ? entries.size() : Math.min(10, entries.size());
-		source.sendFeedback(Component.literal(all ? " All drops:" : " Last " + shown + " (/kittyaddon drops all for everything):")
+		source.sendFeedback(Component.literal(all ? " All drops:" : " Last " + shown + " (/kittyaddon drops all for everything, /kittyaddon drops for the inventory):")
 				.withStyle(ChatFormatting.GRAY));
 		for (int i = entries.size() - 1; i >= entries.size() - shown; i--) {
 			DropLog.Entry e = entries.get(i);
 			String date = LocalDateTime.ofInstant(Instant.parse(e.time()), ZoneId.systemDefault()).format(DATE);
 			source.sendFeedback(Component.literal("  " + date + "  ").withStyle(ChatFormatting.DARK_GRAY).append(entryLine(e)));
+		}
+		return 1;
+	}
+
+	/** Every item with attempts counted since its last drop, most overdue first. */
+	private static int overdue(CommandContext<FabricClientCommandSource> ctx) {
+		List<OverdueTracker.Row> rows = OverdueTracker.all();
+		FabricClientCommandSource source = ctx.getSource();
+		if (rows.isEmpty()) {
+			source.sendFeedback(Component.literal("Nothing tracked yet: slayer bosses, dungeon and Kuudra runs, and crops in the Garden count automatically.")
+					.withStyle(ChatFormatting.GRAY));
+			return 1;
+		}
+		source.sendFeedback(Component.literal("KittyAddon overdue tracker:").withStyle(ChatFormatting.GOLD));
+		for (OverdueTracker.Row row : rows.subList(0, Math.min(15, rows.size()))) {
+			var line = Component.literal(" " + row.item() + " ").withStyle(ChatFormatting.WHITE);
+			if (row.expected() != null) {
+				double ratio = row.ratio();
+				ChatFormatting color = ratio >= 2 ? ChatFormatting.RED : ratio >= 1 ? ChatFormatting.YELLOW : ChatFormatting.GREEN;
+				line.append(Component.literal(String.format(Locale.ROOT, "%,d / %,d (%.2fx)", row.attempts(), Math.round(row.expected()), ratio))
+						.withStyle(color));
+			} else {
+				line.append(Component.literal(String.format(Locale.ROOT, "%,d runs", row.attempts())).withStyle(ChatFormatting.GRAY));
+			}
+			source.sendFeedback(line);
 		}
 		return 1;
 	}
@@ -139,17 +173,16 @@ final class KittyAddonCommand {
 	}
 
 	/** Runs a case opening for a floor that lands on the given item, e.g. "/kittyaddon testcase M7 Dark Claymore". */
-	private static int testCase(CommandContext<FabricClientCommandSource> ctx, String floor, String item) {
-		if (!DungeonLoot.isFloor(floor)) {
-			ctx.getSource().sendError(Component.literal("Unknown floor " + floor + ", use F1-F7 or M1-M7"));
+	private static int testCase(CommandContext<FabricClientCommandSource> ctx, String key, String item) {
+		LootSource source = LootSource.parse(key);
+		if (!source.isValid()) {
+			ctx.getSource().sendError(Component.literal("Unknown floor " + key + ", use F1-F7, M1-M7 or K1-K5 (Kuudra)"));
 			return 0;
 		}
 		DropChances.DropInfo info = DropChances.get(item);
-		DropTier tier = info != null && info.meter() != null ? DropTier.fromMeterScore(info.meter()) : DropTier.RARE;
-		String subtitle = info != null && info.meter() != null
-				? "RNG meter: " + String.format(Locale.ROOT, "%,d", info.meter()) + " score"
-				: null;
-		CaseOpening.open(floor, item, tier, tier.color, subtitle, DropChances.id(item));
+		boolean known = source.contains(info);
+		DropTier tier = known ? source.tier(info) : DropTier.RARE;
+		CaseOpening.open(source, item, tier, tier.color, known ? source.subtitle(info) : null, DropChances.id(item));
 		return 1;
 	}
 

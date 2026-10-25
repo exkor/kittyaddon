@@ -19,6 +19,8 @@ import net.minecraft.world.scores.Scoreboard;
 public final class SkyBlockState {
 	private static boolean onSkyBlock;
 	private static String area = "";
+	/** Active slayer quest boss and tier from the sidebar, e.g. "Voidgloom Seraph IV", or {@code null}. */
+	private static String slayerQuest;
 	private static List<String> sidebar = List.of();
 
 	private SkyBlockState() {
@@ -50,6 +52,12 @@ public final class SkyBlockState {
 				});
 		sidebar = List.copyOf(lines);
 
+		slayerQuest = null;
+		int quest = lines.indexOf("Slayer Quest");
+		if (quest >= 0 && quest + 1 < lines.size()) {
+			slayerQuest = lines.get(quest + 1);
+		}
+
 		area = "";
 		for (String line : lines) {
 			// ⏣ marks the location line; ф is used in the Rift
@@ -62,6 +70,7 @@ public final class SkyBlockState {
 
 	private static void reset() {
 		onSkyBlock = false;
+		slayerQuest = null;
 		area = "";
 		sidebar = List.of();
 	}
@@ -74,6 +83,10 @@ public final class SkyBlockState {
 
 	public static boolean isOnSkyBlock() {
 		return onSkyBlock;
+	}
+
+	public static String getSlayerQuest() {
+		return slayerQuest;
 	}
 
 	public static String getArea() {

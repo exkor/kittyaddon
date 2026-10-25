@@ -8,6 +8,8 @@ looks like (its vanilla item model and, for custom player heads, the skin textur
     don't drop from mobs (mining, fishing, dice, ...) come from their wiki pages.
   - "crop": true for Rare Crops (Cropie, Harvest Feast crops like Aggourdian, ...), whose "chance" is per
     crop broken rather than per kill, from the wiki.
+  - "slayer": {"Revenant Horror V": 0.0136, ...} per-boss drop chance for slayer drops, for the overdue tracker.
+  - "chest": best per-chest chance for Kuudra paid chest loot (from the wiki's Kuudra/Loot tables).
   - "meter": lowest RNG meter score across Catacombs floors, for dungeon chest loot. Chest odds depend
     on chest type and score so there's no single chance, but Hypixel scales the meter score by rarity.
 
@@ -31,6 +33,11 @@ ASSETS = Path(__file__).resolve().parent.parent / "src/main/resources/assets/kit
 OUTPUT = ASSETS / "drop_chances.json"
 # Per-floor dungeon chest loot pools ({"M7": {"Necron's Handle": 231566, ...}}) for the case opening reel
 LOOT_OUTPUT = ASSETS / "dungeon_loot.json"
+# Kuudra paid chest loot per tier ({"K5": {"Hellstorm Wand": 0.1, ...}}, chance per chest in percent)
+KUUDRA_OUTPUT = ASSETS / "kuudra_loot.json"
+KUUDRA_TIERS = ["Basic", "Hot", "Burning", "Fiery", "Infernal"]
+SLAYER_BOSS = re.compile(r"^(Revenant Horror|Tarantula Broodfather|Sven Packmaster|Voidgloom Seraph|Inferno Demonlord|"
+                         r"Riftstalker Bloodfiend) [IVX]+$")
 
 FORMAT_CODE = re.compile("§.")
 PERCENT = re.compile(r"([0-9]*\.?[0-9]+)\s*%")
@@ -258,6 +265,47 @@ def add_rare_crops(items, chances):
         entry.update(chance=chance, crop=True)
 
 
+def add_kuudra_loot(items, chances):
+    """Kuudra paid chest loot per tier from the wiki's Kuudra/Loot tables. Returns {"K1".."K5": {name: chance}}
+    and adds any items missing from the drop table so they have icons, ids and a per-chest chance."""
+    try:
+        wikitext = fetch_wiki_pages(["Kuudra/Loot"]).get("Kuudra/Loot", "")
+    except Exception as e:
+        print(f"Wiki unavailable, skipping Kuudra loot: {e}", file=sys.stderr)
+        return {}
+    by_name = {}
+    for item in items.values():
+        for name in display_names(item):
+            by_name.setdefault(name, item)
+
+    pools = {}
+    tabs = re.split(r"\|-\|\s*(\w+)\s*=", wikitext)
+    for k in range(1, len(tabs) - 1, 2):
+        if tabs[k] not in KUUDRA_TIERS:
+            continue
+        pool = {}
+        rows = re.findall(r"\{\{Slot\|([^}|]+)[^\n]*\n(?:[^\n]*\n){1,3}?\|\s*\{\{Chance\|([0-9.]+)%", tabs[k + 1])
+        for raw, chance in rows:
+            name = raw.split(",")[0].strip()
+            if "Essence" in name:
+                continue
+            # The wiki lists books without a level; Kuudra's are level I
+            book = re.fullmatch(r"Enchanted Book \((.+)\)", name)
+            if book:
+                name = f"Enchanted Book ({book.group(1)} I)"
+            item = by_name.get(name)
+            if item is None:
+                continue
+            pool[name] = max(float(chance), pool.get(name, 0.0))
+            entry = chances.setdefault(name, visuals(item))
+            entry["chest"] = max(float(chance), entry.get("chest", 0.0))
+            if book:
+                chances.setdefault(name.removeprefix("Enchanted Book (").removesuffix(")"), entry)
+        pools[f"K{KUUDRA_TIERS.index(tabs[k]) + 1}"] = dict(sorted(pool.items(), key=lambda e: -e[1]))
+    print(f"Kuudra loot: {', '.join(f'{t} {len(p)}' for t, p in pools.items())}", file=sys.stderr)
+    return pools
+
+
 def add_dungeon_loot(items, rngscore, chances):
     for floor in rngscore.get("catacombs", {}).values():
         for item_id, score in floor.items():
@@ -273,10 +321,12 @@ def main():
     items, rngscore = load_repo(sys.argv[1] if len(sys.argv) > 1 else None)
     chances = {}
 
+    slayer_sources = {}
     for mob in items.values():
         for recipe in mob.get("recipes") or []:
             if recipe.get("type") != "drops":
                 continue
+            boss = FORMAT_CODE.sub("", recipe.get("name", "")).strip()
             for drop in recipe.get("drops", []):
                 chance = parse_chance(drop.get("chance"))
                 item = items.get(drop["id"].split(":")[0])
@@ -285,10 +335,17 @@ def main():
                 for name in display_names(item):
                     if chance > chances.get(name, {}).get("chance", 0.0):
                         chances[name] = {"chance": chance, **visuals(item)}
+                    if SLAYER_BOSS.match(boss):
+                        sources = slayer_sources.setdefault(name, {})
+                        sources[boss] = max(chance, sources.get(boss, 0.0))
+    for name, sources in slayer_sources.items():
+        if name in chances:
+            chances[name]["slayer"] = dict(sorted(sources.items()))
 
     add_wiki_dyes(items, chances)
     add_rare_crops(items, chances)
     add_dungeon_loot(items, rngscore, chances)
+    kuudra = add_kuudra_loot(items, chances)
 
     loot = {}
     for floor, pool in rngscore.get("catacombs", {}).items():
@@ -302,6 +359,7 @@ def main():
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     LOOT_OUTPUT.write_text(json.dumps(loot, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
+    KUUDRA_OUTPUT.write_text(json.dumps(kuudra, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     OUTPUT.write_text(json.dumps(dict(sorted(chances.items())), indent="\t", ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {len(chances)} items to {OUTPUT}", file=sys.stderr)
 

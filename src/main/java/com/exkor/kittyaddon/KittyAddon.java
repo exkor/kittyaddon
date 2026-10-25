@@ -5,8 +5,11 @@ import com.exkor.kittyaddon.animation.Overlay;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.ClientHud;
+import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.hud.InfoHud;
+import com.exkor.kittyaddon.hud.OverdueHud;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
@@ -35,9 +38,12 @@ public class KittyAddon implements ClientModInitializer {
 		pendingScreen = screen;
 	}
 
+	private static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(id("main"));
 	private static final KeyMapping CLICK_GUI = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.kittyaddon.click_gui", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT,
-			KeyMapping.Category.register(id("main"))));
+			"key.kittyaddon.click_gui", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, KEY_CATEGORY));
+
+	private static final KeyMapping DROP_INVENTORY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+			"key.kittyaddon.drop_inventory", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), KEY_CATEGORY));
 
 	@Override
 	public void onInitializeClient() {
@@ -46,6 +52,11 @@ public class KittyAddon implements ClientModInitializer {
 			if (pendingScreen != null) {
 				client.setScreen(pendingScreen);
 				pendingScreen = null;
+			}
+			while (DROP_INVENTORY.consumeClick()) {
+				if (client.screen == null) {
+					client.setScreen(new DropInventoryScreen());
+				}
 			}
 			while (CLICK_GUI.consumeClick()) {
 				if (client.screen == null) {
@@ -61,15 +72,18 @@ public class KittyAddon implements ClientModInitializer {
 				}
 			}
 			ChestReveal.tick();
+			OverdueTracker.tick();
 		});
 
 		ClientReceiveMessageEvents.GAME.register(RareDropTracker::onGameMessage);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, buildContext) -> KittyAddonCommand.register(dispatcher));
 		HudElementRegistry.addLast(id("client_hud"), ClientHud::render);
 		HudElementRegistry.addLast(id("info_hud"), InfoHud::render);
+		HudElementRegistry.addLast(id("overdue_hud"), OverdueHud::render);
 		HudElementRegistry.addLast(id("drop_animation"), Overlay::renderHud);
 		Overlay.register();
 		ChestReveal.register();
+		OverdueTracker.register();
 
 		LOGGER.info("KittyAddon loaded");
 	}

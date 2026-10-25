@@ -54,6 +54,8 @@ public final class Modules {
 									() -> cfg().accent, v -> cfg().accent = v, a -> a.label),
 							new Setting.Number("RainbowSpeed", "Seconds per rainbow cycle", 1, 10, 0.5,
 									() -> cfg().rainbowSeconds, v -> cfg().rainbowSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)))),
+			new Module("Overdue", Category.DROPS, "Attempts since your last rare drop vs. its odds (/kittyaddon overdue)",
+					() -> cfg().overdueHud, v -> cfg().overdueHud = v, List.of()),
 			new Module("DropLog", Category.CLIENT, "Keep a history of drops, see /kittyaddon drops",
 					() -> cfg().logDrops, v -> cfg().logDrops = v, List.of()));
 

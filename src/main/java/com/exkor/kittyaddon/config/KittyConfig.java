@@ -88,6 +88,7 @@ public final class KittyConfig {
 	public float rainbowSeconds = 4F;
 	public Map<String, PanelState> panels = new HashMap<>();
 	public boolean logDrops = true;
+	public boolean overdueHud = true;
 
 	public static KittyConfig get() {
 		return instance;

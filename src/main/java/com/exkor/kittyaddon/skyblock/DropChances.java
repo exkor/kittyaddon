@@ -43,9 +43,11 @@ public final class DropChances {
 	 * @param model   Hypixel's own item model from their server resource pack, or {@code null}
 	 * @param texture base64 skin texture for custom player heads, or {@code null}
 	 * @param color   dye color for leather armor, or {@code null}
+	 * @param chest   best chance per Kuudra paid chest in percent, or {@code null}
+	 * @param slayer  drop chance per slayer boss ("Revenant Horror V" to percent), empty if not a slayer drop
 	 */
 	public record DropInfo(Double chance, Long meter, boolean crop, String id, String item, String model, String texture,
-			Integer color) {
+			Integer color, Double chest, Map<String, Double> slayer) {
 	}
 
 	private DropChances() {
@@ -95,6 +97,20 @@ public final class DropChances {
 		return Minecraft.getInstance().getResourceManager().getResource(definition).isPresent();
 	}
 
+	/** All known drops by name. */
+	public static Map<String, DropInfo> all() {
+		return DROPS;
+	}
+
+	private static Map<String, Double> slayer(JsonObject drop) {
+		if (!drop.has("slayer")) {
+			return Map.of();
+		}
+		Map<String, Double> sources = new HashMap<>();
+		drop.getAsJsonObject("slayer").entrySet().forEach(e -> sources.put(e.getKey(), e.getValue().getAsDouble()));
+		return Map.copyOf(sources);
+	}
+
 	private static Map<String, DropInfo> load() {
 		Map<String, DropInfo> drops = new HashMap<>();
 		try (InputStream in = DropChances.class.getResourceAsStream(RESOURCE)) {
@@ -113,7 +129,9 @@ public final class DropChances {
 						drop.get("item").getAsString(),
 						drop.has("model") ? drop.get("model").getAsString() : null,
 						drop.has("texture") ? drop.get("texture").getAsString() : null,
-						drop.has("color") ? drop.get("color").getAsInt() : null));
+						drop.has("color") ? drop.get("color").getAsInt() : null,
+						drop.has("chest") ? drop.get("chest").getAsDouble() : null,
+						slayer(drop)));
 			}
 			KittyAddon.LOGGER.info("Loaded drop chances for {} items", drops.size());
 		} catch (Exception e) {

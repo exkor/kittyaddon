@@ -11,6 +11,9 @@ import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.DungeonLoot;
+import com.exkor.kittyaddon.skyblock.KuudraLoot;
+import com.exkor.kittyaddon.skyblock.LootSource;
+import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
 import com.exkor.kittyaddon.skyblock.SkyBlockState;
 
@@ -38,7 +41,15 @@ import net.minecraft.world.item.component.ItemLore;
  */
 public final class ChestReveal {
 	/** Reward chest screen titles: "Bedrock", "Bedrock Chest", and the odd "Bedrock Chest Chest". */
-	private static final Pattern CHEST_TITLE = Pattern.compile("^(Wood|Gold|Diamond|Emerald|Obsidian|Bedrock)(?: Chest){0,2}$");
+	private static final Pattern CHEST_TITLE =
+			Pattern.compile("^(Wood|Gold|Diamond|Emerald|Obsidian|Bedrock|Free|Paid)(?: Chest){0,2}$");
+	/** Croesus run menus: "Master Catacombs - Floor II", "Catacombs - Floor V", "Kuudra - Infernal". */
+	private static final Pattern CROESUS_RUN =
+			Pattern.compile("^(?<master>Master (?:Mode )?)?(?:The )?Catacombs - Floor (?<floor>[IVX]+)$|^Kuudra - (?<kuudra>Basic|Hot|Burning|Fiery|Infernal)$");
+	private static final List<String> ROMAN = List.of("I", "II", "III", "IV", "V", "VI", "VII");
+	private static final List<String> KUUDRA_TIERS = List.of("Basic", "Hot", "Burning", "Fiery", "Infernal");
+	/** How long the run picked in Croesus applies to chests opened afterwards. */
+	private static final long CROESUS_MS = 5 * 60_000;
 	private static final int SETTLE_TICKS = 3;
 	private static final int TIMEOUT_TICKS = 40;
 	private static final long UNCOVER_MS = 300;
@@ -49,6 +60,9 @@ public final class ChestReveal {
 	private enum Phase { WAITING, SPINNING, DONE }
 
 	private static Screen screen;
+	/** The run last opened in the Croesus menu, since the sidebar there doesn't say which floor a chest is from. */
+	private static LootSource croesusRun;
+	private static long croesusMs;
 	private static String chestType;
 	private static Phase phase = Phase.DONE;
 	private static int ticks;
@@ -63,6 +77,7 @@ public final class ChestReveal {
 
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((client, opened, width, height) -> {
+			rememberCroesusRun(opened);
 			if (opened == screen || !(opened instanceof AbstractContainerScreen<?>) || !isEnabled(client)) {
 				return;
 			}
@@ -99,6 +114,30 @@ public final class ChestReveal {
 			}
 			return true;
 		});
+	}
+
+	private static void rememberCroesusRun(Screen opened) {
+		var run = CROESUS_RUN.matcher(SkyBlockState.clean(opened.getTitle().getString()));
+		if (!run.matches()) {
+			return;
+		}
+		if (run.group("kuudra") != null) {
+			croesusRun = LootSource.kuudra("K" + (KUUDRA_TIERS.indexOf(run.group("kuudra")) + 1));
+		} else {
+			croesusRun = LootSource.dungeon((run.group("master") != null ? "M" : "F") + (ROMAN.indexOf(run.group("floor")) + 1));
+		}
+		croesusMs = Util.getMillis();
+	}
+
+	/** Which pool this chest rolls from: the sidebar when in the run, else the run picked in Croesus. */
+	private static LootSource source() {
+		boolean kuudra = chestType.equals("Free") || chestType.equals("Paid");
+		String key = kuudra ? KuudraLoot.currentTier() : DungeonLoot.currentFloor();
+		LootSource.Kind kind = kuudra ? LootSource.Kind.KUUDRA : LootSource.Kind.DUNGEON;
+		if (key == null && croesusRun != null && croesusRun.kind() == kind && Util.getMillis() - croesusMs < CROESUS_MS) {
+			key = croesusRun.key();
+		}
+		return new LootSource(kind, key);
 	}
 
 	private static boolean isEnabled(Minecraft client) {
@@ -158,10 +197,12 @@ public final class ChestReveal {
 		return container.getMenu().slots.stream().filter(slot -> !(slot.container instanceof Inventory)).toList();
 	}
 
-	private record Candidate(String name, Component component, long meter, Double price) {
+	/** @param rarity higher is rarer (RNG meter score, or 1 / chance for Kuudra) */
+	private record Candidate(String name, Component component, double rarity, Double price) {
 	}
 
 	private static void pickWinner() {
+		LootSource source = source();
 		List<Candidate> candidates = new ArrayList<>();
 		for (Slot slot : chestSlots()) {
 			ItemStack stack = slot.getItem();
@@ -170,8 +211,8 @@ public final class ChestReveal {
 			}
 			String name = lootName(stack);
 			DropChances.DropInfo info = name != null ? DropChances.get(name) : null;
-			if (info != null && info.meter() != null) {
-				candidates.add(new Candidate(name, stack.getHoverName(), info.meter(), Prices.get(info.id())));
+			if (source.contains(info)) {
+				candidates.add(new Candidate(name, stack.getHoverName(), source.rarity(info), Prices.get(info.id())));
 			}
 		}
 
@@ -182,24 +223,23 @@ public final class ChestReveal {
 		}
 
 		// By price: the most valuable item, e.g. Necron's Handle (~390M) over an M7 fish (~215k) even though the
-		// fish has the higher meter score. Falls back to rarity when no prices are loaded for these items.
+		// fish is rarer. Falls back to rarity when no prices are loaded for these items.
 		boolean byPrice = KittyConfig.get().casePick == KittyConfig.CasePick.PRICE
 				&& candidates.stream().anyMatch(c -> c.price() != null);
 		Comparator<Candidate> order = byPrice
-				? Comparator.comparingDouble((Candidate c) -> c.price() != null ? c.price() : -1).thenComparingLong(Candidate::meter)
-				: Comparator.comparingLong(Candidate::meter);
+				? Comparator.comparingDouble((Candidate c) -> c.price() != null ? c.price() : -1).thenComparingDouble(Candidate::rarity)
+				: Comparator.comparingDouble(Candidate::rarity);
 		Candidate best = candidates.stream().max(order).orElseThrow();
 		String bestName = best.name();
 		Component bestComponent = best.component();
-		long bestScore = best.meter();
+		DropChances.DropInfo info = DropChances.get(bestName);
 
-		DropTier tier = DropTier.fromMeterScore(bestScore);
-		String subtitle = "RNG meter: " + String.format(Locale.ROOT, "%,d", bestScore) + " score";
+		DropTier tier = source.tier(info);
 		int color = RareDropTracker.findColor(bestComponent, SkyBlockState.clean(bestComponent.getString()), tier.color);
 		winner = bestName;
-		DropChances.DropInfo info = DropChances.get(bestName);
-		DropLog.record(bestName, tier, "chest", info.chance(), bestScore, info.id());
-		opening = CaseOpening.open(DungeonLoot.currentFloor(), bestName, tier, color, subtitle, DropChances.id(bestName));
+		DropLog.record(bestName, tier, "chest", info.chance(), info.meter(), info.id());
+		OverdueTracker.onDrop(bestName);
+		opening = CaseOpening.open(source, bestName, tier, color, source.subtitle(info), info.id());
 		phase = Phase.SPINNING;
 	}
 

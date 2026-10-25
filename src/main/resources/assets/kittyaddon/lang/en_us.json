@@ -1,4 +1,5 @@
 {
 	"key.kittyaddon.click_gui": "Open click GUI",
-	"key.category.kittyaddon.main": "KittyAddon"
+	"key.category.kittyaddon.main": "KittyAddon",
+	"key.kittyaddon.drop_inventory": "Open drop inventory"
 }

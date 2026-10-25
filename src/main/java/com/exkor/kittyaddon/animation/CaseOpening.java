@@ -10,7 +10,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
-import com.exkor.kittyaddon.skyblock.DungeonLoot;
+import com.exkor.kittyaddon.skyblock.LootSource;
 import com.exkor.kittyaddon.skyblock.Prices;
 
 import net.minecraft.ChatFormatting;
@@ -31,7 +31,7 @@ import org.joml.Matrix3x2fStack;
  * CS:GO style case opening for dungeon chest rewards:
  * <ol>
  * <li>Intro: a metal case, a key slides into the lock and turns, the lid lifts with light spilling out</li>
- * <li>Spin: a reel of the floor's loot accelerates right to left, then slows down with ticks pitched to its speed.
+ * <li>Spin: a reel of the floor's (or Kuudra tier's) loot accelerates right to left, then slows down with ticks pitched to its speed.
  * Every card except the winner is a random weighted pick; gold (rare special) cards flash as they pass the marker</li>
  * <li>Stop: hard stop with an impact sound and a camera jolt, then the winning card glows</li>
  * <li>Reveal: the item flies out of its card into the foreground on a turntable spin, glowing in its grade color,
@@ -60,24 +60,16 @@ public final class CaseOpening {
 	private static final float SPIN_UP = 0.1F;
 	private static final int MAX_QUEUED = 3;
 
-	/** CS:GO grade colors. */
-	private static final int BLUE = 0x4B69FF;
-	private static final int PURPLE = 0x8847FF;
-	private static final int PINK = 0xD32CE6;
-	private static final int RED = 0xEB4B4B;
-	private static final int GOLD = 0xFFC233;
+	private static final int GOLD = Grades.GOLD;
 	/** Case and reel theme: black with pink. */
 	private static final int THEME_PINK = 0xFF4FA3;
 	private static final int THEME_PINK_DARK = 0x9C1F5E;
 	private static final int THEME_PINK_PALE = 0xFFB3D9;
-	/** Gold ("rare special") is for loot worth 100M+, or the very rarest by meter when prices aren't loaded. */
-	private static final double GOLD_PRICE = 100_000_000;
-	private static final long GOLD_METER = 800_000;
 
 	private static final Deque<CaseOpening> queue = new ArrayDeque<>();
 	private static CaseOpening current;
 
-	private final String floor;
+	private final LootSource source;
 	private final String winnerName;
 	private final DropTier tier;
 	private final String subtitle;
@@ -105,13 +97,13 @@ public final class CaseOpening {
 	private record Card(ItemStack stack, int color, boolean gold) {
 	}
 
-	private CaseOpening(String floor, String winnerName, DropTier tier, String subtitle, String priceId) {
-		this.floor = floor;
+	private CaseOpening(LootSource source, String winnerName, DropTier tier, String subtitle, String priceId) {
+		this.source = source;
 		this.winnerName = winnerName;
 		this.tier = tier;
 		this.subtitle = subtitle;
 		this.priceId = priceId;
-		this.winnerGold = isGold(winnerName);
+		this.winnerGold = Grades.isGold(winnerName);
 		this.revealMs = winnerGold ? GOLD_REVEAL_MS : REVEAL_MS;
 		this.landingJitter = (ThreadLocalRandom.current().nextFloat() - 0.5F) * CARD_WIDTH * 0.8F;
 	}
@@ -120,11 +112,11 @@ public final class CaseOpening {
 	 * Queues a case opening that lands on {@code item}. The item's chat color isn't used: the reveal is colored
 	 * by its CS:GO grade instead.
 	 */
-	public static CaseOpening open(String floor, String item, DropTier tier, int itemColor, String subtitle, String priceId) {
+	public static CaseOpening open(LootSource source, String item, DropTier tier, int itemColor, String subtitle, String priceId) {
 		if (queue.size() >= MAX_QUEUED) {
 			queue.pollFirst();
 		}
-		CaseOpening opening = new CaseOpening(floor, item, tier, subtitle, priceId);
+		CaseOpening opening = new CaseOpening(source, item, tier, subtitle, priceId);
 		queue.addLast(opening);
 		return opening;
 	}
@@ -180,10 +172,14 @@ public final class CaseOpening {
 		lastFrameMs = startMs;
 		ThreadLocalRandom random = ThreadLocalRandom.current();
 
-		// Weight fillers by 1 / meter score so cheap loot is common and big items are rare teases
-		Map<String, Long> pool = DungeonLoot.pool(floor, winnerName);
+		// Weight fillers by rarity so cheap loot is common and big items are rare: 1 / meter score for dungeons,
+		// the chance per chest for Kuudra
+		Map<String, ? extends Number> pool = source.pool(winnerName);
 		List<String> names = new ArrayList<>(pool.keySet());
-		double[] weights = names.stream().mapToDouble(name -> 1.0 / Math.max(pool.get(name), 1)).toArray();
+		boolean kuudra = source.kind() == LootSource.Kind.KUUDRA;
+		double[] weights = names.stream()
+				.mapToDouble(name -> kuudra ? pool.get(name).doubleValue() : 1.0 / Math.max(pool.get(name).doubleValue(), 1))
+				.toArray();
 		double total = 0;
 		for (double weight : weights) {
 			total += weight;
@@ -191,7 +187,7 @@ public final class CaseOpening {
 
 		for (int i = 0; i < CARDS; i++) {
 			if (i == WINNER_INDEX || names.isEmpty()) {
-				cards.add(card(winnerName, DropChances.get(winnerName) != null ? DropChances.get(winnerName).meter() : null));
+				cards.add(card(winnerName, null));
 				continue;
 			}
 			double roll = random.nextDouble() * total;
@@ -199,7 +195,9 @@ public final class CaseOpening {
 			while (pick < names.size() - 1 && (roll -= weights[pick]) > 0) {
 				pick++;
 			}
-			cards.add(card(names.get(pick), pool.get(names.get(pick))));
+			String name = names.get(pick);
+			cards.add(card(name, kuudra ? DropTier.fromChance(pool.get(name).doubleValue())
+					: DropTier.fromMeterScore(pool.get(name).longValue())));
 		}
 
 		winnerStack = cards.get(WINNER_INDEX).stack();
@@ -209,23 +207,13 @@ public final class CaseOpening {
 		play(SoundEvents.VAULT_OPEN_SHUTTER, 0.8F, introMs > 0 ? 0.5F : 0F);
 	}
 
-	private Card card(String name, Long meter) {
-		boolean gold = isGold(name);
-		int color = gold ? GOLD : gradeColor(meter != null ? DropTier.fromMeterScore(meter) : tier);
+	/** @param cardTier the card's grade, or {@code null} for the winner (uses the drop's tier) */
+	private Card card(String name, DropTier cardTier) {
+		boolean gold = Grades.isGold(name);
+		int color = gold ? GOLD : Grades.color(cardTier != null ? cardTier : tier);
 		return new Card(DropChances.createStack(name), color, gold);
 	}
 
-	private static boolean isGold(String name) {
-		DropChances.DropInfo info = DropChances.get(name);
-		if (info == null) {
-			return false;
-		}
-		Double price = Prices.get(info.id());
-		if (price != null) {
-			return price >= GOLD_PRICE;
-		}
-		return info.meter() != null && info.meter() >= GOLD_METER;
-	}
 
 	private void draw(GuiGraphicsExtractor graphics) {
 		long now = Util.getMillis();
@@ -312,7 +300,7 @@ public final class CaseOpening {
 		// Emblem with the floor
 		chamfer(graphics, -17, -17, 17, 17, 4, a(alpha, 0x0B0A0C), a(alpha, 0x050405));
 		graphics.outline(-17, -13, 34, 26, a(alpha, THEME_PINK));
-		String emblem = floor != null ? floor : "?";
+		String emblem = source.emblem();
 		pose.pushMatrix();
 		pose.scale(2F, 2F);
 		graphics.centeredText(font, emblem, 0, -4, a(alpha, THEME_PINK));
@@ -358,8 +346,7 @@ public final class CaseOpening {
 
 		pose.popMatrix();
 
-		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
-		graphics.centeredText(font, title, (int) cx, (int) (cy - 84), a(alpha * 0.8F, THEME_PINK_PALE));
+		graphics.centeredText(font, source.title(), (int) cx, (int) (cy - 84), a(alpha * 0.8F, THEME_PINK_PALE));
 
 		if (!keyClicked && t >= 700) {
 			keyClicked = true;
@@ -436,8 +423,7 @@ public final class CaseOpening {
 		graphics.fill(0, top - 14, width, top + panelHeight + 2, 0xEE08070A);
 		graphics.fill(0, top - 15, width, top - 14, 0xFF000000 | THEME_PINK);
 		graphics.fill(0, top + panelHeight + 2, width, top + panelHeight + 3, 0xFF000000 | THEME_PINK);
-		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
-		graphics.centeredText(font, title, centerX, top - 11, 0xFF000000 | THEME_PINK_PALE);
+		graphics.centeredText(font, source.title(), centerX, top - 11, 0xFF000000 | THEME_PINK_PALE);
 		if (!landed && client.screen != null) {
 			graphics.centeredText(font, "Click to skip", centerX, top + panelHeight + 6, 0xFF8A5C74);
 		}
@@ -661,28 +647,12 @@ public final class CaseOpening {
 	}
 
 	private int gradeColor() {
-		return winnerGold ? GOLD : gradeColor(tier);
+		return winnerGold ? GOLD : Grades.color(tier);
 	}
 
-	private static int gradeColor(DropTier tier) {
-		return switch (tier) {
-			case RARE -> BLUE;
-			case VERY_RARE -> PURPLE;
-			case CRAZY_RARE -> PINK;
-			case RNGESUS -> RED;
-		};
-	}
 
 	private String gradeName() {
-		if (winnerGold) {
-			return "★ Rare Special Item";
-		}
-		return switch (tier) {
-			case RARE -> "Mil-Spec Grade";
-			case VERY_RARE -> "Restricted";
-			case CRAZY_RARE -> "Classified";
-			case RNGESUS -> "Covert";
-		};
+		return winnerGold ? Grades.GOLD_NAME : Grades.name(tier);
 	}
 
 	private static void play(SoundEvent sound, float pitch, float volume) {
