@@ -286,6 +286,23 @@ public final class CaseOpening {
 				graphics.fill(sx, sy, sx + 4, sy + 4, a(alpha, 0x8A919C));
 			}
 		}
+		// Key: slides in from the right until its tip disappears into the lock, then makes a quarter turn around
+		// its own length (the head flattens as it turns edge-on). Drawn before the lock plate so the plate hides
+		// the inserted part.
+		if (t < 1250) {
+			float slide = easeOutCubic(Mth.clamp((t - 250) / 450F, 0F, 1F));
+			float turn = easeOutCubic(Mth.clamp((t - 720) / 180F, 0F, 1F));
+			pose.pushMatrix();
+			pose.translate((1F - slide) * 120F, 4);
+			pose.scale(1F, Math.max(Mth.cos(turn * Mth.HALF_PI), 0.22F));
+			graphics.fill(-6, -1, 22, 2, a(alpha, 0xF4C542));
+			graphics.fill(-4, 2, -1, 5, a(alpha, 0xF4C542));
+			graphics.fill(2, 2, 4, 4, a(alpha, 0xF4C542));
+			graphics.fill(22, -6, 34, 6, a(alpha, 0xF4C542));
+			graphics.fill(26, -2, 30, 2, a(alpha, 0x23262B));
+			pose.popMatrix();
+		}
+
 		// Lock plate with keyhole
 		graphics.fill(-9, -4, 9, 12, a(alpha, 0xB08D3A));
 		graphics.outline(-9, -4, 18, 16, a(alpha, 0x5A4518));
@@ -299,21 +316,6 @@ public final class CaseOpening {
 		graphics.fill(-14, -h - 5, 14, -h, a(alpha, 0x2C3036));
 		pose.popMatrix();
 
-		// Key: slides in from the right, clicks into the lock, then turns
-		if (t < 1250) {
-			float slide = easeOutCubic(Mth.clamp((t - 250) / 450F, 0F, 1F));
-			float turn = easeOutBack(Mth.clamp((t - 720) / 180F, 0F, 1F));
-			pose.pushMatrix();
-			pose.translate(0, 4);
-			pose.rotate(turn * Mth.HALF_PI);
-			pose.translate(4 + (1F - slide) * 120F, 0);
-			graphics.fill(0, -1, 26, 2, a(alpha, 0xF4C542));
-			graphics.fill(4, 2, 7, 5, a(alpha, 0xF4C542));
-			graphics.fill(10, 2, 12, 4, a(alpha, 0xF4C542));
-			graphics.fill(26, -6, 38, 6, a(alpha, 0xF4C542));
-			graphics.fill(30, -2, 34, 2, a(alpha, 0x23262B));
-			pose.popMatrix();
-		}
 		pose.popMatrix();
 
 		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
