@@ -19,6 +19,7 @@ public final class Modules {
 							new Setting.Choice<>("MinTier", "Drops below this tier are only logged",
 									List.of(DropTier.values()), () -> cfg().minimumTier, v -> cfg().minimumTier = v, Modules::tierName),
 							new Setting.Bool("Sounds", "Tier sounds and case opening clicks", () -> cfg().sounds, v -> cfg().sounds = v),
+							new Setting.Bool("Shake", "Camera shake for very rare and up", () -> cfg().screenShake, v -> cfg().screenShake = v),
 							new Setting.Choice<>("Popup", "Totem-style item popup", List.of(Popup.values()),
 									() -> cfg().itemPopup, v -> cfg().itemPopup = v, p -> switch (p) {
 										case OFF -> "Off";

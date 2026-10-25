@@ -62,6 +62,7 @@ public final class KittyConfig {
 	public boolean dropAnimations = true;
 	public DropTier minimumTier = DropTier.RARE;
 	public boolean sounds = true;
+	public boolean screenShake = true;
 	public Popup itemPopup = Popup.RNGESUS;
 	public boolean showOdds = true;
 	public boolean showPrice = true;
