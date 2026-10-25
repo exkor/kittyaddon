@@ -36,11 +36,13 @@ public class ClickGui extends Screen {
 		int x = 10;
 		for (Module.Category category : Module.Category.values()) {
 			List<Module> modules = Modules.ALL.stream().filter(m -> m.category() == category).toList();
-			PanelState state = KittyConfig.get().panels.computeIfAbsent(category.name(), name -> new PanelState(0, 10));
+			PanelState state = KittyConfig.get().panels.computeIfAbsent(category.name(), name -> new PanelState(0, top()));
 			// First open: lay panels out left to right
 			if (state.x == 0) {
 				state.x = x;
 			}
+			// Keep headers clear of the watermark (older configs put them at y=10)
+			state.y = Math.max(state.y, top());
 			panels.add(new Panel(category, modules, state));
 			x += PANEL_WIDTH + GAP;
 		}
@@ -236,7 +238,7 @@ public class ClickGui extends Screen {
 	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
 		if (dragging != null) {
 			dragging.state.x = Mth.clamp((int) event.x() - dragOffsetX, 0, width - PANEL_WIDTH);
-			dragging.state.y = Mth.clamp((int) event.y() - dragOffsetY, 0, height - HEADER);
+			dragging.state.y = Mth.clamp((int) event.y() - dragOffsetY, top(), height - HEADER);
 			return true;
 		}
 		if (slider != null) {
@@ -259,6 +261,11 @@ public class ClickGui extends Screen {
 			panel.state.y += (int) (scrollY * 12);
 		}
 		return true;
+	}
+
+	/** Highest a panel header can sit: just under the watermark when it's shown. */
+	private static int top() {
+		return ClientHud.watermarkHeight() + 4;
 	}
 
 	private void bringToFront(Panel panel) {
