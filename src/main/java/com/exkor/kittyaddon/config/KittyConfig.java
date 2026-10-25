@@ -74,6 +74,8 @@ public final class KittyConfig {
 	public boolean caseOpening = true;
 	public boolean hideChestRewards = true;
 	public CasePick casePick = CasePick.PRICE;
+	/** Case, key and lid animation before the reel. */
+	public boolean caseIntro = true;
 	public float spinSeconds = 5.5F;
 
 	// HUD

@@ -45,8 +45,8 @@ public final class ChestReveal {
 	/** How long after a reveal a late "RARE REWARD!" line is treated as already shown. */
 	private static final long RECENT_MS = 60_000;
 
-	/** WAITING for contents, SPINNING the reel, CELEBRATING the drop animation on top of the cover, then DONE. */
-	private enum Phase { WAITING, SPINNING, CELEBRATING, DONE }
+	/** WAITING for contents, SPINNING the case opening (through its reveal), then DONE. */
+	private enum Phase { WAITING, SPINNING, DONE }
 
 	private static Screen screen;
 	private static String chestType;
@@ -81,11 +81,8 @@ public final class ChestReveal {
 				if (s != screen || phase == Phase.DONE) {
 					return true;
 				}
-				if (phase == Phase.CELEBRATING) {
-					// Second click: straight to the loot
-					DropAnimations.skip();
-					finish();
-				} else if (opening != null) {
+				// First click skips to the stop, second skips the reveal
+				if (opening != null) {
 					opening.skip();
 				}
 				return false;
@@ -140,13 +137,8 @@ public final class ChestReveal {
 				}
 			}
 			case SPINNING -> {
-				if (opening.hasLanded()) {
-					phase = Phase.CELEBRATING;
-				}
-			}
-			case CELEBRATING -> {
-				// Keep the chest covered while the drop animation plays, so it isn't drawn over the chest window
-				if (!DropAnimations.isPlaying()) {
+				// Keep the chest covered until the reveal is over, so it isn't drawn over the chest window
+				if (opening.isDone()) {
 					finish();
 				}
 			}

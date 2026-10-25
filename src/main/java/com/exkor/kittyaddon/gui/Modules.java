@@ -32,6 +32,7 @@ public final class Modules {
 			new Module("CaseOpening", Category.DUNGEONS, "CS:GO style reel for dungeon chest rewards",
 					() -> cfg().caseOpening, v -> cfg().caseOpening = v, List.of(
 							new Setting.Bool("HideRewards", "Cover reward chests until the reel lands", () -> cfg().hideChestRewards, v -> cfg().hideChestRewards = v),
+							new Setting.Bool("Intro", "Case, key and lid animation before the reel", () -> cfg().caseIntro, v -> cfg().caseIntro = v),
 							new Setting.Choice<>("PickBy", "Land on the most valuable item (Price) or the rarest by RNG meter (Rarity)",
 									List.of(CasePick.values()), () -> cfg().casePick, v -> cfg().casePick = v,
 									p -> p == CasePick.PRICE ? "Price" : "Rarity"),
