@@ -5,6 +5,7 @@ import java.util.Deque;
 
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.kitty.Kitty;
+import com.exkor.kittyaddon.render.Cosmetics;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -69,6 +70,7 @@ public final class DropAnimations {
 			}
 			current = current.restarted();
 			Kitty.react(current.tier(), current.icon(), current.itemName(), current.subtitle());
+			Cosmetics.pulse(current.tier());
 			Minecraft client = Minecraft.getInstance();
 			KittyConfig config = KittyConfig.get();
 			if (config.sounds) {

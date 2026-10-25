@@ -31,6 +31,10 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: n
   and yowls for drops and case openings
 - China hat (Render tab): a cone over your head in third person, solid or wireframe, any color (color picker) or
   rainbow, with opacity, size, height, smoothness and spin settings; optionally on other players (only you see it)
+- Character cosmetics (Render tab, only you see them): halo, cat ears, wings (feather / fairy), a particle trail,
+  an aura ring at your feet and a custom cape (solid, gradient, rainbow, kitty paws), each with its own color or
+  rainbow; the halo and aura flare on rare drops
+- World tab (client-side): sky and fog tint, fullbright, weather override (clear / rain / thunder) and a time changer
 - Click GUI (Right Shift) with draggable category panels, accent colors / rainbow, watermark and ArrayList HUD
 
 ## Building

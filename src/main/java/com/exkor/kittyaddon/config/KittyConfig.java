@@ -10,6 +10,8 @@ import java.util.Map;
 import com.exkor.kittyaddon.KittyAddon;
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.kitty.KittySprite;
+import com.exkor.kittyaddon.render.Cosmetics;
+import com.exkor.kittyaddon.render.Environment;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -142,6 +144,48 @@ public final class KittyConfig {
 	/** Also on other players. */
 	public boolean chinaHatOthers = false;
 
+	// Character cosmetics (only you see them)
+	public boolean halo = false;
+	public int haloColor = 0xFFE07A;
+	public boolean haloRainbow = false;
+	public float haloSize = 0.32F;
+	public boolean catEars = false;
+	public boolean catEarsMatchKitty = true;
+	public int catEarsColor = 0x26232B;
+	public boolean wings = false;
+	public Cosmetics.WingStyle wingStyle = Cosmetics.WingStyle.FEATHER;
+	public int wingsColor = 0xFFFFFF;
+	public boolean wingsRainbow = false;
+	public float wingSize = 1F;
+	public boolean trail = false;
+	public Cosmetics.TrailType trailType = Cosmetics.TrailType.HEARTS;
+	public int trailColor = 0xFF4FA3;
+	public boolean trailRainbow = false;
+	public boolean trailSprintOnly = false;
+	public boolean aura = false;
+	public int auraColor = 0xFF4FA3;
+	public boolean auraRainbow = false;
+	public float auraSize = 0.7F;
+	public boolean cape = false;
+	public Cosmetics.CapeStyle capeStyle = Cosmetics.CapeStyle.GRADIENT;
+	public int capeColor = 0xFF4FA3;
+	public int capeColor2 = 0x1E1B21;
+
+	// Environment (client-side)
+	public boolean environment = false;
+	public boolean skyTint = true;
+	public int skyColor = 0xFFB3D9;
+	public boolean skyRainbow = false;
+	public boolean fogTint = true;
+	public int fogColor = 0xFFC8E4;
+	public float tintStrength = 0.5F;
+	public boolean fullbright = false;
+	public boolean weatherOverride = false;
+	public Environment.Weather weather = Environment.Weather.CLEAR;
+	public boolean timeChanger = false;
+	/** Minecraft time of day: 0 sunrise, 6000 noon, 12000 sunset, 18000 midnight. */
+	public int timeOfDay = 12500;
+
 	// Fishing
 	/** Drop animation when you catch a rare sea creature. */
 	public boolean seaCreatureAlerts = true;
@@ -187,6 +231,18 @@ public final class KittyConfig {
 		}
 		if (instance.kittyCorner == null) {
 			instance.kittyCorner = KittySprite.Corner.BOTTOM_RIGHT;
+		}
+		if (instance.wingStyle == null) {
+			instance.wingStyle = Cosmetics.WingStyle.FEATHER;
+		}
+		if (instance.trailType == null) {
+			instance.trailType = Cosmetics.TrailType.HEARTS;
+		}
+		if (instance.capeStyle == null) {
+			instance.capeStyle = Cosmetics.CapeStyle.GRADIENT;
+		}
+		if (instance.weather == null) {
+			instance.weather = Environment.Weather.CLEAR;
 		}
 		if (instance.panels == null) {
 			instance.panels = new HashMap<>();

@@ -10,6 +10,8 @@ import com.exkor.kittyaddon.config.KittyConfig.CasePick;
 import com.exkor.kittyaddon.config.KittyConfig.Popup;
 import com.exkor.kittyaddon.gui.Module.Category;
 import com.exkor.kittyaddon.kitty.KittySprite;
+import com.exkor.kittyaddon.render.Cosmetics;
+import com.exkor.kittyaddon.render.Environment;
 
 /** Every module in the click GUI. */
 public final class Modules {
@@ -90,6 +92,65 @@ public final class Modules {
 									() -> cfg().chinaHatSegments, v -> cfg().chinaHatSegments = v, String::valueOf),
 							new Setting.Bool("Spin", "Slowly rotate", () -> cfg().chinaHatSpin, v -> cfg().chinaHatSpin = v),
 							new Setting.Bool("Others", "Also show it on other players", () -> cfg().chinaHatOthers, v -> cfg().chinaHatOthers = v))),
+
+			new Module("Halo", Category.RENDER, "A glowing ring over your head that flares on rare drops",
+					() -> cfg().halo, v -> cfg().halo = v, List.of(
+							new Setting.ColorPick("Color", "Halo color", () -> cfg().haloColor, v -> cfg().haloColor = v),
+							new Setting.Bool("Rainbow", "Rainbow around the ring", () -> cfg().haloRainbow, v -> cfg().haloRainbow = v),
+							new Setting.Number("Size", "Ring radius", 0.15, 0.6, 0.01, () -> cfg().haloSize, v -> cfg().haloSize = (float) v,
+									v -> String.format(Locale.ROOT, "%.2f", v)))),
+			new Module("CatEars", Category.RENDER, "Cat ears on your head that flick now and then",
+					() -> cfg().catEars, v -> cfg().catEars = v, List.of(
+							new Setting.Bool("MatchKitty", "Same color as your kitty's coat", () -> cfg().catEarsMatchKitty, v -> cfg().catEarsMatchKitty = v),
+							new Setting.ColorPick("Color", "Ear color (when not matching the kitty)", () -> cfg().catEarsColor, v -> cfg().catEarsColor = v))),
+			new Module("Wings", Category.RENDER, "Wings on your back, flapping faster in the air",
+					() -> cfg().wings, v -> cfg().wings = v, List.of(
+							new Setting.Choice<>("Style", "Feathered or see-through fairy wings", List.of(Cosmetics.WingStyle.values()),
+									() -> cfg().wingStyle, v -> cfg().wingStyle = v, w -> w == Cosmetics.WingStyle.FEATHER ? "Feather" : "Fairy"),
+							new Setting.ColorPick("Color", "Wing color", () -> cfg().wingsColor, v -> cfg().wingsColor = v),
+							new Setting.Bool("Rainbow", "Rainbow wings", () -> cfg().wingsRainbow, v -> cfg().wingsRainbow = v),
+							new Setting.Number("Size", "Wing size", 0.5, 1.6, 0.05, () -> cfg().wingSize, v -> cfg().wingSize = (float) v,
+									v -> String.format(Locale.ROOT, "%.2fx", v)))),
+			new Module("Trail", Category.RENDER, "Particles behind you as you move",
+					() -> cfg().trail, v -> cfg().trail = v, List.of(
+							new Setting.Choice<>("Type", "Particle", List.of(Cosmetics.TrailType.values()),
+									() -> cfg().trailType, v -> cfg().trailType = v, t -> t.name().charAt(0) + t.name().substring(1).toLowerCase(Locale.ROOT)),
+							new Setting.ColorPick("Color", "Color for the Dust trail", () -> cfg().trailColor, v -> cfg().trailColor = v),
+							new Setting.Bool("Rainbow", "Rainbow Dust trail", () -> cfg().trailRainbow, v -> cfg().trailRainbow = v),
+							new Setting.Bool("SprintOnly", "Only while sprinting", () -> cfg().trailSprintOnly, v -> cfg().trailSprintOnly = v))),
+			new Module("Aura", Category.RENDER, "A spinning ring at your feet that flares on rare drops",
+					() -> cfg().aura, v -> cfg().aura = v, List.of(
+							new Setting.ColorPick("Color", "Aura color", () -> cfg().auraColor, v -> cfg().auraColor = v),
+							new Setting.Bool("Rainbow", "Rainbow ring", () -> cfg().auraRainbow, v -> cfg().auraRainbow = v),
+							new Setting.Number("Size", "Ring radius", 0.3, 1.5, 0.05, () -> cfg().auraSize, v -> cfg().auraSize = (float) v,
+									v -> String.format(Locale.ROOT, "%.2f", v)))),
+			new Module("Cape", Category.RENDER, "A custom cape (replaces yours, only you see it)",
+					() -> cfg().cape, v -> cfg().cape = v, List.of(
+							new Setting.Choice<>("Style", "Solid, two-color gradient, rainbow or kitty paws", List.of(Cosmetics.CapeStyle.values()),
+									() -> cfg().capeStyle, v -> cfg().capeStyle = v, c -> c.name().charAt(0) + c.name().substring(1).toLowerCase(Locale.ROOT)),
+							new Setting.ColorPick("Color", "Main color", () -> cfg().capeColor, v -> cfg().capeColor = v),
+							new Setting.ColorPick("Color2", "Bottom color for Gradient", () -> cfg().capeColor2, v -> cfg().capeColor2 = v))),
+
+			new Module("SkyTint", Category.WORLD, "Tint the sky and fog (client-side)",
+					() -> cfg().environment, v -> cfg().environment = v, List.of(
+							new Setting.Bool("Sky", "Tint the sky", () -> cfg().skyTint, v -> cfg().skyTint = v),
+							new Setting.ColorPick("SkyColor", "Sky tint", () -> cfg().skyColor, v -> cfg().skyColor = v),
+							new Setting.Bool("SkyRainbow", "Slowly cycling rainbow sky", () -> cfg().skyRainbow, v -> cfg().skyRainbow = v),
+							new Setting.Bool("Fog", "Tint the fog", () -> cfg().fogTint, v -> cfg().fogTint = v),
+							new Setting.ColorPick("FogColor", "Fog tint", () -> cfg().fogColor, v -> cfg().fogColor = v),
+							new Setting.Number("Strength", "How strong the tint is", 0.05, 1, 0.05,
+									() -> cfg().tintStrength, v -> cfg().tintStrength = (float) v, v -> Math.round(v * 100) + "%"))),
+			new Module("Fullbright", Category.WORLD, "See in the dark",
+					() -> cfg().fullbright, v -> cfg().fullbright = v, List.of()),
+			new Module("Weather", Category.WORLD, "Show clear skies, rain or a thunderstorm (client-side)",
+					() -> cfg().weatherOverride, v -> cfg().weatherOverride = v, List.of(
+							new Setting.Choice<>("Weather", "What to show", List.of(Environment.Weather.values()),
+									() -> cfg().weather, v -> cfg().weather = v,
+									w -> w.name().charAt(0) + w.name().substring(1).toLowerCase(Locale.ROOT)))),
+			new Module("TimeChanger", Category.WORLD, "Lock the time of day you see (client-side)",
+					() -> cfg().timeChanger, v -> cfg().timeChanger = v, List.of(
+							new Setting.Number("Time", "Time of day", 0, 23500, 250,
+									() -> cfg().timeOfDay, v -> cfg().timeOfDay = (int) v, Environment::clockLabel))),
 
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),

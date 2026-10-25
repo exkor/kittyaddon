@@ -9,6 +9,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.kitty.Kitty;
+import com.exkor.kittyaddon.render.Cosmetics;
 import com.exkor.kittyaddon.kitty.KittySounds;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
@@ -606,6 +607,7 @@ public final class CaseOpening {
 		if (!landed && t >= stop) {
 			landed = true;
 			Kitty.react(winnerGold ? DropTier.RNGESUS : tier, winnerStack, winnerName, subtitle);
+			Cosmetics.pulse(winnerGold ? DropTier.RNGESUS : tier);
 			if (KittySounds.enabled()) {
 				KittySounds.play(KittySounds.Cue.LAND, 0);
 			} else {

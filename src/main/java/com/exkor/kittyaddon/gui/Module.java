@@ -15,6 +15,7 @@ public record Module(String name, Category category, String description, Boolean
 		SLAYER("Slayer"),
 		FISHING("Fishing"),
 		RENDER("Render"),
+		WORLD("World"),
 		HUD("HUD"),
 		CLIENT("Client");
 
