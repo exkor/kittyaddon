@@ -32,6 +32,17 @@ public final class DropAnimations {
 		queue.addLast(new DropAnimation(tier, itemName, itemColor, subtitle, priceId));
 	}
 
+	/** Whether an animation is playing or waiting to play. */
+	public static boolean isPlaying() {
+		return current != null && !current.isFinished() || !queue.isEmpty();
+	}
+
+	/** Stops the current animation and drops any queued ones. */
+	public static void skip() {
+		current = null;
+		queue.clear();
+	}
+
 	static void render(GuiGraphicsExtractor graphics) {
 		if (current == null || current.isFinished()) {
 			current = queue.pollFirst();

@@ -62,6 +62,16 @@ public class ClickGui extends Screen {
 	}
 
 	@Override
+	protected void init() {
+		// Runs on open and on every resize: pull panels that ended up off-screen (e.g. after shrinking the
+		// window) back into view so they can still be reached
+		for (Panel panel : panels) {
+			panel.state.x = Mth.clamp(panel.state.x, 0, Math.max(width - PANEL_WIDTH, 0));
+			panel.state.y = Mth.clamp(panel.state.y, top(), Math.max(height - HEADER, top()));
+		}
+	}
+
+	@Override
 	public boolean isPauseScreen() {
 		return false;
 	}

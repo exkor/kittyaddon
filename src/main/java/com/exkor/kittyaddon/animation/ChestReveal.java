@@ -42,7 +42,8 @@ public final class ChestReveal {
 	/** How long after a reveal a late "RARE REWARD!" line is treated as already shown. */
 	private static final long RECENT_MS = 60_000;
 
-	private enum Phase { WAITING, SPINNING, DONE }
+	/** WAITING for contents, SPINNING the reel, CELEBRATING the drop animation on top of the cover, then DONE. */
+	private enum Phase { WAITING, SPINNING, CELEBRATING, DONE }
 
 	private static Screen screen;
 	private static String chestType;
@@ -77,7 +78,11 @@ public final class ChestReveal {
 				if (s != screen || phase == Phase.DONE) {
 					return true;
 				}
-				if (opening != null) {
+				if (phase == Phase.CELEBRATING) {
+					// Second click: straight to the loot
+					DropAnimations.skip();
+					finish();
+				} else if (opening != null) {
 					opening.skip();
 				}
 				return false;
@@ -133,6 +138,12 @@ public final class ChestReveal {
 			}
 			case SPINNING -> {
 				if (opening.hasLanded()) {
+					phase = Phase.CELEBRATING;
+				}
+			}
+			case CELEBRATING -> {
+				// Keep the chest covered while the drop animation plays, so it isn't drawn over the chest window
+				if (!DropAnimations.isPlaying()) {
 					finish();
 				}
 			}
@@ -231,7 +242,8 @@ public final class ChestReveal {
 				return;
 			}
 		}
-		graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), (int) (alpha * 0xF4) << 24 | 0x0B0B0F);
+		// Fully opaque while covered: at even 95% bright items showed through
+		graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), (int) (alpha * 0xFF) << 24 | 0x0B0B0F);
 		if (phase == Phase.WAITING) {
 			String text = "Opening " + chestType + " Chest" + ".".repeat((int) (Util.getMillis() / 300 % 4));
 			graphics.centeredText(Minecraft.getInstance().font, text, graphics.guiWidth() / 2, graphics.guiHeight() / 2, 0xFFB0B0B8);
