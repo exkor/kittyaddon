@@ -29,6 +29,8 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: n
 - Kitty styles (Kitty module settings): a cat-shaped case (face, whiskers, collar bell lock, fish key, cat-eared
   reel cards), paw print trails with a yarn-spelled title for drop animations, and a sound pack of meows, purrs
   and yowls for drops and case openings
+- China hat (Render tab): a cone over your head in third person, solid or wireframe, any color (color picker) or
+  rainbow, with opacity, size, height, smoothness and spin settings; optionally on other players (only you see it)
 - Click GUI (Right Shift) with draggable category panels, accent colors / rainbow, watermark and ArrayList HUD
 
 ## Building

@@ -14,6 +14,7 @@ public record Module(String name, Category category, String description, Boolean
 		FARMING("Farming"),
 		SLAYER("Slayer"),
 		FISHING("Fishing"),
+		RENDER("Render"),
 		HUD("HUD"),
 		CLIENT("Client");
 

@@ -128,6 +128,20 @@ public final class KittyConfig {
 	/** Voidgloom, Inferno Demonlord and Riftstalker mechanic helpers. */
 	public boolean bossHelper = true;
 
+	// China hat
+	public boolean chinaHat = false;
+	public int chinaHatColor = 0xFF4FA3;
+	public boolean chinaHatRainbow = false;
+	public boolean chinaHatWireframe = false;
+	public float chinaHatOpacity = 0.45F;
+	/** Brim radius and tip height, in blocks. */
+	public float chinaHatSize = 0.6F;
+	public float chinaHatHeight = 0.3F;
+	public int chinaHatSegments = 32;
+	public boolean chinaHatSpin = true;
+	/** Also on other players. */
+	public boolean chinaHatOthers = false;
+
 	// Fishing
 	/** Drop animation when you catch a rare sea creature. */
 	public boolean seaCreatureAlerts = true;

@@ -74,6 +74,23 @@ public final class Modules {
 			new Module("TrophyFish", Category.FISHING, "Animation for Gold and Diamond trophy fish, collection and pity (/kittyaddon trophy)",
 					() -> cfg().trophyAlerts, v -> cfg().trophyAlerts = v, List.of()),
 
+			new Module("ChinaHat", Category.RENDER, "A cone hat floating over your head in third person (only you see it)",
+					() -> cfg().chinaHat, v -> cfg().chinaHat = v, List.of(
+							new Setting.Bool("Wireframe", "Outline only, brim and spokes", () -> cfg().chinaHatWireframe, v -> cfg().chinaHatWireframe = v),
+							new Setting.ColorPick("Color", "Hat color (click to open the picker)", () -> cfg().chinaHatColor, v -> cfg().chinaHatColor = v),
+							new Setting.Bool("Rainbow", "Rainbow running around the brim (speed: ClickGUI RainbowSpeed)",
+									() -> cfg().chinaHatRainbow, v -> cfg().chinaHatRainbow = v),
+							new Setting.Number("Opacity", "How see-through it is", 0.1, 1, 0.05,
+									() -> cfg().chinaHatOpacity, v -> cfg().chinaHatOpacity = (float) v, v -> Math.round(v * 100) + "%"),
+							new Setting.Number("Size", "Brim radius", 0.3, 1.2, 0.05,
+									() -> cfg().chinaHatSize, v -> cfg().chinaHatSize = (float) v, v -> String.format(Locale.ROOT, "%.2f", v)),
+							new Setting.Number("Height", "Tip height", 0.05, 0.8, 0.05,
+									() -> cfg().chinaHatHeight, v -> cfg().chinaHatHeight = (float) v, v -> String.format(Locale.ROOT, "%.2f", v)),
+							new Setting.Choice<>("Segments", "Smoothness (fewer = low-poly)", List.of(6, 8, 12, 16, 24, 32, 48, 64),
+									() -> cfg().chinaHatSegments, v -> cfg().chinaHatSegments = v, String::valueOf),
+							new Setting.Bool("Spin", "Slowly rotate", () -> cfg().chinaHatSpin, v -> cfg().chinaHatSpin = v),
+							new Setting.Bool("Others", "Also show it on other players", () -> cfg().chinaHatOthers, v -> cfg().chinaHatOthers = v))),
+
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),
 			new Module("Kitty", Category.HUD, "Your pixel cat. Click it with chat open to pet it, drag to move it. Wardrobe: /kittyaddon kitty",

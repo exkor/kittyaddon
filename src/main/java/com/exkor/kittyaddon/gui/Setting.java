@@ -5,6 +5,8 @@ import java.util.function.Consumer;
 import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
 import java.util.function.Function;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 /** A module setting shown when the module is expanded in the click GUI. */
@@ -31,6 +33,10 @@ public sealed interface Setting {
 		public String valueLabel() {
 			return label.apply(getter.get());
 		}
+	}
+
+	/** An RGB color, picked with a hue bar and a saturation / brightness square that opens under it. */
+	record ColorPick(String name, String description, IntSupplier getter, IntConsumer setter) implements Setting {
 	}
 
 	/** A number dragged on a slider, snapped to {@code step}. */

@@ -10,6 +10,7 @@ import com.exkor.kittyaddon.hud.BossHelperHud;
 import com.exkor.kittyaddon.hud.InfoHud;
 import com.exkor.kittyaddon.kitty.Kitty;
 import com.exkor.kittyaddon.kitty.PawCursor;
+import com.exkor.kittyaddon.render.ChinaHat;
 import com.exkor.kittyaddon.hud.OverdueHud;
 import com.exkor.kittyaddon.hud.SlayerHud;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -105,6 +106,7 @@ public class KittyAddon implements ClientModInitializer {
 		TrophyFish.register();
 		Kitty.register();
 		PawCursor.register();
+		ChinaHat.register();
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Kitty.flush());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> Kitty.flush());
 
