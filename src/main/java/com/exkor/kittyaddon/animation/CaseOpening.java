@@ -40,8 +40,13 @@ import org.joml.Matrix3x2fStack;
  * </ol>
  */
 public final class CaseOpening {
-	private static final int CARDS = 50;
-	private static final int WINNER_INDEX = 42;
+	/** Cards to the left of the marker when the spin starts, so a full-width reel is filled from the start. */
+	private static final int LEAD = 24;
+	/** Cards the reel travels past before stopping. */
+	private static final int TRAVEL = 42;
+	private static final int WINNER_INDEX = LEAD + TRAVEL;
+	/** Plus enough after the winner to fill the right side when it stops. */
+	private static final int CARDS = WINNER_INDEX + LEAD + 1;
 	private static final int CARD_WIDTH = 50;
 	private static final int CARD_HEIGHT = 58;
 	private static final int STRIDE = CARD_WIDTH + 4;
@@ -250,9 +255,13 @@ public final class CaseOpening {
 
 	// ---- Intro: case, key, lid ----------------------------------------------------------------------------
 
+	/**
+	 * A CS:GO style weapon case: chamfered slate body with an orange stripe, corner bumpers, side latches, a
+	 * floor emblem and a lock on the right where the key goes in.
+	 */
 	private void drawIntro(GuiGraphicsExtractor graphics, int width, int height, long t) {
 		float cx = width / 2F;
-		float cy = height * 0.58F;
+		float cy = height * 0.5F;
 		float appear = easeOutBack(Math.min(t / 350F, 1F));
 		float leave = t > introMs - 300 ? 1F - (t - (introMs - 300)) / 300F : 1F;
 		Matrix3x2fStack pose = graphics.pose();
@@ -262,30 +271,54 @@ public final class CaseOpening {
 		pose.translate(cx, cy);
 		pose.scale(appear * (0.9F + 0.1F * leave), appear * (0.9F + 0.1F * leave));
 
-		int w = 70;
-		int h = 36;
+		int w = 84;
+		int h = 46;
+		int lidH = 16;
+		int lockX = 58;
+		int lockY = 15;
 		int alpha = (int) (255 * Mth.clamp(leave, 0F, 1F));
 
-		// Dark surface and the case's shadow
-		graphics.fillGradient(-120, h, 120, h + 26, a(alpha * 0.8F, 0x1A1C20), a(0, 0x1A1C20));
-		graphics.fill(-w + 6, h, w - 6, h + 5, a(alpha * 0.6F, 0x000000));
+		// Floor shadow
+		graphics.fillGradient(-w - 30, h, w + 30, h + 24, a(alpha * 0.7F, 0x000000), a(0, 0x000000));
 
-		// Lid: lifts and the light from inside spills out
+		// Light from inside once the lid lifts
 		float lid = t < 850 ? 0F : easeOutCubic(Math.min((t - 850) / 450F, 1F));
 		if (lid > 0) {
-			graphics.fillGradient(-w + 4, -h + 14 - (int) (lid * 22), w - 4, -h + 16, a(alpha * 0.9F * lid, 0xFFF2C0), a(0, 0xFFF2C0));
+			graphics.fillGradient(-w + 6, -h + lidH - (int) (lid * 26), w - 6, -h + lidH + 2,
+					a(alpha * 0.9F * lid, 0xFFF2C0), a(0, 0xFFF2C0));
 		}
+
 		// Body
-		graphics.fillGradient(-w, -h + 14, w, h, a(alpha, 0x4C525B), a(alpha, 0x23262B));
-		graphics.outline(-w, -h + 14, w * 2, h * 2 - 14, a(alpha, 0x101215));
-		for (int i = 0; i < 3; i++) {
-			graphics.fill(-w + 6, -h + 26 + i * 12, w - 6, -h + 27 + i * 12, a(alpha * 0.5F, 0x6A717C));
-		}
-		for (int sx : new int[] {-w + 4, w - 8}) {
-			for (int sy : new int[] {-h + 18, h - 8}) {
-				graphics.fill(sx, sy, sx + 4, sy + 4, a(alpha, 0x8A919C));
+		chamfer(graphics, -w, -h + lidH, w, h, 6, a(alpha, 0x2E3542), a(alpha, 0x181C24));
+		graphics.fill(-w + 3, -h + lidH + 2, w - 3, -h + lidH + 3, a(alpha * 0.5F, 0x56617A));
+		// Orange stripe
+		graphics.fill(-w, 0, w, 7, a(alpha, 0xE8892B));
+		graphics.fill(-w, 7, w, 8, a(alpha, 0x8A4A12));
+		// Corner bumpers
+		for (int bx : new int[] {-w, w - 9}) {
+			for (int by : new int[] {-h + lidH, h - 9}) {
+				graphics.fill(bx, by, bx + 9, by + 9, a(alpha, 0x101318));
 			}
 		}
+		// Side latches
+		for (int lx : new int[] {-w - 3, w - 3}) {
+			graphics.fill(lx, -4, lx + 6, 12, a(alpha, 0x9AA3AE));
+			graphics.fill(lx + 2, -1, lx + 4, 9, a(alpha, 0x4A525E));
+		}
+		// Emblem with the floor
+		chamfer(graphics, -17, -17, 17, 17, 4, a(alpha, 0x12151B), a(alpha, 0x0B0D11));
+		graphics.outline(-17, -13, 34, 26, a(alpha, 0xE8892B));
+		String emblem = floor != null ? floor : "?";
+		pose.pushMatrix();
+		pose.scale(2F, 2F);
+		graphics.centeredText(font, emblem, 0, -4, a(alpha, 0xE8892B));
+		pose.popMatrix();
+		pose.pushMatrix();
+		pose.translate(-w + 14, -h + lidH + 8);
+		pose.scale(0.75F, 0.75F);
+		graphics.text(font, "KITTY CASE", 0, 0, a(alpha * 0.7F, 0xAAB3C2), false);
+		pose.popMatrix();
+
 		// Key: slides in from the right until its tip disappears into the lock, then makes a quarter turn around
 		// its own length (the head flattens as it turns edge-on). Drawn before the lock plate so the plate hides
 		// the inserted part.
@@ -293,7 +326,7 @@ public final class CaseOpening {
 			float slide = easeOutCubic(Mth.clamp((t - 250) / 450F, 0F, 1F));
 			float turn = easeOutCubic(Mth.clamp((t - 720) / 180F, 0F, 1F));
 			pose.pushMatrix();
-			pose.translate((1F - slide) * 120F, 4);
+			pose.translate(lockX + (1F - slide) * 120F, lockY);
 			pose.scale(1F, Math.max(Mth.cos(turn * Mth.HALF_PI), 0.22F));
 			graphics.fill(-6, -1, 22, 2, a(alpha, 0xF4C542));
 			graphics.fill(-4, 2, -1, 5, a(alpha, 0xF4C542));
@@ -304,22 +337,24 @@ public final class CaseOpening {
 		}
 
 		// Lock plate with keyhole
-		graphics.fill(-9, -4, 9, 12, a(alpha, 0xB08D3A));
-		graphics.outline(-9, -4, 18, 16, a(alpha, 0x5A4518));
-		graphics.fill(-1, 0, 1, 7, a(alpha, 0x000000));
+		graphics.fill(lockX - 8, lockY - 8, lockX + 8, lockY + 8, a(alpha, 0xB8BEC8));
+		graphics.outline(lockX - 8, lockY - 8, 16, 16, a(alpha, 0x5A616E));
+		graphics.fill(lockX - 1, lockY - 4, lockX + 1, lockY + 4, a(alpha, 0x000000));
 
-		// Lid lifting off the top
+		// Lid lifting off the top, with the carry handle
 		pose.pushMatrix();
-		pose.translate(0, -lid * 22);
-		graphics.fillGradient(-w, -h, w, -h + 14, a(alpha, 0x5A616B), a(alpha, 0x3A3F46));
-		graphics.outline(-w, -h, w * 2, 14, a(alpha, 0x101215));
-		graphics.fill(-14, -h - 5, 14, -h, a(alpha, 0x2C3036));
+		pose.translate(0, -lid * 26);
+		chamfer(graphics, -w, -h, w, -h + lidH, 6, a(alpha, 0x3A4352), a(alpha, 0x262C37));
+		graphics.fill(-w + 6, -h + lidH - 1, w - 6, -h + lidH, a(alpha, 0x0E1116));
+		graphics.fill(-22, -h - 7, 22, -h - 3, a(alpha, 0x14171D));
+		graphics.fill(-22, -h - 3, -18, -h, a(alpha, 0x14171D));
+		graphics.fill(18, -h - 3, 22, -h, a(alpha, 0x14171D));
 		pose.popMatrix();
 
 		pose.popMatrix();
 
 		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
-		graphics.centeredText(font, title, (int) cx, (int) (cy - 70), a(alpha * 0.8F, 0xB0B0B8));
+		graphics.centeredText(font, title, (int) cx, (int) (cy - 84), a(alpha * 0.8F, 0xB0B0B8));
 
 		if (!keyClicked && t >= 700) {
 			keyClicked = true;
@@ -333,20 +368,30 @@ public final class CaseOpening {
 		}
 	}
 
+	/** A rectangle with stepped (chamfered) corners, top color fading to bottom color. */
+	private static void chamfer(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int c, int top, int bottom) {
+		for (int i = 0; i < c; i++) {
+			graphics.fill(x0 + c - i, y0 + i, x1 - c + i, y0 + i + 1, top);
+			graphics.fill(x0 + c - i, y1 - i - 1, x1 - c + i, y1 - i, bottom);
+		}
+		graphics.fillGradient(x0, y0 + c, x1, y1 - c, top, bottom);
+	}
+
 	// ---- Spin --------------------------------------------------------------------------------------------
 
 	private void drawReel(GuiGraphicsExtractor graphics, int width, int height, long t, long stop, float fade) {
 		Minecraft client = Minecraft.getInstance();
 		Font font = client.font;
-		int panelWidth = Math.min(width - 20, STRIDE * 7);
+		int panelWidth = width;
 		int panelHeight = CARD_HEIGHT + 12;
 		int centerX = width / 2;
-		int centerY = (int) (height * 0.58F);
-		int left = centerX - panelWidth / 2;
+		int centerY = height / 2;
+		int left = 0;
 		int top = centerY - panelHeight / 2;
 
-		// Reel position: offset of the winner card's center from the marker, easing to 0
-		float winnerTravel = WINNER_INDEX * STRIDE;
+		// Reel position: offset of the winner card's center from the marker, easing to 0. At the start card LEAD
+		// sits under the marker with cards filling both sides of the screen.
+		float winnerTravel = TRAVEL * STRIDE;
 		float offset;
 		long spinT = t - introMs;
 		if (spinT < 0) {
@@ -360,7 +405,8 @@ public final class CaseOpening {
 		}
 		float speed = Float.isNaN(lastOffset) ? 0F : Math.abs(lastOffset - offset);
 		lastOffset = offset;
-		float firstCardCenter = centerX - winnerTravel + offset;
+		// x of card i's center = marker + (i - WINNER_INDEX) * STRIDE + offset
+		float firstCardCenter = centerX - WINNER_INDEX * STRIDE + offset;
 
 		if (spinT >= 0 && spinT < 50 && KittyConfig.get().screenShake) {
 			ScreenShake.trigger(0.35F, spinMs / 2);
@@ -382,8 +428,9 @@ public final class CaseOpening {
 		pose.scale(1F, easeOutCubic(open) * fade);
 		pose.translate(-centerX, -centerY);
 
-		graphics.fill(left - 2, top - 14, left + panelWidth + 2, top + panelHeight + 2, 0xE8101014);
-		graphics.outline(left - 2, top - 14, panelWidth + 4, panelHeight + 16, 0xFF3A3A44);
+		graphics.fill(0, top - 14, width, top + panelHeight + 2, 0xE8101014);
+		graphics.fill(0, top - 15, width, top - 14, 0xFF3A3A44);
+		graphics.fill(0, top + panelHeight + 2, width, top + panelHeight + 3, 0xFF3A3A44);
 		String title = floor != null ? "CATACOMBS " + floor + " CHEST" : "DUNGEON CHEST";
 		graphics.centeredText(font, title, centerX, top - 11, 0xFFB0B0B8);
 		if (!landed && client.screen != null) {
@@ -410,11 +457,12 @@ public final class CaseOpening {
 		}
 		graphics.disableScissor();
 
-		// Edge falloff, standing in for depth of field
-		for (int i = 0; i < 34; i++) {
-			int alpha = (int) (0xE0 * Math.pow(1F - i / 34F, 1.6));
-			graphics.fill(left + i, top, left + i + 1, top + panelHeight, alpha << 24 | 0x101014);
-			graphics.fill(left + panelWidth - i - 1, top, left + panelWidth - i, top + panelHeight, alpha << 24 | 0x101014);
+		// Edge falloff toward the screen sides, standing in for depth of field
+		int falloff = width / 5;
+		for (int i = 0; i < falloff; i += 2) {
+			int alpha = (int) (0xE0 * Math.pow(1F - i / (float) falloff, 1.8));
+			graphics.fill(left + i, top, left + i + 2, top + panelHeight, alpha << 24 | 0x101014);
+			graphics.fill(left + panelWidth - i - 2, top, left + panelWidth - i, top + panelHeight, alpha << 24 | 0x101014);
 		}
 
 		// Center marker
@@ -504,7 +552,7 @@ public final class CaseOpening {
 		int color = gradeColor();
 		float cx = width / 2F;
 		float restY = height * 0.36F;
-		float startY = height * 0.58F;
+		float startY = height * 0.5F;
 		float zoomMs = winnerGold ? 1000F : 700F;
 		float p = Math.min(rt / zoomMs, 1F);
 		float fly = easeOutBack(p);
@@ -534,7 +582,8 @@ public final class CaseOpening {
 		drawSparks(graphics, dt, fade);
 
 		// The item: flies up out of its card and grows, then turns slowly like a turntable
-		float scale = Mth.lerp(fly, 2F, winnerGold ? 8F : 6.5F) * (0.85F + 0.15F * fade);
+		// Shrinks away with the fade-out: item icons can't be faded, so they'd otherwise pop off at full size
+		float scale = Mth.lerp(fly, 2F, winnerGold ? 8F : 6.5F) * easeOutCubic(fade);
 		float turn = Mth.cos(rt / 900F * Mth.PI);
 		pose.pushMatrix();
 		pose.translate(cx, itemY);
