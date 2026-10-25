@@ -319,27 +319,28 @@ public final class CaseOpening {
 		graphics.text(font, "KITTY CASE", 0, 0, a(alpha * 0.7F, 0xAAB3C2), false);
 		pose.popMatrix();
 
-		// Key: slides in from the right until its tip disappears into the lock, then makes a quarter turn around
-		// its own length (the head flattens as it turns edge-on). Drawn before the lock plate so the plate hides
-		// the inserted part.
+		// Lock plate
+		graphics.fill(lockX - 8, lockY - 8, lockX + 8, lockY + 8, a(alpha, 0xB8BEC8));
+		graphics.outline(lockX - 8, lockY - 8, 16, 16, a(alpha, 0x5A616E));
+
+		// Key: slides in over the plate until its tip reaches the keyhole, then makes a quarter turn around its own
+		// length (the head flattens as it turns edge-on)
 		if (t < 1250) {
 			float slide = easeOutCubic(Mth.clamp((t - 250) / 450F, 0F, 1F));
 			float turn = easeOutCubic(Mth.clamp((t - 720) / 180F, 0F, 1F));
 			pose.pushMatrix();
 			pose.translate(lockX + (1F - slide) * 120F, lockY);
 			pose.scale(1F, Math.max(Mth.cos(turn * Mth.HALF_PI), 0.22F));
-			graphics.fill(-6, -1, 22, 2, a(alpha, 0xF4C542));
-			graphics.fill(-4, 2, -1, 5, a(alpha, 0xF4C542));
-			graphics.fill(2, 2, 4, 4, a(alpha, 0xF4C542));
+			graphics.fill(0, -1, 22, 2, a(alpha, 0xF4C542));
+			graphics.fill(16, 2, 18, 4, a(alpha, 0xF4C542));
 			graphics.fill(22, -6, 34, 6, a(alpha, 0xF4C542));
 			graphics.fill(26, -2, 30, 2, a(alpha, 0x23262B));
 			pose.popMatrix();
 		}
 
-		// Lock plate with keyhole
-		graphics.fill(lockX - 8, lockY - 8, lockX + 8, lockY + 8, a(alpha, 0xB8BEC8));
-		graphics.outline(lockX - 8, lockY - 8, 16, 16, a(alpha, 0x5A616E));
-		graphics.fill(lockX - 1, lockY - 4, lockX + 1, lockY + 4, a(alpha, 0x000000));
+		// Keyhole on top, so the key's tip disappears into it
+		graphics.fill(lockX - 2, lockY - 4, lockX + 2, lockY + 4, a(alpha, 0x000000));
+		graphics.fill(lockX - 3, lockY - 2, lockX + 3, lockY + 2, a(alpha, 0x000000));
 
 		// Lid lifting off the top, with the carry handle
 		pose.pushMatrix();
