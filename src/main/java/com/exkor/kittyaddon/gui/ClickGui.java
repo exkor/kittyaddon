@@ -101,11 +101,24 @@ public class ClickGui extends Screen {
 		int x = panel.state.x;
 		int y = panel.state.y;
 
+		boolean kitty = Theme.kitty();
+		if (kitty) {
+			// Cat ears poking up over the header
+			for (int ear : new int[] {x + 5, x + PANEL_WIDTH - 15}) {
+				for (int row = 0; row < 5; row++) {
+					int half = row + 1;
+					graphics.fill(ear + 5 - half, y - 5 + row, ear + 5 + half, y - 4 + row, 0xFF000000 | Theme.accent(y / 4));
+					if (row >= 2) {
+						graphics.fill(ear + 5 - half + 2, y - 5 + row, ear + 5 + half - 2, y - 4 + row, 0xFFFFD6EA);
+					}
+				}
+			}
+		}
 		// Header: solid accent, title left, module count right
 		graphics.fill(x, y, x + PANEL_WIDTH, y + HEADER, 0xFF000000 | Theme.accent(y / 4));
-		graphics.text(font, panel.category.title, x + 4, y + 4, Theme.TEXT, true);
+		graphics.text(font, panel.category.title, x + 4, y + 4, kitty ? 0xFF3A2048 : Theme.TEXT, !kitty);
 		String toggle = panel.state.collapsed ? "+" : "-";
-		graphics.text(font, toggle, x + PANEL_WIDTH - 4 - font.width(toggle), y + 4, Theme.TEXT, true);
+		graphics.text(font, toggle, x + PANEL_WIDTH - 4 - font.width(toggle), y + 4, kitty ? 0xFF3A2048 : Theme.TEXT, !kitty);
 		y += HEADER;
 		if (panel.state.collapsed) {
 			return;
@@ -113,9 +126,17 @@ public class ClickGui extends Screen {
 
 		for (Module module : panel.modules) {
 			boolean hovered = inside(mouseX, mouseY, x, y, PANEL_WIDTH, ROW);
-			graphics.fill(x, y, x + PANEL_WIDTH, y + ROW, Theme.PANEL_BG);
+			graphics.fill(x, y, x + PANEL_WIDTH, y + ROW, kitty ? 0xE02A1E30 : Theme.PANEL_BG);
 			if (module.isEnabled()) {
-				graphics.fill(x + 1, y, x + PANEL_WIDTH - 1, y + ROW - 1, Theme.argb(0xC8, Theme.accent(y / 4)));
+				if (kitty) {
+					// A soft pastel wash and a paw print instead of a solid bar
+					graphics.fill(x + 1, y, x + PANEL_WIDTH - 1, y + ROW - 1, Theme.argb(0x38, Theme.accent(y / 4)));
+					if (module.settings().isEmpty()) {
+						drawPaw(graphics, x + PANEL_WIDTH - 10, y + 3, 0xFF000000 | Theme.accent(y / 4));
+					}
+				} else {
+					graphics.fill(x + 1, y, x + PANEL_WIDTH - 1, y + ROW - 1, Theme.argb(0xC8, Theme.accent(y / 4)));
+				}
 			}
 			if (hovered) {
 				graphics.fill(x, y, x + PANEL_WIDTH, y + ROW, Theme.HOVER);
@@ -141,7 +162,7 @@ public class ClickGui extends Screen {
 
 	private void drawSetting(GuiGraphicsExtractor graphics, Setting setting, int x, int y, int mouseX, int mouseY) {
 		int accent = Theme.accent(y / 4);
-		graphics.fill(x, y, x + PANEL_WIDTH, y + ROW, Theme.SETTING_BG);
+		graphics.fill(x, y, x + PANEL_WIDTH, y + ROW, Theme.kitty() ? 0xE0221828 : Theme.SETTING_BG);
 		graphics.fill(x + 2, y, x + 3, y + ROW, Theme.argb(0xA0, accent));
 		if (inside(mouseX, mouseY, x, y, PANEL_WIDTH, ROW)) {
 			graphics.fill(x, y, x + PANEL_WIDTH, y + ROW, Theme.HOVER);
@@ -154,9 +175,17 @@ public class ClickGui extends Screen {
 			case Setting.Bool bool -> {
 				graphics.text(font, bool.name(), textX, y + 3, Theme.TEXT, true);
 				int box = right - 8;
-				graphics.outline(box, y + 3, 8, 8, 0xFF606068);
-				if (bool.getter().get()) {
-					graphics.fill(box + 2, y + 5, box + 6, y + 9, 0xFF000000 | accent);
+				if (Theme.kitty()) {
+					if (bool.getter().get()) {
+						drawPaw(graphics, box + 1, y + 3, 0xFF000000 | accent);
+					} else {
+						graphics.outline(box, y + 3, 8, 8, 0xFF6A5070);
+					}
+				} else {
+					graphics.outline(box, y + 3, 8, 8, 0xFF606068);
+					if (bool.getter().get()) {
+						graphics.fill(box + 2, y + 5, box + 6, y + 9, 0xFF000000 | accent);
+					}
 				}
 			}
 			case Setting.Choice<?> choice -> {
@@ -271,6 +300,16 @@ public class ClickGui extends Screen {
 			panel.state.y += (int) (scrollY * 12);
 		}
 		return true;
+	}
+
+	/** A 7x7 paw print: four toe beans and a pad. */
+	private static void drawPaw(GuiGraphicsExtractor graphics, int x, int y, int color) {
+		graphics.fill(x, y + 1, x + 1, y + 3, color);
+		graphics.fill(x + 2, y, x + 3, y + 2, color);
+		graphics.fill(x + 4, y, x + 5, y + 2, color);
+		graphics.fill(x + 6, y + 1, x + 7, y + 3, color);
+		graphics.fill(x + 1, y + 4, x + 6, y + 7, color);
+		graphics.fill(x + 2, y + 3, x + 5, y + 4, color);
 	}
 
 	/** Highest a panel header can sit: just under the watermark when it's shown. */

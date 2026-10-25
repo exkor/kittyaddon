@@ -19,6 +19,7 @@ import com.exkor.kittyaddon.KittyAddon;
 import com.exkor.kittyaddon.animation.DropAnimations;
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.kitty.Kitty;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
@@ -94,6 +95,7 @@ public final class TrophyFish {
 		int sinceDiamond = data.sinceDiamond.getOrDefault(name, 0) + 1;
 		if (!simulated && !Minecraft.getInstance().hasSingleplayerServer()) {
 			record(name, tier);
+			Kitty.onTrophyFish(tier);
 		}
 		if (tier.equals("GOLD") || tier.equals("DIAMOND")) {
 			alert(name, tier, tier.equals("GOLD") ? sinceGold : sinceDiamond);

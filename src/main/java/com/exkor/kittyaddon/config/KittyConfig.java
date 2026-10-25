@@ -9,6 +9,7 @@ import java.util.Map;
 
 import com.exkor.kittyaddon.KittyAddon;
 import com.exkor.kittyaddon.animation.DropTier;
+import com.exkor.kittyaddon.kitty.KittySprite;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -89,9 +90,18 @@ public final class KittyConfig {
 
 	// Kitty
 	public boolean kitty = true;
-	public com.exkor.kittyaddon.hud.Kitty.Coat kittyCoat = com.exkor.kittyaddon.hud.Kitty.Coat.BLACK;
-	public com.exkor.kittyaddon.hud.Kitty.Corner kittyCorner = com.exkor.kittyaddon.hud.Kitty.Corner.BOTTOM_RIGHT;
+	public KittySprite.Coat kittyCoat = KittySprite.Coat.BLACK;
+	public KittySprite.Accessory kittyAccessory = KittySprite.Accessory.NONE;
+	public KittySprite.Corner kittyCorner = KittySprite.Corner.BOTTOM_RIGHT;
 	public int kittyScale = 2;
+	/** Dragged position (left edge and feet) as fractions of the screen, or -1 to sit in the corner. */
+	public float kittyX = -1;
+	public float kittyY = -1;
+	public boolean kittyShowName = true;
+	/** Paw print cursor in the mod's screens. */
+	public boolean pawCursor = true;
+	/** Pastel cat-eared look for the click GUI. */
+	public boolean kittyTheme = false;
 
 	// Client
 	public Accent accent = Accent.RED;
@@ -150,10 +160,13 @@ public final class KittyConfig {
 			instance.accent = Accent.RED;
 		}
 		if (instance.kittyCoat == null) {
-			instance.kittyCoat = com.exkor.kittyaddon.hud.Kitty.Coat.BLACK;
+			instance.kittyCoat = KittySprite.Coat.BLACK;
+		}
+		if (instance.kittyAccessory == null) {
+			instance.kittyAccessory = KittySprite.Accessory.NONE;
 		}
 		if (instance.kittyCorner == null) {
-			instance.kittyCorner = com.exkor.kittyaddon.hud.Kitty.Corner.BOTTOM_RIGHT;
+			instance.kittyCorner = KittySprite.Corner.BOTTOM_RIGHT;
 		}
 		if (instance.panels == null) {
 			instance.panels = new HashMap<>();

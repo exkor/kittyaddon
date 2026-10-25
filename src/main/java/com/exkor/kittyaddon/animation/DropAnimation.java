@@ -70,6 +70,10 @@ final class DropAnimation {
 		return tier;
 	}
 
+	String subtitle() {
+		return subtitle;
+	}
+
 	ItemStack icon() {
 		return icon;
 	}

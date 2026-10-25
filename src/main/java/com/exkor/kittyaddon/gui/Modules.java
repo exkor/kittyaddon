@@ -9,7 +9,7 @@ import com.exkor.kittyaddon.config.KittyConfig.Accent;
 import com.exkor.kittyaddon.config.KittyConfig.CasePick;
 import com.exkor.kittyaddon.config.KittyConfig.Popup;
 import com.exkor.kittyaddon.gui.Module.Category;
-import com.exkor.kittyaddon.hud.Kitty;
+import com.exkor.kittyaddon.kitty.KittySprite;
 
 /** Every module in the click GUI. */
 public final class Modules {
@@ -76,15 +76,17 @@ public final class Modules {
 
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),
-			new Module("Kitty", Category.HUD, "A pixel cat that reacts to your drops. Pet it by clicking it with chat open",
+			new Module("Kitty", Category.HUD, "Your pixel cat. Click it with chat open to pet it, drag to move it. Wardrobe: /kittyaddon kitty",
 					() -> cfg().kitty, v -> cfg().kitty = v, List.of(
-							new Setting.Choice<>("Coat", "Fur color", List.of(Kitty.Coat.values()),
-									() -> cfg().kittyCoat, v -> cfg().kittyCoat = v, c -> c.label),
-							new Setting.Choice<>("Corner", "Where it sits", List.of(Kitty.Corner.values()),
-									() -> cfg().kittyCorner, v -> cfg().kittyCorner = v,
-									c -> c == Kitty.Corner.BOTTOM_RIGHT ? "Right" : "Left"),
+							new Setting.Choice<>("Corner", "Corner it sits in (resets a dragged position)", List.of(KittySprite.Corner.values()),
+									() -> cfg().kittyCorner, v -> {
+										cfg().kittyCorner = v;
+										cfg().kittyX = -1;
+										cfg().kittyY = -1;
+									}, c -> c == KittySprite.Corner.BOTTOM_RIGHT ? "Right" : "Left"),
 							new Setting.Choice<>("Size", "Pixel size", List.of(1, 2, 3, 4),
-									() -> cfg().kittyScale, v -> cfg().kittyScale = v, v -> v + "x"))),
+									() -> cfg().kittyScale, v -> cfg().kittyScale = v, v -> v + "x"),
+							new Setting.Bool("Name", "Show its name above it", () -> cfg().kittyShowName, v -> cfg().kittyShowName = v))),
 			new Module("InfoHUD", Category.HUD, "SkyBlock area and last drop", () -> cfg().infoHud, v -> cfg().infoHud = v, List.of()),
 
 			new Module("ClickGUI", Category.CLIENT, "This menu. Open with Right Shift or /kittyaddon",
@@ -92,7 +94,9 @@ public final class Modules {
 							new Setting.Choice<>("Color", "Accent color", List.of(Accent.values()),
 									() -> cfg().accent, v -> cfg().accent = v, a -> a.label),
 							new Setting.Number("RainbowSpeed", "Seconds per rainbow cycle", 1, 10, 0.5,
-									() -> cfg().rainbowSeconds, v -> cfg().rainbowSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)))),
+									() -> cfg().rainbowSeconds, v -> cfg().rainbowSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)),
+							new Setting.Bool("KittyTheme", "Pastel panels with cat ears and paw print toggles", () -> cfg().kittyTheme, v -> cfg().kittyTheme = v),
+							new Setting.Bool("PawCursor", "Paw print cursor in KittyAddon screens", () -> cfg().pawCursor, v -> cfg().pawCursor = v))),
 			new Module("Overdue", Category.DROPS, "Attempts since your last rare drop vs. its odds (/kittyaddon overdue)",
 					() -> cfg().overdueHud, v -> cfg().overdueHud = v, List.of()),
 			new Module("DropLog", Category.CLIENT, "Keep a history of drops, see /kittyaddon drops",

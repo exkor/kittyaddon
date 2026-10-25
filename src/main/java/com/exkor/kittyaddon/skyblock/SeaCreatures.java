@@ -14,6 +14,7 @@ import com.exkor.kittyaddon.KittyAddon;
 import com.exkor.kittyaddon.animation.DropAnimations;
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
+import com.exkor.kittyaddon.kitty.Kitty;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -95,6 +96,7 @@ public final class SeaCreatures {
 		lastCatchMs = Util.getMillis();
 		lastCategory = creature.category();
 		Integer streak = OverdueTracker.onCatch(creature, count);
+		Kitty.onCatch(creature.rare());
 		KittyAddon.LOGGER.info("Caught {}x {} ({} catches since the last one)", count, creature.name(), streak);
 		if (creature.rare() && KittyConfig.get().seaCreatureAlerts) {
 			alert(creature, count, streak);

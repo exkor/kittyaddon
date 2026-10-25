@@ -23,7 +23,9 @@ import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.gui.KillStatsScreen;
 import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
 import com.exkor.kittyaddon.gui.TrophyFishScreen;
-import com.exkor.kittyaddon.hud.Kitty;
+import com.exkor.kittyaddon.kitty.Kitty;
+import com.exkor.kittyaddon.kitty.KittyData;
+import com.exkor.kittyaddon.kitty.KittyScreen;
 import com.exkor.kittyaddon.skyblock.LootSource;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
@@ -48,7 +50,7 @@ import net.minecraft.network.chat.Component;
  * /kittyaddon kills — slayer kill time stats.
  * /kittyaddon fishing — sea creatures caught, and catches since each rare one.
  * /kittyaddon trophy — trophy fish collection with Gold / Diamond pity.
- * /kittyaddon kitty &lt;happy|wild|pet|sleep&gt; — previews the HUD cat's moods.
+ * /kittyaddon kitty — your cat's stats and wardrobe; "kitty name &lt;name&gt;" renames it, "kitty &lt;mood&gt;" previews a mood.
  * /kittyaddon testcatch [double] &lt;sea creature&gt; — previews a rare sea creature alert.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
  * /kittyaddon testcase [floor item] — previews a dungeon chest case opening.
@@ -65,11 +67,29 @@ final class KittyAddonCommand {
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("fishing").executes(KittyAddonCommand::fishing))
 				.then(literal("kitty")
+						.executes(ctx -> {
+							KittyAddon.openNextTick(new KittyScreen());
+							return 1;
+						})
+						.then(literal("name")
+								.then(argument("name", StringArgumentType.greedyString())
+										.executes(ctx -> {
+											String name = StringArgumentType.getString(ctx, "name").strip();
+											if (name.length() > 16) {
+												ctx.getSource().sendError(Component.literal("Keep it to 16 characters"));
+												return 0;
+											}
+											KittyData.get().name = name;
+											KittyData.save();
+											ctx.getSource().sendFeedback(Component.literal("Your cat is now called " + name + " ♥").withStyle(ChatFormatting.LIGHT_PURPLE));
+											return 1;
+										})))
 						.then(argument("mood", StringArgumentType.word())
-								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[] {"happy", "wild", "pet", "sleep"}, builder))
+								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[] {"happy", "wild", "pet", "sleep",
+										"scared", "sad", "walk", "butterfly", "hungry", "levelup"}, builder))
 								.executes(ctx -> {
 									if (!Kitty.preview(StringArgumentType.getString(ctx, "mood"))) {
-										ctx.getSource().sendError(Component.literal("Moods: happy, wild, pet, sleep"));
+										ctx.getSource().sendError(Component.literal("Moods: happy, wild, pet, sleep, scared, sad, walk, butterfly, hungry, levelup"));
 										return 0;
 									}
 									return 1;

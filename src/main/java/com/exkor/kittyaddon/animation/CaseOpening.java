@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.exkor.kittyaddon.config.KittyConfig;
-import com.exkor.kittyaddon.hud.Kitty;
+import com.exkor.kittyaddon.kitty.Kitty;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.skyblock.LootSource;
@@ -147,6 +147,11 @@ public final class CaseOpening {
 		} else if (t > stop + SETTLE_MS) {
 			startMs = Util.getMillis() - totalMs() - 1;
 		}
+	}
+
+	/** Whether a case opening is showing or waiting to. */
+	public static boolean isActive() {
+		return current != null && !current.isDone() || !queue.isEmpty();
 	}
 
 	public static void render(GuiGraphicsExtractor graphics) {
@@ -343,7 +348,19 @@ public final class CaseOpening {
 		graphics.fill(-22, -h - 7, 22, -h - 3, a(alpha, THEME_PINK));
 		graphics.fill(-22, -h - 3, -18, -h, a(alpha, THEME_PINK));
 		graphics.fill(18, -h - 3, 22, -h, a(alpha, THEME_PINK));
+		// The kitty rides the lid...
+		if (t < 850) {
+			Kitty.drawCameo(graphics, -w + 34, -h - 7, 2, false, false, t, leave);
+		}
 		pose.popMatrix();
+
+		// ...and hops down beside the case when it opens
+		if (t >= 850) {
+			float jump = easeOutCubic(Math.min((t - 850) / 400F, 1F));
+			float jx = Mth.lerp(jump, -w + 34, -w - 30);
+			float jy = Mth.lerp(jump, -h - 7 - lid * 26, h) - Mth.sin(jump * Mth.PI) * 30;
+			Kitty.drawCameo(graphics, jx, jy, 2, false, false, t, leave);
+		}
 
 		pose.popMatrix();
 
@@ -407,7 +424,7 @@ public final class CaseOpening {
 		playTick(centerX, firstCardCenter, speed);
 		if (!landed && t >= stop) {
 			landed = true;
-			Kitty.react(winnerGold ? DropTier.RNGESUS : tier);
+			Kitty.react(winnerGold ? DropTier.RNGESUS : tier, winnerStack, winnerName, subtitle);
 			play(SoundEvents.ANVIL_LAND, 1.4F, 0.25F);
 			play(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6F, 0.9F);
 			if (KittyConfig.get().screenShake) {
@@ -466,6 +483,11 @@ public final class CaseOpening {
 			graphics.fill(centerX - 4 + i, top + panelHeight + 1 - i, centerX + 4 - i, top + panelHeight + 2 - i, marker);
 		}
 		pose.popMatrix();
+
+		// The kitty watches the reel from below, and celebrates when it lands
+		if (t >= introMs) {
+			Kitty.drawCameo(graphics, centerX - 70, top + panelHeight + 36, 2, landed, winnerGold, t - stop, fade);
+		}
 	}
 
 	private static void drawCard(GuiGraphicsExtractor graphics, Card card, int x, int y, boolean winner, long t, float speed, float flash) {
