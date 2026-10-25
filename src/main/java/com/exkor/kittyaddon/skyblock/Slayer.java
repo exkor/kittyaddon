@@ -4,6 +4,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -12,6 +13,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.exkor.kittyaddon.KittyAddon;
+import com.exkor.kittyaddon.animation.CaseOpening;
+import com.exkor.kittyaddon.animation.DropAnimations;
+import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,6 +51,14 @@ public final class Slayer {
 	/** "You set your Revenant Horror RNG Meter to drop Warden Heart!" */
 	private static final Pattern SET_DROP = Pattern.compile("^You set your (.+) RNG Meter to drop (.+)!$");
 	private static final Pattern RNG_MENU = Pattern.compile("^(.+) RNG Meter$");
+	/**
+	 * The meter paying out: "RNG METER! Reselected the Warden Heart for Revenant Horror! CLICK HERE to select a new
+	 * drop!" (same shape as the confirmed dungeon message, with the slayer's name).
+	 */
+	private static final Pattern PAYOUT = Pattern.compile("^RNG METER! Reselected the (.+) for (.+?)! CLICK HERE.*");
+	/** How long after a payout a drop message for the same item is treated as part of it. */
+	private static final long PAYOUT_MS = 10_000;
+	private static final int MAX_HISTORY = 100;
 
 	public enum State { NONE, GRINDING, BOSS, SLAIN }
 
@@ -62,6 +74,8 @@ public final class Slayer {
 		Map<String, Meter> meters = new HashMap<>();
 		/** Fastest kill per boss tier ("Voidgloom Seraph IV") in ms. */
 		Map<String, Long> bestKillMs = new HashMap<>();
+		/** Recent kill times per boss tier in ms, oldest first. */
+		Map<String, List<Long>> killHistory = new HashMap<>();
 	}
 
 	private static Data data = new Data();
@@ -71,6 +85,8 @@ public final class Slayer {
 	private static String lastQuest;
 	private static long bossSpawnMs;
 	private static long lastKillMs = -1;
+	private static String payoutItem;
+	private static long payoutMs;
 
 	private Slayer() {
 	}
@@ -104,6 +120,11 @@ public final class Slayer {
 		} else if (state == State.BOSS && next != State.BOSS && lastQuest != null) {
 			long time = Util.getMillis() - bossSpawnMs;
 			lastKillMs = time;
+			List<Long> history = data.killHistory.computeIfAbsent(lastQuest, q -> new ArrayList<>());
+			history.add(time);
+			if (history.size() > MAX_HISTORY) {
+				history.removeFirst();
+			}
 			Long best = data.bestKillMs.get(lastQuest);
 			boolean record = best == null || time < best;
 			if (record) {
@@ -115,6 +136,7 @@ public final class Slayer {
 					Component.literal(subtitle).withStyle(record ? ChatFormatting.GOLD : ChatFormatting.GRAY), false);
 		}
 		state = next;
+		SlayerMobs.update();
 	}
 
 	/** Called for every game chat line while on SkyBlock. */
@@ -130,6 +152,11 @@ public final class Slayer {
 			save();
 			return;
 		}
+		Matcher payout = PAYOUT.matcher(text);
+		if (payout.matches() && TYPES.contains(payout.group(2))) {
+			onPayout(payout.group(2), payout.group(1));
+			return;
+		}
 		Matcher set = SET_DROP.matcher(text);
 		if (set.matches() && TYPES.contains(set.group(1))) {
 			Meter meter = meter(set.group(1));
@@ -138,6 +165,37 @@ public final class Slayer {
 				save();
 			}
 		}
+	}
+
+	/**
+	 * The meter filled and gave you its drop: the meter starts over, and the drop gets a case opening from the
+	 * slayer's RNG meter pool instead of the normal drop animation.
+	 */
+	private static void onPayout(String type, String item) {
+		Meter meter = meter(type);
+		meter.stored = 0;
+		save();
+		payoutItem = item;
+		payoutMs = Util.getMillis();
+		if (!KittyConfig.get().rngCase) {
+			return;
+		}
+		DropAnimations.cancel(item);
+		LootSource source = LootSource.slayer(type);
+		DropChances.DropInfo info = DropChances.get(item);
+		DropTier tier = source.contains(info) ? source.tier(info) : DropTier.RNGESUS;
+		CaseOpening.open(source, item, tier, tier.color, source.contains(info) ? source.subtitle(info) : null,
+				info != null ? info.id() : null);
+	}
+
+	/** Whether a drop of this item is the RNG meter payout that already got its case opening. */
+	public static boolean isPayout(String item) {
+		return KittyConfig.get().rngCase && item.equals(payoutItem) && Util.getMillis() - payoutMs < PAYOUT_MS;
+	}
+
+	/** Recent kill times for a boss tier, oldest first. */
+	public static List<Long> killHistory(String bossTier) {
+		return data.killHistory.getOrDefault(bossTier, List.of());
 	}
 
 	/** In the "<Slayer> RNG Meter" menu, the selected drop's lore says SELECTED. */
@@ -234,6 +292,9 @@ public final class Slayer {
 				}
 				if (data.bestKillMs == null) {
 					data.bestKillMs = new HashMap<>();
+				}
+				if (data.killHistory == null) {
+					data.killHistory = new HashMap<>();
 				}
 			}
 		} catch (Exception e) {

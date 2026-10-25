@@ -37,6 +37,14 @@ public final class DropAnimations {
 		return current != null && !current.isFinished() || !queue.isEmpty();
 	}
 
+	/** Removes the animation for an item, playing or queued (its RNG meter case opening replaces it). */
+	public static void cancel(String itemName) {
+		queue.removeIf(animation -> animation.itemName().equals(itemName));
+		if (current != null && current.itemName().equals(itemName)) {
+			current = null;
+		}
+	}
+
 	/** Stops the current animation and drops any queued ones. */
 	public static void skip() {
 		current = null;

@@ -94,6 +94,11 @@ public final class KittyConfig {
 	public boolean bossAlerts = true;
 	public boolean bossTimer = true;
 	public boolean rngMeterHud = true;
+	/** Case opening when the slayer RNG meter pays out. */
+	public boolean rngCase = true;
+	public boolean bossHighlight = true;
+	public boolean minibossHighlight = true;
+	public boolean minibossAlerts = true;
 
 	public static KittyConfig get() {
 		return instance;

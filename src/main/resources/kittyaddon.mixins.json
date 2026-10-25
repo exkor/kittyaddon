@@ -3,7 +3,9 @@
 	"package": "com.exkor.kittyaddon.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"GameRendererMixin"
+		"EntityMixin",
+		"GameRendererMixin",
+		"MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -46,9 +46,17 @@ public final class Modules {
 
 			new Module("BossAlerts", Category.SLAYER, "Title and sound when your boss spawns and dies, with kill times",
 					() -> cfg().bossAlerts, v -> cfg().bossAlerts = v, List.of(
-							new Setting.Bool("Timer", "Kill timer on screen during the fight", () -> cfg().bossTimer, v -> cfg().bossTimer = v))),
+							new Setting.Bool("Timer", "Kill timer on screen during the fight", () -> cfg().bossTimer, v -> cfg().bossTimer = v),
+							new Setting.Bool("Minibosses", "Title and sound when a slayer miniboss spawns near you",
+									() -> cfg().minibossAlerts, v -> cfg().minibossAlerts = v))),
+			new Module("Highlight", Category.SLAYER, "Glowing outline on your boss (pink) and slayer minibosses (aqua)",
+					() -> cfg().bossHighlight || cfg().minibossHighlight,
+					v -> { cfg().bossHighlight = v; cfg().minibossHighlight = v; }, List.of(
+							new Setting.Bool("Boss", "Outline your own boss", () -> cfg().bossHighlight, v -> cfg().bossHighlight = v),
+							new Setting.Bool("Minibosses", "Outline slayer minibosses", () -> cfg().minibossHighlight, v -> cfg().minibossHighlight = v))),
 			new Module("RngMeter", Category.SLAYER, "Progress toward your selected slayer RNG meter drop",
-					() -> cfg().rngMeterHud, v -> cfg().rngMeterHud = v, List.of()),
+					() -> cfg().rngMeterHud, v -> cfg().rngMeterHud = v, List.of(
+							new Setting.Bool("CaseOpening", "Case opening when the meter pays out", () -> cfg().rngCase, v -> cfg().rngCase = v))),
 
 			new Module("Watermark", Category.HUD, "Client name in the top left", () -> cfg().watermark, v -> cfg().watermark = v, List.of()),
 			new Module("ArrayList", Category.HUD, "Enabled modules in the top right", () -> cfg().arrayList, v -> cfg().arrayList = v, List.of()),

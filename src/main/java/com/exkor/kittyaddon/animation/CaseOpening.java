@@ -176,7 +176,7 @@ public final class CaseOpening {
 		// the chance per chest for Kuudra
 		Map<String, ? extends Number> pool = source.pool(winnerName);
 		List<String> names = new ArrayList<>(pool.keySet());
-		boolean kuudra = source.kind() == LootSource.Kind.KUUDRA;
+		boolean kuudra = source.poolIsChance();
 		double[] weights = names.stream()
 				.mapToDouble(name -> kuudra ? pool.get(name).doubleValue() : 1.0 / Math.max(pool.get(name).doubleValue(), 1))
 				.toArray();

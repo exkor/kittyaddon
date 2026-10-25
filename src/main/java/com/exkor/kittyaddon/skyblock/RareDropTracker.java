@@ -145,6 +145,10 @@ public final class RareDropTracker {
 		if (info != null && info.crop() && !KittyConfig.get().cropAnimations) {
 			return;
 		}
+		// The RNG meter payout already played a case opening for this drop
+		if (Slayer.isPayout(item)) {
+			return;
+		}
 		if (chest && meter != null && KittyConfig.get().caseOpening) {
 			// Dungeon chest loot gets a case opening that lands on the item, then the drop animation
 			CaseOpening.open(LootSource.dungeon(DungeonLoot.currentFloor()), item, tier, color, subtitle, priceId);
