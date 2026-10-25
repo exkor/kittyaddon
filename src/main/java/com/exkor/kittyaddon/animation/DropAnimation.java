@@ -18,7 +18,7 @@ import org.joml.Matrix3x2fStack;
 
 /**
  * A single drop animation: the title drops in letter by letter, the item's icon zooms in big with shockwave
- * rings, rays and a particle burst behind it, confetti rains down, and higher tiers shake the camera.
+ * rings and a particle burst behind it, confetti rains down, and higher tiers shake the camera.
  */
 final class DropAnimation {
 	private static final long LETTER_STAGGER_MS = 35;
@@ -99,9 +99,6 @@ final class DropAnimation {
 		}
 
 		renderConfetti(graphics, dt, height, fade);
-		if (tier.rays) {
-			renderRays(graphics, cx, iconY, t, fade, accent);
-		}
 		renderRings(graphics, cx, iconY, t, fade, accent);
 		renderBurst(graphics, dt, fade);
 		renderIcon(graphics, cx, iconY, t, fade, accent);
@@ -222,26 +219,6 @@ final class DropAnimation {
 		if (price != null) {
 			graphics.centeredText(font, "Worth ~" + Prices.formatCoins(price) + " coins", (int) cx, lineY, argb(p * fade, 0xFFAA00));
 		}
-	}
-
-	private void renderRays(GuiGraphicsExtractor graphics, float cx, float cy, long t, float fade, int color) {
-		int rays = 14;
-		float grow = easeOutCubic(Math.min(t / 600F, 1F));
-		float length = 120F * grow;
-		float alpha = 0.16F * fade;
-		Matrix3x2fStack pose = graphics.pose();
-
-		pose.pushMatrix();
-		pose.translate(cx, cy);
-		pose.rotate(t / 2500F);
-		for (int i = 0; i < rays; i++) {
-			pose.pushMatrix();
-			pose.rotate(Mth.TWO_PI * i / rays);
-			graphics.fill(0, -4, (int) length, 4, argb(alpha, color));
-			graphics.fill(0, -1, (int) (length * 1.15F), 1, argb(alpha * 1.5F, color));
-			pose.popMatrix();
-		}
-		pose.popMatrix();
 	}
 
 	private void spawnBurst(float cx, float cy) {

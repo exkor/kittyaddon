@@ -8,17 +8,16 @@ import net.minecraft.sounds.SoundEvents;
 
 /** How hyped the animation gets, keyed off the prefix of Hypixel's drop message. */
 public enum DropTier {
-	RARE("RARE DROP!", 0xFFAA00, 3000, 24, false, false, 1, 0, 0F),
-	VERY_RARE("VERY RARE DROP!", 0x5555FF, 3600, 40, false, true, 1, 35, 0.8F),
-	CRAZY_RARE("CRAZY RARE DROP!", 0xFF55FF, 4500, 70, true, true, 2, 80, 1.6F),
-	RNGESUS("PRAY TO RNGESUS!", 0xFF5555, 5500, 120, true, true, 3, 160, 3F);
+	RARE("RARE DROP!", 0xFFAA00, 3000, 24, false, 1, 0, 0F),
+	VERY_RARE("VERY RARE DROP!", 0x5555FF, 3600, 40, false, 1, 35, 0.8F),
+	CRAZY_RARE("CRAZY RARE DROP!", 0xFF55FF, 4500, 70, true, 2, 80, 1.6F),
+	RNGESUS("PRAY TO RNGESUS!", 0xFF5555, 5500, 120, true, 3, 160, 3F);
 
 	public final String title;
 	public final int color;
 	public final long durationMs;
 	public final int particles;
 	public final boolean flash;
-	public final boolean rays;
 	/** Shockwave rings expanding from the item icon. */
 	public final int rings;
 	/** Confetti pieces raining from the top of the screen. */
@@ -26,14 +25,13 @@ public enum DropTier {
 	/** Camera shake strength (degrees of roll), 0 for none. */
 	public final float shake;
 
-	DropTier(String title, int color, long durationMs, int particles, boolean flash, boolean rays, int rings,
+	DropTier(String title, int color, long durationMs, int particles, boolean flash, int rings,
 			int confetti, float shake) {
 		this.title = title;
 		this.color = color;
 		this.durationMs = durationMs;
 		this.particles = particles;
 		this.flash = flash;
-		this.rays = rays;
 		this.rings = rings;
 		this.confetti = confetti;
 		this.shake = shake;
