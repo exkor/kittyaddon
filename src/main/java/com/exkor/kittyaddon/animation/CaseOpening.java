@@ -32,7 +32,7 @@ import org.joml.Matrix3x2fStack;
  * <ol>
  * <li>Intro: a metal case, a key slides into the lock and turns, the lid lifts with light spilling out</li>
  * <li>Spin: a reel of the floor's loot accelerates right to left, then slows down with ticks pitched to its speed.
- * Gold (rare special) cards flash as they pass the marker, and one sits right after the winner as a near miss</li>
+ * Every card except the winner is a random weighted pick; gold (rare special) cards flash as they pass the marker</li>
  * <li>Stop: hard stop with an impact sound and a camera jolt, then the winning card glows</li>
  * <li>Reveal: the item flies out of its card into the foreground on a turntable spin, glowing in its grade color,
  * with a grade tag, its name, a StatTrak™ count of how many you've had, odds and price. Gold items get a golden
@@ -179,7 +179,6 @@ public final class CaseOpening {
 		for (double weight : weights) {
 			total += weight;
 		}
-		List<String> goldNames = names.stream().filter(CaseOpening::isGold).toList();
 
 		for (int i = 0; i < CARDS; i++) {
 			if (i == WINNER_INDEX || names.isEmpty()) {
@@ -192,17 +191,6 @@ public final class CaseOpening {
 				pick++;
 			}
 			cards.add(card(names.get(pick), pool.get(names.get(pick))));
-		}
-
-		// Build tension: a couple of gold cards flash past early, and one stops just past the marker
-		if (!goldNames.isEmpty()) {
-			int[] teases = {8 + random.nextInt(10), 22 + random.nextInt(12), WINNER_INDEX + 1};
-			for (int index : teases) {
-				String name = goldNames.get(random.nextInt(goldNames.size()));
-				if (!name.equals(winnerName) || index != WINNER_INDEX + 1) {
-					cards.set(index, card(name, pool.get(name)));
-				}
-			}
 		}
 
 		winnerStack = cards.get(WINNER_INDEX).stack();
