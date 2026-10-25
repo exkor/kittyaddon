@@ -238,7 +238,8 @@ public final class ChestReveal {
 		int color = RareDropTracker.findColor(bestComponent, SkyBlockState.clean(bestComponent.getString()), tier.color);
 		winner = bestName;
 		DropLog.record(bestName, tier, "chest", info.chance(), info.meter(), info.id());
-		OverdueTracker.onDrop(bestName);
+		// Everything in the chest is yours, not just what the reel lands on
+		candidates.forEach(c -> OverdueTracker.onDrop(c.name()));
 		opening = CaseOpening.open(source, bestName, tier, color, source.subtitle(info), info.id());
 		phase = Phase.SPINNING;
 	}

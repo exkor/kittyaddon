@@ -39,6 +39,11 @@ public final class OverdueTracker {
 			"sugar_cane", "cactus", "pumpkin", "melon", "red_mushroom", "brown_mushroom", "sunflower", "rose_bush",
 			"wild_rose", "moonflower");
 	private static final long SAVE_EVERY_MS = 30_000;
+	/**
+	 * Only slayer drops rarer than this are tracked. Guaranteed and common drops (Revenant Flesh at 100%, Foul Flesh
+	 * at 16%) don't get a RARE DROP message, so their count would never reset and they'd look endlessly overdue.
+	 */
+	private static final double MAX_SLAYER_CHANCE = 10;
 
 	/** Item name to attempts since it last dropped. */
 	private static Map<String, Integer> attempts = new HashMap<>();
@@ -74,7 +79,7 @@ public final class OverdueTracker {
 		if (SLAYER_COMPLETE.matcher(text).matches() && SkyBlockState.getSlayerQuest() != null) {
 			String boss = SkyBlockState.getSlayerQuest();
 			DropChances.all().forEach((name, info) -> {
-				if (info.slayer().containsKey(boss) && !isBookAlias(name)) {
+				if (isTrackedSlayerDrop(info, boss, name)) {
 					increment(name, 1);
 				}
 			});
@@ -133,9 +138,8 @@ public final class OverdueTracker {
 			case SLAYER -> {
 				String boss = SkyBlockState.getSlayerQuest();
 				DropChances.all().forEach((name, info) -> {
-					Double chance = info.slayer().get(boss);
-					if (chance != null && !isBookAlias(name)) {
-						rows.add(new Row(name, attempts.getOrDefault(name, 0), 100 / chance));
+					if (isTrackedSlayerDrop(info, boss, name)) {
+						rows.add(new Row(name, attempts.getOrDefault(name, 0), 100 / info.slayer().get(boss)));
 					}
 				});
 			}
@@ -192,6 +196,11 @@ public final class OverdueTracker {
 			}
 		});
 		return crops;
+	}
+
+	private static boolean isTrackedSlayerDrop(DropChances.DropInfo info, String boss, String name) {
+		Double chance = info.slayer().get(boss);
+		return chance != null && chance < MAX_SLAYER_CHANCE && !isBookAlias(name);
 	}
 
 	/** Books exist as both "Smite VI" and "Enchanted Book (Smite VI)"; count them once. */
