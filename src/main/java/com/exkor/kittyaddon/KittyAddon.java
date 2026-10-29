@@ -7,6 +7,7 @@ import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.hud.BossHelperHud;
+import com.exkor.kittyaddon.hud.FarmingHud;
 import com.exkor.kittyaddon.hud.InfoHud;
 import com.exkor.kittyaddon.kitty.Kitty;
 import com.exkor.kittyaddon.kitty.PawCursor;
@@ -16,6 +17,9 @@ import com.exkor.kittyaddon.hud.OverdueHud;
 import com.exkor.kittyaddon.hud.SlayerHud;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.exkor.kittyaddon.skyblock.BossMechanics;
+import com.exkor.kittyaddon.skyblock.FarmingTracker;
+import com.exkor.kittyaddon.skyblock.JacobContests;
+import com.exkor.kittyaddon.skyblock.Pests;
 import com.exkor.kittyaddon.skyblock.OverdueTracker;
 import com.exkor.kittyaddon.skyblock.Prices;
 import com.exkor.kittyaddon.skyblock.RareDropTracker;
@@ -78,6 +82,8 @@ public class KittyAddon implements ClientModInitializer {
 			if (++ticks % 5 == 0) {
 				SkyBlockState.update(client);
 				Slayer.update();
+				Pests.update();
+				JacobContests.update();
 			}
 			if (ticks % 20 == 0) {
 				// Keep prices warm so they're ready the moment something drops
@@ -87,6 +93,7 @@ public class KittyAddon implements ClientModInitializer {
 			}
 			BossMechanics.tick();
 			Kitty.tick();
+			FarmingTracker.tick();
 			Cosmetics.tick();
 			ChestReveal.tick();
 			OverdueTracker.tick();
@@ -99,6 +106,7 @@ public class KittyAddon implements ClientModInitializer {
 		HudElementRegistry.addLast(id("slayer_hud"), SlayerHud::render);
 		HudElementRegistry.addLast(id("overdue_hud"), OverdueHud::render);
 		HudElementRegistry.addLast(id("boss_helper"), BossHelperHud::render);
+		HudElementRegistry.addLast(id("farming_hud"), FarmingHud::render);
 		HudElementRegistry.addLast(id("kitty"), Kitty::render);
 		HudElementRegistry.addLast(id("drop_animation"), Overlay::renderHud);
 		Overlay.register();
@@ -107,6 +115,7 @@ public class KittyAddon implements ClientModInitializer {
 		Slayer.register();
 		TrophyFish.register();
 		Kitty.register();
+		FarmingTracker.register();
 		PawCursor.register();
 		ChinaHat.register();
 		Cosmetics.register();

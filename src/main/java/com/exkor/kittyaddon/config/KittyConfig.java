@@ -144,6 +144,17 @@ public final class KittyConfig {
 	/** Also on other players. */
 	public boolean chinaHatOthers = false;
 
+	// Garden
+	public boolean farmingHud = true;
+	public boolean pestHelper = true;
+	public boolean pestHighlight = true;
+	public boolean pestArrow = true;
+	public boolean visitorHelper = true;
+	/** Most coins per copper a visitor can cost and still be called "worth it". */
+	public float visitorCoinsPerCopper = 5_000;
+	public boolean contestTracker = true;
+	public boolean contestAlert = true;
+
 	// Character cosmetics (only you see them)
 	public boolean halo = false;
 	public int haloColor = 0xFFE07A;

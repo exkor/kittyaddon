@@ -12,6 +12,7 @@ import com.exkor.kittyaddon.gui.Module.Category;
 import com.exkor.kittyaddon.kitty.KittySprite;
 import com.exkor.kittyaddon.render.Cosmetics;
 import com.exkor.kittyaddon.render.Environment;
+import com.exkor.kittyaddon.skyblock.Prices;
 
 /** Every module in the click GUI. */
 public final class Modules {
@@ -51,6 +52,21 @@ public final class Modules {
 					() -> cfg().cropAnimations, v -> cfg().cropAnimations = v, List.of(
 							new Setting.Choice<>("Multiplier", "Crop odds x this before picking a tier (higher = less hype)",
 									List.of(10, 30, 100, 300, 1000), () -> cfg().cropMultiplier, v -> cfg().cropMultiplier = v, v -> v + "x"))),
+
+			new Module("FarmingHUD", Category.FARMING, "Crops, blocks, coins and Farming XP per hour while farming (/kittyaddon farming reset)",
+					() -> cfg().farmingHud, v -> cfg().farmingHud = v, List.of()),
+			new Module("Pests", Category.FARMING, "Pest spawn alerts, pests alive and where, outlines and an arrow to the nearest",
+					() -> cfg().pestHelper, v -> cfg().pestHelper = v, List.of(
+							new Setting.Bool("Highlight", "Outline pests", () -> cfg().pestHighlight, v -> cfg().pestHighlight = v),
+							new Setting.Bool("Arrow", "Arrow above the hotbar pointing at the nearest pest", () -> cfg().pestArrow, v -> cfg().pestArrow = v))),
+			new Module("Visitors", Category.FARMING, "What a visitor's offer costs, what it pays, and whether to accept",
+					() -> cfg().visitorHelper, v -> cfg().visitorHelper = v, List.of(
+							new Setting.Number("MaxPerCopper", "Most coins per copper that still counts as worth it", 1_000, 20_000, 500,
+									() -> cfg().visitorCoinsPerCopper, v -> cfg().visitorCoinsPerCopper = (float) v, v -> Prices.formatCoins(v)))),
+			new Module("JacobContest", Category.FARMING, "Next contest and its crops, and live medal progress during one",
+					() -> cfg().contestTracker, v -> cfg().contestTracker = v, List.of(
+							new Setting.Bool("Alert", "Warn a minute before a contest for the crop you're farming",
+									() -> cfg().contestAlert, v -> cfg().contestAlert = v))),
 
 			new Module("BossAlerts", Category.SLAYER, "Title and sound when your boss spawns and dies, with kill times",
 					() -> cfg().bossAlerts, v -> cfg().bossAlerts = v, List.of(

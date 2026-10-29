@@ -31,6 +31,10 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: n
   and yowls for drops and case openings
 - China hat (Render tab): a cone over your head in third person, solid or wireframe, any color (color picker) or
   rainbow, with opacity, size, height, smoothness and spin settings; optionally on other players (only you see it)
+- Garden: farming HUD (crops/h from your tool's counter, blocks/s, coins/h, Farming XP/h, a session that pauses
+  when you stop), pest alerts with the plot, pests alive and where, pest outlines and an arrow to the nearest one,
+  a visitor offer panel (bazaar cost, rewards, coins per copper, accept/skip), and Jacob's contests (next contest
+  and crops, live medal progress, a heads-up a minute before a contest for your crop) using EliteBot's data
 - Character cosmetics (Render tab, only you see them): halo, cat ears, wings (feather / fairy), a particle trail,
   an aura ring at your feet and a custom cape (solid, gradient, rainbow, kitty paws), each with its own color or
   rainbow; the halo and aura flare on rare drops
@@ -59,6 +63,7 @@ repo (sea creature catch messages). Rerun after big SkyBlock updates.
 - `/kittyaddon overdue` - attempts since each rare drop vs. its odds (`config/kittyaddon/tracker.json`)
 - `/kittyaddon fishing` - sea creatures caught, and catches since each rare one
 - `/kittyaddon trophy` - trophy fish collection and pity (`config/kittyaddon/trophy.json`)
+- `/kittyaddon farming reset` - start a new farming session
 - `/kittyaddon kitty` - your cat's stats and wardrobe (`config/kittyaddon/kitty.json`)
 - `/kittyaddon kitty name <name>` - name your cat
 - `/kittyaddon kitty <mood>` - preview a mood: happy, wild, pet, sleep, scared, sad, walk, butterfly, hungry, levelup

@@ -17,6 +17,7 @@ import com.exkor.kittyaddon.animation.DropAnimations;
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
+import com.exkor.kittyaddon.skyblock.FarmingTracker;
 import com.exkor.kittyaddon.skyblock.DropLog;
 import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
@@ -50,6 +51,7 @@ import net.minecraft.network.chat.Component;
  * /kittyaddon kills — slayer kill time stats.
  * /kittyaddon fishing — sea creatures caught, and catches since each rare one.
  * /kittyaddon trophy — trophy fish collection with Gold / Diamond pity.
+ * /kittyaddon farming reset — starts a new farming session for the HUD.
  * /kittyaddon kitty — your cat's stats and wardrobe; "kitty name &lt;name&gt;" renames it, "kitty &lt;mood&gt;" previews a mood.
  * /kittyaddon testcatch [double] &lt;sea creature&gt; — previews a rare sea creature alert.
  * /kittyaddon testdrop [tier] [item name] — previews an animation tier.
@@ -66,6 +68,11 @@ final class KittyAddonCommand {
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("fishing").executes(KittyAddonCommand::fishing))
+				.then(literal("farming").then(literal("reset").executes(ctx -> {
+					FarmingTracker.reset();
+					ctx.getSource().sendFeedback(Component.literal("Farming session reset").withStyle(ChatFormatting.GREEN));
+					return 1;
+				})))
 				.then(literal("kitty")
 						.executes(ctx -> {
 							KittyAddon.openNextTick(new KittyScreen());

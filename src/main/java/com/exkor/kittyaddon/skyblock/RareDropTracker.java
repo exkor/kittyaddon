@@ -56,6 +56,7 @@ public final class RareDropTracker {
 		Slayer.onChat(text);
 		SeaCreatures.onChat(text);
 		TrophyFish.onChat(text);
+		Pests.onChat(text);
 		handle(message);
 	}
 

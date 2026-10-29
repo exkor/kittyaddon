@@ -131,6 +131,10 @@ public final class SlayerMobs {
 		if (mechanic != -1) {
 			return mechanic;
 		}
+		int pest = Pests.outlineColor(entity);
+		if (pest != -1) {
+			return pest;
+		}
 		if (config.bossHighlight && entity.getId() == bossId) {
 			return BOSS_COLOR;
 		}

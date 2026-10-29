@@ -33,6 +33,8 @@ public final class Prices {
 
 	private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 	private static volatile Map<String, Double> bazaar = Map.of();
+	/** Instant-buy prices, for what something costs rather than what it sells for. */
+	private static volatile Map<String, Double> bazaarBuy = Map.of();
 	private static volatile Map<String, Double> lowestBin = Map.of();
 	private static long nextRefreshMs;
 	private static boolean refreshing;
@@ -50,6 +52,22 @@ public final class Prices {
 		if (price == null) {
 			// Bazaar lists enchanted books as ENCHANTMENT_SMITE_6
 			price = bazaar.get("ENCHANTMENT_" + id.replace(';', '_'));
+		}
+		return price != null ? price : lowestBin.get(id);
+	}
+
+	/**
+	 * What buying the item costs: the bazaar instant-buy price, else the lowest BIN, else {@code null}. Books use
+	 * their bazaar id like in {@link #get}.
+	 */
+	public static Double buy(String id) {
+		refreshIfStale();
+		if (id == null || id.isEmpty()) {
+			return null;
+		}
+		Double price = bazaarBuy.get(id);
+		if (price == null) {
+			price = bazaarBuy.get("ENCHANTMENT_" + id.replace(';', '_'));
 		}
 		return price != null ? price : lowestBin.get(id);
 	}
@@ -99,6 +117,7 @@ public final class Prices {
 
 	private static Map<String, Double> parseBazaar(String body) {
 		Map<String, Double> prices = new HashMap<>();
+		Map<String, Double> buyPrices = new HashMap<>();
 		if (body == null) {
 			return prices;
 		}
@@ -112,6 +131,12 @@ public final class Prices {
 				if (price > 0) {
 					prices.put(product.getKey(), price);
 				}
+				if (buy > 0) {
+					buyPrices.put(product.getKey(), buy);
+				}
+			}
+			if (!buyPrices.isEmpty()) {
+				bazaarBuy = buyPrices;
 			}
 		} catch (Exception e) {
 			KittyAddon.LOGGER.warn("Couldn't parse bazaar prices", e);
