@@ -27,4 +27,10 @@ public final class Mc {
 	public static void setCursorHidden(Minecraft client, boolean hidden) {
 		GLFW.glfwSetInputMode(client.getWindow().handle(), GLFW.GLFW_CURSOR, hidden ? GLFW.GLFW_CURSOR_HIDDEN : GLFW.GLFW_CURSOR_NORMAL);
 	}
+
+	/** OpenGL id of the main render target's color texture (what the GUI draws into), or 0 off the OpenGL backend. */
+	public static int mainTargetGlId() {
+		var texture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture();
+		return texture instanceof com.mojang.blaze3d.opengl.GlTexture gl ? gl.glId() : 0;
+	}
 }

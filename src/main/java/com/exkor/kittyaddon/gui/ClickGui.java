@@ -29,20 +29,16 @@ public class ClickGui extends Screen {
 	private int dragOffsetY;
 	private Setting.Number slider;
 	private int sliderX;
-	/** The color setting whose picker is open (one at a time), and what's being dragged in it. */
-	private Setting.ColorPick openColor;
-	private float pickerHue;
-	private enum PickMode { NONE, SQUARE, HUE }
-	private PickMode pickMode = PickMode.NONE;
-	private int pickerX;
-	private int pickerY;
-	private static final int PICKER_H = 58;
-	private static final int SQUARE_W = PANEL_WIDTH - 26;
-	private static final int SQUARE_H = 50;
+	private final ColorPicker picker = new ColorPicker();
 	private String hoveredDescription;
 
 	/** Panels that have no saved position yet; they get placed in {@link #init()}, once the screen size is known. */
 	private final List<Panel> unplaced = new ArrayList<>();
+
+	/** The settings screen in the style picked in ClickGUI > Style. */
+	public static Screen open() {
+		return KittyConfig.get().guiStyle == KittyConfig.GuiStyle.MENU ? new com.exkor.kittyaddon.fishgui.KittyMenuScreen() : new ClickGui();
+	}
 
 	public ClickGui() {
 		super(Component.literal("KittyAddon"));
@@ -189,9 +185,9 @@ public class ClickGui extends Screen {
 				for (Setting setting : module.settings()) {
 					drawSetting(graphics, setting, x, y, mouseX, mouseY);
 					y += ROW;
-					if (setting == openColor) {
-						drawPicker(graphics, openColor, x, y);
-						y += PICKER_H;
+					if (picker.isOpen(setting)) {
+						picker.draw(graphics, x, y, PANEL_WIDTH, Theme.kitty() ? 0xE0221828 : Theme.SETTING_BG);
+						y += ColorPicker.HEIGHT;
 					}
 				}
 			}
@@ -237,7 +233,7 @@ public class ClickGui extends Screen {
 				graphics.text(font, color.name(), textX, y + 3, Theme.TEXT, true);
 				int rgb = color.getter().getAsInt();
 				graphics.fill(right - 12, y + 3, right, y + 11, 0xFF000000 | rgb);
-				graphics.outline(right - 12, y + 3, 12, 8, color == openColor ? 0xFFFFFFFF : 0xFF606068);
+				graphics.outline(right - 12, y + 3, 12, 8, picker.isOpen(color) ? 0xFFFFFFFF : 0xFF606068);
 				String hex = String.format("#%06X", rgb & 0xFFFFFF);
 				graphics.text(font, hex, right - 15 - font.width(hex), y + 3, Theme.TEXT_DIM, true);
 			}
@@ -303,13 +299,13 @@ public class ClickGui extends Screen {
 						return true;
 					}
 					y += ROW;
-					if (setting == openColor) {
-						if (inside(mouseX, mouseY, x, y, PANEL_WIDTH, PICKER_H)) {
-							pressPicker(x, y, mouseX, mouseY);
+					if (picker.isOpen(setting)) {
+						if (inside(mouseX, mouseY, x, y, PANEL_WIDTH, ColorPicker.HEIGHT)) {
+							picker.press(x, y, PANEL_WIDTH, mouseX, mouseY);
 							bringToFront(panel);
 							return true;
 						}
-						y += PICKER_H;
+						y += ColorPicker.HEIGHT;
 					}
 				}
 			}
@@ -321,12 +317,7 @@ public class ClickGui extends Screen {
 		switch (setting) {
 			case Setting.Bool bool -> bool.toggle();
 			case Setting.Choice<?> choice -> choice.cycle(right ? -1 : 1);
-			case Setting.ColorPick color -> {
-				openColor = openColor == color ? null : color;
-				if (openColor != null) {
-					pickerHue = hsv(color.getter().getAsInt())[0];
-				}
-			}
+			case Setting.ColorPick color -> picker.toggle(color);
 			case Setting.Number number -> {
 				slider = number;
 				sliderX = panelX + 5;
@@ -337,8 +328,7 @@ public class ClickGui extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-		if (pickMode != PickMode.NONE) {
-			dragPicker((int) event.x(), (int) event.y());
+		if (picker.drag((int) event.x(), (int) event.y())) {
 			return true;
 		}
 		if (dragging != null) {
@@ -357,7 +347,7 @@ public class ClickGui extends Screen {
 	public boolean mouseReleased(MouseButtonEvent event) {
 		dragging = null;
 		slider = null;
-		pickMode = PickMode.NONE;
+		picker.release();
 		return super.mouseReleased(event);
 	}
 
@@ -369,81 +359,8 @@ public class ClickGui extends Screen {
 		return true;
 	}
 
-	/** Saturation / brightness square for the current hue, with the hue bar to its right. */
-	private void drawPicker(GuiGraphicsExtractor graphics, Setting.ColorPick color, int x, int y) {
-		graphics.fill(x, y, x + PANEL_WIDTH, y + PICKER_H, Theme.kitty() ? 0xE0221828 : Theme.SETTING_BG);
-		int sx = x + 6;
-		int sy = y + 4;
-		for (int col = 0; col < SQUARE_W; col += 2) {
-			int top = 0xFF000000 | Mth.hsvToRgb(pickerHue, col / (float) SQUARE_W, 1F);
-			graphics.fillGradient(sx + col, sy, sx + col + 2, sy + SQUARE_H, top, 0xFF000000);
-		}
-		graphics.outline(sx - 1, sy - 1, SQUARE_W + 2, SQUARE_H + 2, 0xFF404048);
-		int hx = sx + SQUARE_W + 5;
-		for (int row = 0; row < SQUARE_H; row++) {
-			graphics.fill(hx, sy + row, hx + 9, sy + row + 1, 0xFF000000 | Mth.hsvToRgb(row / (float) SQUARE_H, 1F, 1F));
-		}
-		graphics.outline(hx - 1, sy - 1, 11, SQUARE_H + 2, 0xFF404048);
-
-		float[] current = hsv(color.getter().getAsInt());
-		int mx = sx + (int) (current[1] * (SQUARE_W - 1));
-		int my = sy + (int) ((1F - current[2]) * (SQUARE_H - 1));
-		graphics.outline(mx - 2, my - 2, 5, 5, 0xFFFFFFFF);
-		graphics.outline(mx - 1, my - 1, 3, 3, 0xFF000000);
-		int hy = sy + (int) (pickerHue * (SQUARE_H - 1));
-		graphics.fill(hx - 2, hy, hx + 11, hy + 1, 0xFFFFFFFF);
-	}
-
-	private void pressPicker(int x, int y, int mouseX, int mouseY) {
-		pickerX = x + 6;
-		pickerY = y + 4;
-		pickMode = mouseX >= pickerX + SQUARE_W + 3 ? PickMode.HUE : PickMode.SQUARE;
-		dragPicker(mouseX, mouseY);
-	}
-
-	private void dragPicker(int mouseX, int mouseY) {
-		if (openColor == null) {
-			return;
-		}
-		float[] current = hsv(openColor.getter().getAsInt());
-		float s = current[1];
-		float v = current[2];
-		if (pickMode == PickMode.HUE) {
-			pickerHue = Mth.clamp((mouseY - pickerY) / (float) (SQUARE_H - 1), 0F, 0.999F);
-		} else {
-			s = Mth.clamp((mouseX - pickerX) / (float) (SQUARE_W - 1), 0F, 1F);
-			v = 1F - Mth.clamp((mouseY - pickerY) / (float) (SQUARE_H - 1), 0F, 1F);
-		}
-		openColor.setter().accept(Mth.hsvToRgb(pickerHue, s, v) & 0xFFFFFF);
-	}
-
-	/** RGB to {hue, saturation, value}, each 0..1. */
-	private static float[] hsv(int rgb) {
-		float r = (rgb >> 16 & 0xFF) / 255F;
-		float g = (rgb >> 8 & 0xFF) / 255F;
-		float b = (rgb & 0xFF) / 255F;
-		float max = Math.max(r, Math.max(g, b));
-		float min = Math.min(r, Math.min(g, b));
-		float delta = max - min;
-		float hue = 0;
-		if (delta > 0) {
-			if (max == r) {
-				hue = ((g - b) / delta) % 6F;
-			} else if (max == g) {
-				hue = (b - r) / delta + 2F;
-			} else {
-				hue = (r - g) / delta + 4F;
-			}
-			hue /= 6F;
-			if (hue < 0) {
-				hue += 1F;
-			}
-		}
-		return new float[] {hue, max == 0 ? 0 : delta / max, max};
-	}
-
 	/** A 7x7 paw print: four toe beans and a pad. */
-	private static void drawPaw(GuiGraphicsExtractor graphics, int x, int y, int color) {
+	static void drawPaw(GuiGraphicsExtractor graphics, int x, int y, int color) {
 		graphics.fill(x, y + 1, x + 1, y + 3, color);
 		graphics.fill(x + 2, y, x + 3, y + 2, color);
 		graphics.fill(x + 4, y, x + 5, y + 2, color);

@@ -161,7 +161,7 @@ final class KittyAddonCommand {
 	}
 
 	private static int openConfig(CommandContext<FabricClientCommandSource> ctx) {
-		KittyAddon.openNextTick(new ClickGui());
+		KittyAddon.openNextTick(ClickGui.open());
 		return 1;
 	}
 

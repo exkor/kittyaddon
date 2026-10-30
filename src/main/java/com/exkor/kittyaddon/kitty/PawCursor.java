@@ -8,6 +8,7 @@ import java.util.WeakHashMap;
 
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.gui.ClickGui;
+import com.exkor.kittyaddon.fishgui.KittyMenuScreen;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.gui.KillStatsScreen;
 import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
@@ -59,7 +60,7 @@ public final class PawCursor {
 	}
 
 	private static boolean isKittyScreen(Screen screen) {
-		return screen instanceof ClickGui || screen instanceof KittyScreen || screen instanceof DropInventoryScreen
+		return screen instanceof ClickGui || screen instanceof KittyMenuScreen || screen instanceof KittyScreen || screen instanceof DropInventoryScreen
 				|| screen instanceof SlayerCollectionScreen || screen instanceof KillStatsScreen || screen instanceof TrophyFishScreen;
 	}
 

@@ -3,6 +3,7 @@
 	"package": "com.exkor.kittyaddon.mixin.version",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"GameRendererUiMixin",
 		"ClientClockInstanceMixin",
 		"ClientClockManagerMixin",
 		"SkyRendererMixin"

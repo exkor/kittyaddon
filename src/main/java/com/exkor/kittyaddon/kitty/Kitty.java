@@ -9,6 +9,7 @@ import com.exkor.kittyaddon.animation.CaseOpening;
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.gui.ClickGui;
+import com.exkor.kittyaddon.fishgui.KittyMenuScreen;
 import com.exkor.kittyaddon.kitty.KittySprite.Eyes;
 import com.exkor.kittyaddon.kitty.KittySprite.Look;
 import com.exkor.kittyaddon.kitty.KittySprite.Pose;
@@ -106,7 +107,7 @@ public final class Kitty {
 		KittyData.load();
 		// Pet it by clicking, move it by dragging: with chat or the click GUI open (the HUD shows behind both)
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-			if (screen instanceof ChatScreen || screen instanceof ClickGui) {
+			if (screen instanceof ChatScreen || screen instanceof ClickGui || screen instanceof KittyMenuScreen) {
 				hookMouse(screen);
 			}
 		});

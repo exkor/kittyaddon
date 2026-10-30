@@ -17,7 +17,7 @@ import net.minecraft.util.Util;
 
 /** Watermark in the top left and the ArrayList of enabled modules in the top right. */
 public final class ClientHud {
-	private static final String VERSION = FabricLoader.getInstance().getModContainer(KittyAddon.MOD_ID)
+	static final String VERSION = FabricLoader.getInstance().getModContainer(KittyAddon.MOD_ID)
 			.map(mod -> mod.getMetadata().getVersion().getFriendlyString()).orElse("");
 	/** Slide-in progress per module, 0 hidden to 1 shown. */
 	private static final Map<String, Float> slide = new HashMap<>();

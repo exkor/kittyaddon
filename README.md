@@ -39,7 +39,13 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3 and 26.2). Purely vi
   an aura ring at your feet and a custom cape (solid, gradient, rainbow, kitty paws), each with its own color or
   rainbow; the halo and aura flare on rare drops
 - World tab (client-side): sky and fog tint, fullbright, weather override (clear / rain / thunder) and a time changer
-- Click GUI (Right Shift) with draggable category panels, accent colors / rainbow, watermark and ArrayList HUD
+- Settings menu (Right Shift): columns of feature cards with switches, dropdowns, sliders, color pickers and search,
+  adapted from FishMod's /fm menu. The old draggable panels are still there (Client > ClickGUI > Style, or the Panels button)
+- Accent colors / rainbow, watermark and ArrayList HUD
+
+## Requirements
+
+Fabric API and Fabric Language Kotlin for your Minecraft version.
 
 ## Building
 
@@ -75,3 +81,8 @@ repo (sea creature catch messages). Rerun after big SkyBlock updates.
 - `/kittyaddon testcatch [double] [sea creature]` - preview a rare sea creature alert
 - `/kittyaddon testcase [floor item]` - preview a case opening (F1-F7, M1-M7, or K1-K5 for Kuudra)
 - `/kittyaddon simulate <chat line>` - run a fake chat message through drop detection (`&` for colors)
+
+## Credits
+
+The settings menu and its renderer are adapted from [FishMod](https://github.com/Redfish247/FishModDungeons) (CC0 1.0).
+The Inter font is under the SIL Open Font License (`assets/kittyaddon/fonts/Inter-OFL.txt`).

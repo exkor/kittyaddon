@@ -34,4 +34,10 @@ public final class Mc {
 			SDLMouse.SDL_ShowCursor();
 		}
 	}
+
+	/** OpenGL id of the main render target's color texture (what the GUI draws into), or 0 off the OpenGL backend. */
+	public static int mainTargetGlId() {
+		var texture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture();
+		return texture instanceof com.mojang.renderpearl.backend.opengl.GlTexture gl ? gl.glId() : 0;
+	}
 }

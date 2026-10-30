@@ -49,6 +49,17 @@ public final class KittyConfig {
 		}
 	}
 
+	/** Settings screen layout: draggable category panels, or one window with a category sidebar and search. */
+	public enum GuiStyle {
+		MENU("Menu"), PANELS("Panels");
+
+		public final String label;
+
+		GuiStyle(String label) {
+			this.label = label;
+		}
+	}
+
 	/** Click GUI panel position and whether it's collapsed. */
 	public static final class PanelState {
 		public int x;
@@ -115,6 +126,25 @@ public final class KittyConfig {
 	public Accent accent = Accent.RED;
 	public float rainbowSeconds = 4F;
 	public Map<String, PanelState> panels = new HashMap<>();
+	public GuiStyle guiStyle = GuiStyle.MENU;
+	// Menu look (the FishMod-style menu's UI Customization card)
+	public String fmColumnOrder = "";
+	public String fmFoldedColumns = "";
+	public boolean fmAnimations = true;
+	public String fmBgPreset = "Dark Glass";
+	public int fmBgCustomColor = 0xFF14181D;
+	public int fmBgAlpha = 100;
+	public int fmDropDurationMs = 450;
+	public int fmStaggerDelayMs = 60;
+	public String fmExitStyle = "Floor Fall";
+	public int fmButtonColor = 0xFFFF5FA8;
+	public int fmButtonAlpha = 100;
+	public int fmRowColor = 0xFFFF5FA8;
+	public int fmRowAlpha = 15;
+	public int fmRowBgAlpha = 100;
+	public int guiScaleMain = 100;
+	/** The menu's selected sidebar category (a Module.Category name, or empty for all). */
+	public String menuCategory = "";
 	public boolean logDrops = true;
 	public boolean overdueHud = true;
 
@@ -254,6 +284,24 @@ public final class KittyConfig {
 		}
 		if (instance.weather == null) {
 			instance.weather = Environment.Weather.CLEAR;
+		}
+		if (instance.guiStyle == null) {
+			instance.guiStyle = GuiStyle.MENU;
+		}
+		if (instance.fmColumnOrder == null) {
+			instance.fmColumnOrder = "";
+		}
+		if (instance.fmFoldedColumns == null) {
+			instance.fmFoldedColumns = "";
+		}
+		if (instance.fmBgPreset == null) {
+			instance.fmBgPreset = "Dark Glass";
+		}
+		if (instance.fmExitStyle == null) {
+			instance.fmExitStyle = "Floor Fall";
+		}
+		if (instance.menuCategory == null) {
+			instance.menuCategory = "";
 		}
 		if (instance.panels == null) {
 			instance.panels = new HashMap<>();

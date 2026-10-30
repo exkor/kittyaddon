@@ -77,7 +77,7 @@ public class KittyAddon implements ClientModInitializer {
 			}
 			while (CLICK_GUI.consumeClick()) {
 				if (client.gui.screen() == null) {
-					client.gui.setScreen(new ClickGui());
+					client.gui.setScreen(ClickGui.open());
 				}
 			}
 			// Sidebar four times a second: often enough for boss spawn/kill times, cheap enough to not matter
