@@ -1,5 +1,7 @@
 package com.exkor.kittyaddon.render;
 
+import com.exkor.kittyaddon.compat.Mc;
+
 import com.exkor.kittyaddon.config.KittyConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -58,7 +60,7 @@ public final class ChinaHat extends RenderLayer<AvatarRenderState, PlayerModel> 
 		// Model space has y pointing down: the head's top is at -0.5, the hat floats just above it
 		poseStack.translate(0F, -0.5F - 0.06F, 0F);
 		if (config.chinaHatSpin) {
-			poseStack.rotate(Axis.YP.rotationDegrees((now % 12000) / 12000F * 360F));
+			Mc.rotate(poseStack, Axis.YP.rotationDegrees((now % 12000) / 12000F * 360F));
 		}
 
 		float[] xs = new float[segments + 1];

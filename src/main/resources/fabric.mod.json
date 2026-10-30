@@ -11,10 +11,10 @@
 	"entrypoints": {
 		"client": ["com.exkor.kittyaddon.KittyAddon"]
 	},
-	"mixins": ["kittyaddon.mixins.json"],
+	"mixins": ["kittyaddon.mixins.json", "kittyaddon.version.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.3",
+		"minecraft": "${minecraft_range}",
 		"java": ">=25",
 		"fabric-api": "*"
 	}

@@ -3,6 +3,21 @@ plugins {
 	id 'maven-publish'
 }
 
+// Which Minecraft to build for: ./gradlew build -Pmc=26.2 (default from gradle.properties). Each version's
+// dependencies are in versions/<mc>.properties, and the code that differs lives in src/mc/<mc>.
+def mc = project.property("mc")
+def mcProps = new Properties()
+file("versions/${mc}.properties").withInputStream { mcProps.load(it) }
+mcProps.each { key, value -> project.ext.set(key, value) }
+version = "${project.mod_version}+${mc}"
+
+sourceSets {
+	main {
+		java.srcDir "src/mc/${mc}/java"
+		resources.srcDir "src/mc/${mc}/resources"
+	}
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -12,6 +27,10 @@ repositories {
 }
 
 loom {
+	// Older versions get their own run folder so their saves aren't opened by (and upgraded to) the newest one
+	runConfigs.configureEach {
+		runDir = project.findProperty("run_dir") ?: "run"
+	}
 	mods {
 		"kittyaddon" {
 			sourceSet sourceSets.main
@@ -30,10 +49,12 @@ dependencies {
 
 processResources {
 	def version = project.version
+	def minecraftRange = project.minecraft_range
 	inputs.property "version", version
+	inputs.property "minecraftRange", minecraftRange
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "minecraft_range": minecraftRange
 	}
 }
 

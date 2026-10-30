@@ -43,3 +43,4 @@ replay_*.log
 .claude/
 .mcp.json
 __pycache__/
+run-*/

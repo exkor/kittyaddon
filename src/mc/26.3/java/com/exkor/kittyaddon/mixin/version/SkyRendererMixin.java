@@ -1,4 +1,4 @@
-package com.exkor.kittyaddon.mixin;
+package com.exkor.kittyaddon.mixin.version;
 
 import com.exkor.kittyaddon.render.Environment;
 import net.minecraft.client.Camera;

@@ -1,5 +1,7 @@
 package com.exkor.kittyaddon.kitty;
 
+import com.exkor.kittyaddon.compat.Mc;
+
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -15,7 +17,6 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import org.lwjgl.sdl.SDLMouse;
 
 /** A paw print instead of the mouse cursor in KittyAddon's own screens. */
 public final class PawCursor {
@@ -69,12 +70,7 @@ public final class PawCursor {
 			return;
 		}
 		hidden = hide;
-		// 26.3 runs on SDL instead of GLFW
-		if (hide) {
-			SDLMouse.SDL_HideCursor();
-		} else {
-			SDLMouse.SDL_ShowCursor();
-		}
+		Mc.setCursorHidden(Minecraft.getInstance(), hide);
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics, int x, int y) {

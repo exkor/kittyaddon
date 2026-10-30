@@ -4,12 +4,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"AbstractContainerScreenAccessor",
-		"ClientClockInstanceMixin",
-		"ClientClockManagerMixin",
 		"LevelMixin",
 		"FogRendererMixin",
 		"LightmapMixin",
-		"SkyRendererMixin",
 		"EntityMixin",
 		"GameRendererMixin",
 		"MinecraftMixin"

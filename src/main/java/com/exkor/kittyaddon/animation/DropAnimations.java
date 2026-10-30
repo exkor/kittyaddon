@@ -1,5 +1,7 @@
 package com.exkor.kittyaddon.animation;
 
+import com.exkor.kittyaddon.compat.Mc;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -79,9 +81,7 @@ public final class DropAnimations {
 				}
 			}
 			if (config.shouldPopup(current.tier())) {
-				if (client.player != null) {
-					client.player.displayItemActivation(current.icon());
-				}
+				Mc.displayItemActivation(client, current.icon());
 			}
 		}
 		current.render(graphics);

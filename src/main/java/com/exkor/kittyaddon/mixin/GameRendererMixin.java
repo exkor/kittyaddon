@@ -1,5 +1,7 @@
 package com.exkor.kittyaddon.mixin;
 
+import com.exkor.kittyaddon.compat.Mc;
+
 import com.exkor.kittyaddon.animation.ScreenShake;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -19,6 +21,6 @@ public class GameRendererMixin {
 			return;
 		}
 		poseStack.translate(ScreenShake.offsetX(), ScreenShake.offsetY(), 0F);
-		poseStack.rotate(Axis.ZP.rotationDegrees(ScreenShake.roll()));
+		Mc.rotate(poseStack, Axis.ZP.rotationDegrees(ScreenShake.roll()));
 	}
 }

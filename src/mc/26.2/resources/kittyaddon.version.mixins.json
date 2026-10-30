@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.exkor.kittyaddon.mixin.version",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientClockManagerMixin",
+		"SkyRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,5 +1,7 @@
 package com.exkor.kittyaddon;
 
+import com.exkor.kittyaddon.compat.Mc;
+
 import com.exkor.kittyaddon.animation.ChestReveal;
 import com.exkor.kittyaddon.animation.Overlay;
 import com.exkor.kittyaddon.config.KittyConfig;
@@ -55,10 +57,10 @@ public class KittyAddon implements ClientModInitializer {
 
 	private static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(id("main"));
 	private static final KeyMapping CLICK_GUI = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.kittyaddon.click_gui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, KEY_CATEGORY));
+			"key.kittyaddon.click_gui", Mc.KEYBOARD, InputConstants.KEY_RSHIFT, KEY_CATEGORY));
 
 	private static final KeyMapping DROP_INVENTORY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.kittyaddon.drop_inventory", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), KEY_CATEGORY));
+			"key.kittyaddon.drop_inventory", Mc.KEYBOARD, InputConstants.UNKNOWN.getValue(), KEY_CATEGORY));
 
 	@Override
 	public void onInitializeClient() {
