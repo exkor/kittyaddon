@@ -120,6 +120,7 @@ public final class Slayer {
 		} else if (state == State.BOSS && next != State.BOSS && lastQuest != null) {
 			long time = Util.getMillis() - bossSpawnMs;
 			lastKillMs = time;
+			com.exkor.kittyaddon.fm.slayer.SlayerProfit.onKill(lastQuest);
 			List<Long> history = data.killHistory.computeIfAbsent(lastQuest, q -> new ArrayList<>());
 			history.add(time);
 			if (history.size() > MAX_HISTORY) {

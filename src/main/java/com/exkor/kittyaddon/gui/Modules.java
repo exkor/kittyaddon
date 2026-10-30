@@ -78,6 +78,15 @@ public final class Modules {
 					v -> { cfg().bossHighlight = v; cfg().minibossHighlight = v; }, List.of(
 							new Setting.Bool("Boss", "Outline your own boss", () -> cfg().bossHighlight, v -> cfg().bossHighlight = v),
 							new Setting.Bool("Minibosses", "Outline slayer minibosses", () -> cfg().minibossHighlight, v -> cfg().minibossHighlight = v))),
+			new Module("SlayerProfit", Category.SLAYER, "Bosses, quest costs, drop value and profit per hour (move it with Edit HUD)",
+					() -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfit,
+					v -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfit = v, List.of(
+							new Setting.Bool("PerHour", "Profit and bosses per hour",
+									() -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitPerHour,
+									v -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitPerHour = v),
+							new Setting.Bool("Drops", "List the most valuable drops",
+									() -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitShowDrops,
+									v -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitShowDrops = v))),
 			new Module("BossHelper", Category.SLAYER, "Voidgloom beacons/heads/hits, Blaze attunement + dagger, Rift twinclaws/steak/ichor",
 					() -> cfg().bossHelper, v -> cfg().bossHelper = v, List.of()),
 			new Module("RngMeter", Category.SLAYER, "Progress toward your selected slayer RNG meter drop",

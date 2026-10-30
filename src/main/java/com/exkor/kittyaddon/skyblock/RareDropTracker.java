@@ -145,6 +145,7 @@ public final class RareDropTracker {
 			OverdueTracker.onDrop(item);
 			String source = chest ? "chest" : info != null && info.crop() ? "crop" : !key.equals(item) ? "pet" : "drop";
 			DropLog.record(item, tier, source, chance, meter, priceId);
+			com.exkor.kittyaddon.fm.slayer.SlayerProfit.onDrop(item, priceId);
 		}
 		if (info != null && info.crop() && !KittyConfig.get().cropAnimations) {
 			return;

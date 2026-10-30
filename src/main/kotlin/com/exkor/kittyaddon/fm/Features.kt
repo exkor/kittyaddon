@@ -33,6 +33,7 @@ object Features {
         com.exkor.kittyaddon.fm.kuudra.Kuudra.init()
         com.exkor.kittyaddon.fm.diana.Diana.init()
         com.exkor.kittyaddon.fm.garden.Garden.init()
+        com.exkor.kittyaddon.fm.slayer.SlayerProfit.init()
         // Visitor shopping list beside the Bazaar
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register { _, screen, _, _ ->
             if (screen is net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<*>) {

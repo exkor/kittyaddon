@@ -69,6 +69,11 @@ final class KittyAddonCommand {
 				.then(literal("config").executes(KittyAddonCommand::openConfig))
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("fishing").executes(KittyAddonCommand::fishing))
+				.then(literal("slayer").then(literal("reset").executes(ctx -> {
+					com.exkor.kittyaddon.fm.slayer.SlayerProfit.reset();
+					ctx.getSource().sendFeedback(Component.literal("Slayer profit session reset").withStyle(ChatFormatting.GREEN));
+					return 1;
+				})))
 				.then(literal("farming").then(literal("reset").executes(ctx -> {
 					FarmingTracker.reset();
 					ctx.getSource().sendFeedback(Component.literal("Farming session reset").withStyle(ChatFormatting.GREEN));

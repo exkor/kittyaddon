@@ -41,6 +41,10 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3 and 26.2). Purely vi
 - World tab (client-side): sky and fog tint, fullbright, weather override (clear / rain / thunder) and a time changer
 - Settings menu (Right Shift): columns of feature cards with switches, dropdowns, sliders, color pickers and search,
   adapted from FishMod's /fm menu. The old draggable panels are still there (Client > ClickGUI > Style, or the Panels button)
+- Mining, Rift, Kuudra, Diana and Garden columns adapted from FishMod (Crystal Nucleus boxes, mineshaft pity, fossil
+  solver, commissions, Rift helpers, Kuudra splits/supplies/build, Diana burrow guessing and rare mobs, visitor
+  shopping list, crop milestones and more). Move their HUDs with Edit HUD in the menu
+- Slayer profit tracker: bosses, quest costs, drop value and profit per hour (`/kittyaddon slayer reset`)
 - Accent colors / rainbow, watermark and ArrayList HUD
 
 ## Requirements
@@ -84,5 +88,5 @@ repo (sea creature catch messages). Rerun after big SkyBlock updates.
 
 ## Credits
 
-The settings menu and its renderer are adapted from [FishMod](https://github.com/Redfish247/FishModDungeons) (CC0 1.0).
+The settings menu, its renderer and the Mining, Rift, Kuudra, Diana and Garden features are adapted from [FishMod](https://github.com/Redfish247/FishModDungeons) (CC0 1.0).
 The Inter font is under the SIL Open Font License (`assets/kittyaddon/fonts/Inter-OFL.txt`).
