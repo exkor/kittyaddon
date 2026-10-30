@@ -11,7 +11,8 @@
 		"LightmapMixin",
 		"EntityMixin",
 		"GameRendererMixin",
-		"MinecraftMixin"
+		"MinecraftMixin",
+		"SoundManagerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

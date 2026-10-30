@@ -2422,6 +2422,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
             "Rift" to "Rift dimension helpers",
             "Kuudra" to "Crimson Isle boss run tools",
             "Diana" to "Mythological event tools",
+            "Garden" to "Garden farming tools",
         )
         private const val HEADER_STRIP_H = 3
         private const val MIN_COLUMN_W = 172
