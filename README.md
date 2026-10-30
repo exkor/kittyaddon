@@ -1,6 +1,6 @@
 # KittyAddon
 
-Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.1.2). Purely visual: no automation.
+Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3). Purely visual: no automation.
 
 - Tiered rare drop animations (rare → RNGesus) with real odds, item popup and live price
 - Pet drops tiered per rarity, Rare Crops (Harvest Feast, Cropie, ...) on a per-crop scale

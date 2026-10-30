@@ -66,9 +66,9 @@ public final class Pests {
 		}
 		String place = where.equals("The Barn") ? where : "Plot " + where;
 		Minecraft client = Minecraft.getInstance();
-		client.gui.setTimes(3, 30, 8);
-		client.gui.setTitle(Component.literal(count > 1 ? count + " PESTS!" : "PEST!").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
-		client.gui.setSubtitle(Component.literal(place).withStyle(ChatFormatting.GRAY));
+		client.gui.hud.setTimes(3, 30, 8);
+		client.gui.hud.setTitle(Component.literal(count > 1 ? count + " PESTS!" : "PEST!").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+		client.gui.hud.setSubtitle(Component.literal(place).withStyle(ChatFormatting.GRAY));
 		if (config.sounds) {
 			client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), 0.8F, 0.8F));
 		}

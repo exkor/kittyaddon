@@ -33,7 +33,7 @@ public final class ClientHud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
-		if (client.options.hideGui || client.getDebugOverlay().showDebugScreen()) {
+		if (client.gui.hud.isHidden() || client.getDebugOverlay().showDebugScreen()) {
 			return;
 		}
 		long now = Util.getMillis();

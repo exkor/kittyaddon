@@ -15,7 +15,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 /** A paw print instead of the mouse cursor in KittyAddon's own screens. */
 public final class PawCursor {
@@ -69,8 +69,12 @@ public final class PawCursor {
 			return;
 		}
 		hidden = hide;
-		GLFW.glfwSetInputMode(Minecraft.getInstance().getWindow().handle(), GLFW.GLFW_CURSOR,
-				hide ? GLFW.GLFW_CURSOR_HIDDEN : GLFW.GLFW_CURSOR_NORMAL);
+		// 26.3 runs on SDL instead of GLFW
+		if (hide) {
+			SDLMouse.SDL_HideCursor();
+		} else {
+			SDLMouse.SDL_ShowCursor();
+		}
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics, int x, int y) {

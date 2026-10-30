@@ -42,6 +42,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 
 /**
  * /kittyaddon [config] — click GUI (also Right Shift).
@@ -315,7 +316,7 @@ final class KittyAddonCommand {
 			case CRAZY_RARE -> ChatFormatting.GOLD;
 			case RNGESUS -> ChatFormatting.LIGHT_PURPLE;
 		};
-		DropAnimations.play(tier, name, rarity.getColor(), null, DropChances.id(name));
+		DropAnimations.play(tier, name, TextColor.fromLegacyFormat(rarity).getValue(), null, DropChances.id(name));
 		ctx.getSource().sendFeedback(Component.literal("Playing " + tier.name().toLowerCase(Locale.ROOT) + " animation").withStyle(ChatFormatting.GRAY));
 		return 1;
 	}

@@ -36,7 +36,7 @@ public final class FarmingHud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
-		if (client.options.hideGui || client.player == null || !Garden.inGarden()) {
+		if (client.gui.hud.isHidden() || client.player == null || !Garden.inGarden()) {
 			return;
 		}
 		KittyConfig config = KittyConfig.get();

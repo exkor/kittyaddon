@@ -280,7 +280,7 @@ public final class Kitty {
 			message.append(Component.literal(" Unlocked: " + String.join(", ", unlocks) + " (/kittyaddon kitty)")
 					.withStyle(ChatFormatting.GRAY).withStyle(s -> s.withBold(false)));
 		}
-		Minecraft.getInstance().gui.getChat().addClientSystemMessage(message);
+		Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(message);
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.6F, 0.6F));
 	}
 
@@ -288,7 +288,7 @@ public final class Kitty {
 		KittyData data = KittyData.get();
 		if (data.unlocked.add(accessory.name())) {
 			dirty = true;
-			Minecraft.getInstance().gui.getChat().addClientSystemMessage(Component.literal(data.name + " unlocked the " + accessory.label
+			Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(Component.literal(data.name + " unlocked the " + accessory.label
 					+ "! Put it on in /kittyaddon kitty").withStyle(ChatFormatting.LIGHT_PURPLE));
 		}
 	}
@@ -427,7 +427,7 @@ public final class Kitty {
 		Minecraft client = Minecraft.getInstance();
 		KittyConfig config = KittyConfig.get();
 		// During a case opening it's on the case instead
-		if (!config.kitty || client.options.hideGui || client.player == null || CaseOpening.isActive()) {
+		if (!config.kitty || client.gui.hud.isHidden() || client.player == null || CaseOpening.isActive()) {
 			return;
 		}
 		long now = Util.getMillis();

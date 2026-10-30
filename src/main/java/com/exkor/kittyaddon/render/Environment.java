@@ -3,6 +3,8 @@ package com.exkor.kittyaddon.render;
 import com.exkor.kittyaddon.config.KittyConfig;
 
 import net.minecraft.util.Mth;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 import org.joml.Vector4f;
 
 /**
@@ -15,14 +17,17 @@ public final class Environment {
 	private Environment() {
 	}
 
-	/** Sky color (RGB, alpha kept) blended toward the sky tint. */
-	public static int skyColor(int argb) {
+	/** Sky color (0..1 RGB) blended toward the sky tint. */
+	public static Vector3fc skyColor(Vector3fc color) {
 		KittyConfig config = KittyConfig.get();
 		if (!config.environment || !config.skyTint) {
-			return argb;
+			return color;
 		}
 		int tint = Cosmetics.color(config.skyRainbow, config.skyColor, net.minecraft.util.Util.getMillis(), 0);
-		return argb & 0xFF000000 | blend(argb & 0xFFFFFF, tint, config.tintStrength);
+		float t = config.tintStrength;
+		return new Vector3f(Mth.lerp(t, color.x(), (tint >> 16 & 0xFF) / 255F),
+				Mth.lerp(t, color.y(), (tint >> 8 & 0xFF) / 255F),
+				Mth.lerp(t, color.z(), (tint & 0xFF) / 255F));
 	}
 
 	/** Fog color (0..1 RGBA) blended toward the fog tint. */
@@ -57,6 +62,19 @@ public final class Environment {
 			return -1;
 		}
 		return config.weather == Weather.THUNDER ? 1F : 0F;
+	}
+
+	/** The overworld's clock instance (weakly held, it's replaced when you change worlds). */
+	private static java.lang.ref.WeakReference<Object> overworldClock = new java.lang.ref.WeakReference<>(null);
+
+	public static void markOverworldClock(Object clock) {
+		if (overworldClock.get() != clock) {
+			overworldClock = new java.lang.ref.WeakReference<>(clock);
+		}
+	}
+
+	public static boolean isOverworldClock(Object clock) {
+		return overworldClock.get() == clock;
 	}
 
 	/** The overworld clock with the time of day swapped for the chosen one (days, and so moon phases, are kept). */

@@ -18,6 +18,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 
 /** Detects Hypixel rare drop and dungeon chest reward chat messages and triggers the matching animation. */
 public final class RareDropTracker {
@@ -186,8 +187,9 @@ public final class RareDropTracker {
 				char c = text.charAt(i);
 				if (c == '§' && i + 1 < text.length()) {
 					ChatFormatting format = ChatFormatting.getByCode(text.charAt(++i));
-					if (format != null && format.getColor() != null) {
-						current = format.getColor();
+					TextColor legacy = format != null ? TextColor.fromLegacyFormat(format) : null;
+					if (legacy != null) {
+						current = legacy.getValue();
 					}
 					continue;
 				}

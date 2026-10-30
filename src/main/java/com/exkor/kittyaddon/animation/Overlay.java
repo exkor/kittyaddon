@@ -41,7 +41,7 @@ public final class Overlay {
 	}
 
 	public static void renderHud(GuiGraphicsExtractor graphics, DeltaTracker delta) {
-		if (Minecraft.getInstance().screen == null) {
+		if (Minecraft.getInstance().gui.screen() == null) {
 			render(graphics);
 		}
 	}

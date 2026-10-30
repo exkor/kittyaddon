@@ -118,7 +118,7 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 		float above = config.chinaHat ? config.chinaHatHeight + 0.18F : 0.22F;
 		float bob = Mth.sin(now / 600F) * 0.02F;
 		poseStack.translate(0F, -0.5F - above + bob, 0F);
-		poseStack.mulPose(Axis.YP.rotationDegrees((now % 8000) / 8000F * 360F));
+		poseStack.rotate(Axis.YP.rotationDegrees((now % 8000) / 8000F * 360F));
 		float radius = config.haloSize;
 		float width = 0.045F + pulse * 0.05F;
 		int segments = 40;
@@ -155,7 +155,7 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 			poseStack.pushPose();
 			poseStack.translate(side * 0.16F, 0F, 0F);
 			float tilt = side * 12F + ((side < 0) == leftTwitches ? side * twitch : 0F);
-			poseStack.mulPose(Axis.ZP.rotationDegrees(tilt));
+			poseStack.rotate(Axis.ZP.rotationDegrees(tilt));
 			collector.submitCustomGeometry(poseStack, RenderTypes.debugQuads(), (pose, quads) -> {
 				float w = 0.1F;
 				float h = 0.22F;
@@ -210,7 +210,7 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 			poseStack.pushPose();
 			poseStack.translate(side * 0.06F, 0F, 0F);
 			// Swept back from the shoulders, opening and closing with the flap
-			poseStack.mulPose(Axis.YP.rotationDegrees(side * -(28F + flap)));
+			poseStack.rotate(Axis.YP.rotationDegrees(side * -(28F + flap)));
 			poseStack.scale(side * config.wingSize, config.wingSize, 1F);
 			collector.submitCustomGeometry(poseStack, RenderTypes.debugQuads(), (pose, quads) -> {
 				for (int i = 1; i < WING.length - 1; i++) {
@@ -243,7 +243,7 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 		poseStack.pushPose();
 		// Model space is upside down with the feet about 1.5 below the origin
 		poseStack.translate(0F, 1.49F, 0F);
-		poseStack.mulPose(Axis.YP.rotationDegrees((now % 6000) / 6000F * 360F));
+		poseStack.rotate(Axis.YP.rotationDegrees((now % 6000) / 6000F * 360F));
 		float radius = config.auraSize * (1F + pulse * 0.5F);
 		int segments = 48;
 		collector.submitCustomGeometry(poseStack, RenderTypes.debugQuads(), (pose, quads) -> {
@@ -271,8 +271,8 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 		getParentModel().body.translateAndRotate(poseStack);
 		poseStack.translate(0F, 0F, 0.135F);
 		// Same sway as the vanilla cape
-		poseStack.mulPose(Axis.XP.rotationDegrees(6F + state.capeLean / 2F + state.capeFlap));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(state.capeLean2 / 2F));
+		poseStack.rotate(Axis.XP.rotationDegrees(6F + state.capeLean / 2F + state.capeFlap));
+		poseStack.rotate(Axis.ZP.rotationDegrees(state.capeLean2 / 2F));
 		collector.submitCustomGeometry(poseStack, RenderTypes.debugQuads(), (pose, quads) -> {
 			int columns = 10;
 			int rows = 16;

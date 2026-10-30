@@ -111,9 +111,9 @@ public final class JacobContests {
 		if (until > 0 && until <= 60_000 && alertedFor != next.getKey()) {
 			alertedFor = next.getKey();
 			Minecraft client = Minecraft.getInstance();
-			client.gui.setTimes(5, 50, 10);
-			client.gui.setTitle(Component.literal("JACOB'S CONTEST").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
-			client.gui.setSubtitle(Component.literal(farming.label + " starts in 1 minute").withStyle(ChatFormatting.GRAY));
+			client.gui.hud.setTimes(5, 50, 10);
+			client.gui.hud.setTitle(Component.literal("JACOB'S CONTEST").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
+			client.gui.hud.setSubtitle(Component.literal(farming.label + " starts in 1 minute").withStyle(ChatFormatting.GRAY));
 			if (config.sounds) {
 				client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL.value(), 1.2F, 0.8F));
 			}

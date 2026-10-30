@@ -58,7 +58,7 @@ public final class ChinaHat extends RenderLayer<AvatarRenderState, PlayerModel> 
 		// Model space has y pointing down: the head's top is at -0.5, the hat floats just above it
 		poseStack.translate(0F, -0.5F - 0.06F, 0F);
 		if (config.chinaHatSpin) {
-			poseStack.mulPose(Axis.YP.rotationDegrees((now % 12000) / 12000F * 360F));
+			poseStack.rotate(Axis.YP.rotationDegrees((now % 12000) / 12000F * 360F));
 		}
 
 		float[] xs = new float[segments + 1];

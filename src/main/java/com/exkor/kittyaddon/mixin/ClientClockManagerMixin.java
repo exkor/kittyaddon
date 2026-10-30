@@ -10,13 +10,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Time changer: the overworld clock (which drives the sky, sun and light) reads the chosen time of day. */
+/** Time changer, part 1: remembers which clock instance is the overworld's (it drives the sky, sun and light). */
 @Mixin(ClientClockManager.class)
 public class ClientClockManagerMixin {
-	@Inject(method = "getTotalTicks", at = @At("RETURN"), cancellable = true)
-	private void kittyaddon$time(Holder<WorldClock> clock, CallbackInfoReturnable<Long> cir) {
+	@Inject(method = "getInstance(Lnet/minecraft/core/Holder;)Lnet/minecraft/client/ClientClockManager$ClientClockInstance;",
+			at = @At("RETURN"))
+	private void kittyaddon$overworld(Holder<WorldClock> clock, CallbackInfoReturnable<ClientClockManager.ClientClockInstance> cir) {
 		if (clock.is(WorldClocks.OVERWORLD)) {
-			cir.setReturnValue(Environment.clockTicks(cir.getReturnValueJ()));
+			Environment.markOverworldClock(cir.getReturnValue());
 		}
 	}
 }

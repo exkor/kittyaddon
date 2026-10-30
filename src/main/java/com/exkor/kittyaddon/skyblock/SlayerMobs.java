@@ -106,9 +106,9 @@ public final class SlayerMobs {
 			return;
 		}
 		Minecraft client = Minecraft.getInstance();
-		client.gui.setTimes(3, 25, 8);
-		client.gui.setTitle(Component.literal("MINIBOSS").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
-		client.gui.setSubtitle(Component.literal(miniboss).withStyle(ChatFormatting.GRAY));
+		client.gui.hud.setTimes(3, 25, 8);
+		client.gui.hud.setTitle(Component.literal("MINIBOSS").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+		client.gui.hud.setSubtitle(Component.literal(miniboss).withStyle(ChatFormatting.GRAY));
 		if (config.sounds) {
 			client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), 1.6F, 0.7F));
 		}

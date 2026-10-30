@@ -25,7 +25,7 @@ public final class OverdueHud {
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
 		KittyConfig config = KittyConfig.get();
-		if (!config.overdueHud || !SkyBlockState.isOnSkyBlock() || client.options.hideGui) {
+		if (!config.overdueHud || !SkyBlockState.isOnSkyBlock() || client.gui.hud.isHidden()) {
 			return;
 		}
 		OverdueTracker.Activity activity = OverdueTracker.currentActivity();

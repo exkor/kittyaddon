@@ -248,9 +248,9 @@ public final class BossMechanics {
 
 	private static void alert(String title, ChatFormatting color, String subtitle, SoundEvent sound) {
 		Minecraft client = Minecraft.getInstance();
-		client.gui.setTimes(0, 25, 5);
-		client.gui.setTitle(Component.literal(title).withStyle(color, ChatFormatting.BOLD));
-		client.gui.setSubtitle(Component.literal(subtitle).withStyle(ChatFormatting.GRAY));
+		client.gui.hud.setTimes(0, 25, 5);
+		client.gui.hud.setTitle(Component.literal(title).withStyle(color, ChatFormatting.BOLD));
+		client.gui.hud.setSubtitle(Component.literal(subtitle).withStyle(ChatFormatting.GRAY));
 		if (KittyConfig.get().sounds) {
 			client.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F, 0.9F));
 		}

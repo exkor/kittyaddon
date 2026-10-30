@@ -227,9 +227,9 @@ public final class Slayer {
 			return;
 		}
 		Minecraft client = Minecraft.getInstance();
-		client.gui.setTimes(5, 30, 10);
-		client.gui.setTitle(title);
-		client.gui.setSubtitle(subtitle);
+		client.gui.hud.setTimes(5, 30, 10);
+		client.gui.hud.setTitle(title);
+		client.gui.hud.setSubtitle(subtitle);
 		if (config.sounds) {
 			client.getSoundManager().play(spawn
 					? SimpleSoundInstance.forUI(SoundEvents.WITHER_SPAWN, 1.4F, 0.4F)

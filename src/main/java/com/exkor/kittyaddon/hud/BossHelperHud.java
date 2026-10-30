@@ -17,7 +17,7 @@ public final class BossHelperHud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
-		if (client.options.hideGui || client.player == null) {
+		if (client.gui.hud.isHidden() || client.player == null) {
 			return;
 		}
 		List<BossMechanics.Line> lines = BossMechanics.lines();

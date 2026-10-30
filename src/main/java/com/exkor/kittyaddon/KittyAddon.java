@@ -55,27 +55,27 @@ public class KittyAddon implements ClientModInitializer {
 
 	private static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(id("main"));
 	private static final KeyMapping CLICK_GUI = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.kittyaddon.click_gui", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, KEY_CATEGORY));
+			"key.kittyaddon.click_gui", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT, KEY_CATEGORY));
 
 	private static final KeyMapping DROP_INVENTORY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.kittyaddon.drop_inventory", InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), KEY_CATEGORY));
+			"key.kittyaddon.drop_inventory", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), KEY_CATEGORY));
 
 	@Override
 	public void onInitializeClient() {
 		KittyConfig.load();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (pendingScreen != null) {
-				client.setScreen(pendingScreen);
+				client.gui.setScreen(pendingScreen);
 				pendingScreen = null;
 			}
 			while (DROP_INVENTORY.consumeClick()) {
-				if (client.screen == null) {
-					client.setScreen(new DropInventoryScreen());
+				if (client.gui.screen() == null) {
+					client.gui.setScreen(new DropInventoryScreen());
 				}
 			}
 			while (CLICK_GUI.consumeClick()) {
-				if (client.screen == null) {
-					client.setScreen(new ClickGui());
+				if (client.gui.screen() == null) {
+					client.gui.setScreen(new ClickGui());
 				}
 			}
 			// Sidebar four times a second: often enough for boss spawn/kill times, cheap enough to not matter

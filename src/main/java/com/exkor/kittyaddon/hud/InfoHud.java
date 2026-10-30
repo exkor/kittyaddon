@@ -15,7 +15,7 @@ public final class InfoHud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
-		if (!KittyConfig.get().infoHud || !SkyBlockState.isOnSkyBlock() || client.options.hideGui) {
+		if (!KittyConfig.get().infoHud || !SkyBlockState.isOnSkyBlock() || client.gui.hud.isHidden()) {
 			return;
 		}
 

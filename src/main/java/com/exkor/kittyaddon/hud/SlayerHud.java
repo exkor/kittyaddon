@@ -43,7 +43,7 @@ public final class SlayerHud {
 
 	public static void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
 		Minecraft client = Minecraft.getInstance();
-		if (client.options.hideGui || height() == 0) {
+		if (client.gui.hud.isHidden() || height() == 0) {
 			return;
 		}
 		KittyConfig config = KittyConfig.get();

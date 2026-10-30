@@ -630,7 +630,7 @@ public final class CaseOpening {
 		graphics.fill(0, top - 15, width, top - 14, 0xFF000000 | THEME_PINK);
 		graphics.fill(0, top + panelHeight + 2, width, top + panelHeight + 3, 0xFF000000 | THEME_PINK);
 		graphics.centeredText(font, source.title(), centerX, top - 11, 0xFF000000 | THEME_PINK_PALE);
-		if (!landed && client.screen != null) {
+		if (!landed && client.gui.screen() != null) {
 			graphics.centeredText(font, "Click to skip", centerX, top + panelHeight + 6, 0xFF8A5C74);
 		}
 

@@ -79,7 +79,9 @@ public final class DropAnimations {
 				}
 			}
 			if (config.shouldPopup(current.tier())) {
-				client.gameRenderer.displayItemActivation(current.icon());
+				if (client.player != null) {
+					client.player.displayItemActivation(current.icon());
+				}
 			}
 		}
 		current.render(graphics);

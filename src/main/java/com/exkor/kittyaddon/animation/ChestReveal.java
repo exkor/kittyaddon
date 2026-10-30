@@ -268,7 +268,7 @@ public final class ChestReveal {
 		}
 		phase = Phase.DONE;
 		Minecraft client = Minecraft.getInstance();
-		heldMessages.forEach(message -> client.gui.getChat().addServerSystemMessage(message));
+		heldMessages.forEach(message -> client.gui.hud.getChat().addServerSystemMessage(message));
 		heldMessages.clear();
 	}
 

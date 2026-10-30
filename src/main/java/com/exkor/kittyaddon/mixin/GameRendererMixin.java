@@ -19,6 +19,6 @@ public class GameRendererMixin {
 			return;
 		}
 		poseStack.translate(ScreenShake.offsetX(), ScreenShake.offsetY(), 0F);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(ScreenShake.roll()));
+		poseStack.rotate(Axis.ZP.rotationDegrees(ScreenShake.roll()));
 	}
 }
