@@ -96,6 +96,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
             }
             columns.add(column)
         }
+        columns.addAll(com.exkor.kittyaddon.fm.Features.columns())
         run {
             val f = Feature("UI Customization", null, null)
             f.sub.add(SubcategoryHeader("Background"))
@@ -532,7 +533,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
     }
 
     private fun topBarButtonRects(): Array<IntArray> {
-        val labels = arrayOf("Panels", "Kitty", if (resetArmed) "Confirm?" else "Reset", "Save & Close")
+        val labels = arrayOf("Panels", "Edit HUD", if (resetArmed) "Confirm?" else "Reset", "Save & Close")
         val bh = 20
         val gap = 8
         val y = MARGIN - 2
@@ -553,7 +554,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
         val fw = sw(this.font, "Kitty", ws)
         sst(ctx, this.font, "Addon", MARGIN + fw, MARGIN, ACCENT, ws)
 
-        val labels = arrayOf("Panels", "Kitty", if (resetArmed) "Confirm?" else "Reset", "Save & Close")
+        val labels = arrayOf("Panels", "Edit HUD", if (resetArmed) "Confirm?" else "Reset", "Save & Close")
         val filled = booleanArrayOf(false, false, false, true)
         val accents = intArrayOf(ACCENT, ACCENT, if (resetArmed) 0xFFE05A5A.toInt() else ACCENT, ACCENT)
         val rects = topBarButtonRects()
@@ -975,7 +976,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
 
         val rects = topBarButtonRects()
         if (hovBtn(mx, my, rects[0][0], rects[0][1], rects[0][2], rects[0][3])) { KittyConfig.get().guiStyle = KittyConfig.GuiStyle.PANELS; KittyConfig.save(); Minecraft.getInstance().gui.setScreen(com.exkor.kittyaddon.gui.ClickGui()); return true }
-        if (hovBtn(mx, my, rects[1][0], rects[1][1], rects[1][2], rects[1][3])) { KittyConfig.save(); Minecraft.getInstance().gui.setScreen(com.exkor.kittyaddon.kitty.KittyScreen()); return true }
+        if (hovBtn(mx, my, rects[1][0], rects[1][1], rects[1][2], rects[1][3])) { KittyConfig.save(); com.exkor.kittyaddon.fm.FishHudEditor.open(this); return true }
         if (hovBtn(mx, my, rects[2][0], rects[2][1], rects[2][2], rects[2][3])) {
             if (resetArmed) { resetAllColumns(); resetArmed = false }
             else { resetArmed = true; resetArmedAt = System.currentTimeMillis() }
@@ -2277,6 +2278,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
             "World" to "Sky, light, weather & time",
             "HUD" to "On-screen elements",
             "Client" to "Menu, kitty & extras",
+            "Mining" to "Mines, Hollows & Glacite",
         )
         private const val HEADER_STRIP_H = 3
         private const val MIN_COLUMN_W = 172
@@ -2375,7 +2377,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
 
         /** The KittyAddon module's description, shown under its name. */
         private fun descFor(name: String): String =
-            Modules.ALL.firstOrNull { it.name() == name }?.description() ?: if (name == "UI Customization") "Colors, animations and size of this menu" else ""
+            Modules.ALL.firstOrNull { it.name() == name }?.description() ?: com.exkor.kittyaddon.fm.Features.describe(name) ?: if (name == "UI Customization") "Colors, animations and size of this menu" else ""
 
         private fun makeButtonInput(name: String, prop: KMutableProperty0<String>): InputSetting {
             val s = InputSetting(name, "", prop)

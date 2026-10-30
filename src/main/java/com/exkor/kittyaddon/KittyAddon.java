@@ -121,6 +121,7 @@ public class KittyAddon implements ClientModInitializer {
 		PawCursor.register();
 		ChinaHat.register();
 		Cosmetics.register();
+		com.exkor.kittyaddon.fm.Features.init();
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Kitty.flush());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> Kitty.flush());
 

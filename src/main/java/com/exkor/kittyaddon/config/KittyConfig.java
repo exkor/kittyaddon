@@ -309,6 +309,7 @@ public final class KittyConfig {
 	}
 
 	public static void save() {
+		com.exkor.kittyaddon.fm.FmConfig.save();
 		try (Writer writer = Files.newBufferedWriter(FILE)) {
 			GSON.toJson(instance, writer);
 		} catch (Exception e) {
