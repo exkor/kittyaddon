@@ -15,4 +15,7 @@ public interface AbstractContainerScreenAccessor {
 
 	@Accessor("imageWidth")
 	int kittyaddon$imageWidth();
+
+	@Accessor("hoveredSlot")
+	net.minecraft.world.inventory.Slot kittyaddon$hoveredSlot();
 }

@@ -1790,6 +1790,146 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
         }
     }
 
+    class SoundSearchSetting(
+        name: String,
+        desc: String,
+        private val valueGetter: () -> String,
+        private val valueSetter: (String) -> Unit,
+        private val volumePct: (() -> Int)? = null,
+        private val pitchGetter: (() -> Double)? = null,
+    ) : InputSetting(name, desc, { "" }, { }) {
+
+        private var query = ""
+        private var cacheKey: String? = null
+        private var cached: List<String> = emptyList()
+        private val rowRects = ArrayList<Pair<IntArray, String>>()
+        private var testRect: IntArray? = null
+
+        private fun preview() {
+            val vol = (volumePct?.invoke() ?: 100).coerceIn(0, 500) / 100f
+            val pit = (pitchGetter?.invoke() ?: 1.0).toFloat().coerceIn(0f, 2f)
+            try {
+                com.exkor.kittyaddon.fm.Misc.sendSound(com.exkor.kittyaddon.fm.SoundManager.preset(valueGetter()), vol, pit)
+            } catch (t: Throwable) {
+                FishDiag.fail("FishModScreen.34", "sound preview failed for '${valueGetter()}'", t)
+            }
+        }
+
+        override fun initField(tr: Font) {
+            if (textField == null) {
+                val tf = EditBox(tr, 0, 0, INPUT_W, INPUT_H, Component.empty())
+                tf.setMaxLength(128)
+                tf.value = ""
+                tf.setResponder { s -> query = s }
+                textField = tf
+            }
+        }
+
+        private fun matches(): List<String> {
+            val cur = valueGetter()
+            val key = "${query.trim().lowercase()}|$cur"
+            cacheKey?.let { if (it == key) return cached }
+            val q = query.trim().lowercase().replace(' ', '_')
+            val out = if (q.isEmpty()) {
+                (listOf(cur).filter { it.isNotBlank() && ':' in it } +
+                    com.exkor.kittyaddon.fm.SoundManager.shortlist).distinct().take(10)
+            } else {
+                com.exkor.kittyaddon.fm.SoundManager.allSoundIds.asSequence()
+                    .filter { it.contains(q) }
+                    .sortedWith(compareBy({ !it.substringAfter(':').startsWith(q) }, { it.length }, { it }))
+                    .take(10).toList()
+            }
+            cacheKey = key; cached = out
+            return out
+        }
+
+        private fun browseList(): List<String> {
+            val q = query.trim().lowercase().replace(' ', '_')
+            val all = com.exkor.kittyaddon.fm.SoundManager.allSoundIds
+            return if (q.isEmpty()) all.sorted()
+            else all.filter { it.contains(q) }
+                .sortedWith(compareBy({ !it.substringAfter(':').startsWith(q) }, { it.length }, { it }))
+        }
+
+        override fun onScroll(mx: Int, my: Int, leftX: Int, rightX: Int, sy: Int, dir: Int): Boolean {
+            if (my > sy + 24) return false
+            val list = browseList()
+            if (list.isEmpty()) return false
+            val cur = valueGetter()
+            val idx = list.indexOf(cur).let { if (it < 0) list.indexOf("minecraft:$cur") else it }
+            val next = if (idx < 0) (if (dir > 0) 0 else list.size - 1)
+            else ((idx + dir) % list.size + list.size) % list.size
+            valueSetter(list[next])
+            com.exkor.kittyaddon.fm.SoundManager.play(com.exkor.kittyaddon.fm.SoundManager.preset(list[next]), 1f, 1f)
+            cacheKey = null
+            return true
+        }
+
+        override fun getHeight(): Int = 28 + matches().size * OPTION_H + 4
+
+        override fun render(ctx: GuiGraphicsExtractor, leftX: Int, rightX: Int, sy: Int, mx: Int, my: Int, tr: Font) {
+            initField(tr)
+            st(ctx, tr, name, leftX + 2, sy + 1, TEXT_COLOR)
+            val btnW = stw(tr, "Test") + 14
+            val btnH = 11
+            val btnX = rightX - btnW - 2
+            val btnHov = mx >= btnX && mx <= btnX + btnW && my >= sy && my <= sy + btnH
+            roundedRect(ctx, btnX, sy, btnW, btnH, btnH / 2, if (btnHov) ACCENT else TRACK_OFF)
+            st(ctx, tr, "Test", btnX + 7, sy + 2, TEXT_COLOR)
+            testRect = intArrayOf(btnX, sy, btnX + btnW, sy + btnH)
+            val cur = valueGetter()
+            if (cur.isNotBlank()) {
+                val nameEnd = leftX + 2 + stw(tr, name) + 8
+                val avail = btnX - 6 - nameEnd
+                var shown = cur.removePrefix("minecraft:")
+                if (stw(tr, shown) > avail) {
+                    while (shown.length > 1 && stw(tr, "…$shown") > avail) shown = shown.substring(1)
+                    shown = "…$shown"
+                }
+                if (avail >= stw(tr, "…")) st(ctx, tr, shown, btnX - 6 - stw(tr, shown), sy + 1, ACCENT_HOVER)
+            }
+            val ix = leftX + 2
+            val iy = sy + 12
+            val fieldW = rightX - leftX - 4
+            nvgTextField(textField!!, ix, iy, fieldW, INPUT_H)
+            rowRects.clear()
+            var ry = iy + INPUT_H + 2
+            for (id in matches()) {
+                val hov = mx >= leftX + 2 && mx <= rightX - 2 && my >= ry && my <= ry + OPTION_H
+                if (hov) roundedRect(ctx, leftX + 4, ry + 1, rightX - leftX - 8, OPTION_H - 2, 4, ROW_HOVER)
+                val sel = id == cur
+                val short = id.removePrefix("minecraft:")
+                st(ctx, tr, short, leftX + 10, ry + (OPTION_H - 8) / 2,
+                    if (sel) ACCENT_HOVER else if (hov) TEXT_COLOR else SUBTEXT_COLOR)
+                rowRects.add(intArrayOf(leftX + 2, ry, rightX - 2, ry + OPTION_H) to id)
+                ry += OPTION_H
+            }
+        }
+
+        override fun onClick(mx: Int, my: Int, leftX: Int, rightX: Int, sy: Int, btn: Int): Boolean {
+            testRect?.let { r ->
+                if (mx >= r[0] && mx <= r[2] && my >= r[1] && my <= r[3]) { preview(); return true }
+            }
+            val ix = leftX + 2
+            val iy = sy + 12
+            val fieldW = rightX - leftX - 4
+            if (mx >= ix && mx <= ix + fieldW && my >= iy && my <= iy + INPUT_H) {
+                textField?.let { it.setFocused(true); val n = it.value.length; it.cursorPosition = n; it.setHighlightPos(n) }
+                return true
+            }
+            for ((r, id) in rowRects) {
+                if (mx >= r[0] && mx <= r[2] && my >= r[1] && my <= r[3]) {
+                    valueSetter(id)
+                    com.exkor.kittyaddon.fm.SoundManager.play(com.exkor.kittyaddon.fm.SoundManager.preset(id), 1f, 1f)
+                    cacheKey = null
+                    return true
+                }
+            }
+            return false
+        }
+    }
+
+
     class LimitedInputSetting(name: String, desc: String, val maxVisible: Int, getter: () -> String, setter: (String) -> Unit) :
         InputSetting("", desc, getter, capWrapper(setter, maxVisible)) {
         val displayLabel: String = name
@@ -2279,6 +2419,9 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
             "HUD" to "On-screen elements",
             "Client" to "Menu, kitty & extras",
             "Mining" to "Mines, Hollows & Glacite",
+            "Rift" to "Rift dimension helpers",
+            "Kuudra" to "Crimson Isle boss run tools",
+            "Diana" to "Mythological event tools",
         )
         private const val HEADER_STRIP_H = 3
         private const val MIN_COLUMN_W = 172

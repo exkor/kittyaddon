@@ -13,7 +13,10 @@ object FishHudEditor {
         val name: String, val gx: () -> Int, val sx: (Int) -> Unit, val gy: () -> Int, val sy: (Int) -> Unit,
         val w: Int, val h: Int, val gs: () -> Double, val ss: (Double) -> Unit, val on: () -> Boolean,
     ) {
-        val defaultX = gx(); val defaultY = gy()
+        // Read when the editor first opens: some HUDs work their position out from the window, which doesn't exist yet at startup
+        var defaultX = 0; var defaultY = 0
+        private var captured = false
+        fun captureDefaults() { if (!captured) { captured = true; defaultX = gx(); defaultY = gy() } }
     }
 
     @JvmField val huds = ArrayList<Hud>()
@@ -33,6 +36,8 @@ object FishHudEditor {
         private var grabY = 0
 
         override fun isPauseScreen() = false
+
+        override fun init() { huds.forEach { it.captureDefaults() } }
 
         private fun box(h: Hud): IntArray {
             val s = h.gs()

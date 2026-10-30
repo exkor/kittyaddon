@@ -40,4 +40,13 @@ public final class Mc {
 		var texture = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture();
 		return texture instanceof com.mojang.renderpearl.backend.opengl.GlTexture gl ? gl.glId() : 0;
 	}
+
+	/** A particle packet's speed. */
+	public static float particleSpeed(net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket packet) {
+		return packet.xMaxSpeed();
+	}
+
+	public static boolean isSwinging(net.minecraft.world.entity.LivingEntity entity) {
+		return ((com.exkor.kittyaddon.mixin.version.LivingEntitySwingAccessor) entity).kittyaddon$swingState().isSwinging();
+	}
 }

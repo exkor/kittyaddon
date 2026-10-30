@@ -94,7 +94,8 @@ fun interface WorldEvent { fun onWorld(): Boolean }
 fun interface LocationChangeEvent { fun onChange(loc: Location): Boolean }
 fun interface PacketEvent { fun onPacket(packet: net.minecraft.network.protocol.Packet<*>): Boolean }
 fun interface ParticleEvent { fun onParticle(packet: net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket): Boolean }
-fun interface PlaySoundEvent { fun onSound(packet: net.minecraft.network.protocol.game.ClientboundSoundPacket): Boolean }
+fun interface SoundPacketEvent { fun onSoundPacket(packet: net.minecraft.network.protocol.game.ClientboundSoundPacket): Boolean }
+fun interface PlaySoundEvent { fun onSound(soundEvent: SoundEvent, volume: Float, pitch: Float): Boolean }
 
 object Events {
     @JvmField val ON_GAME_MESSAGE = EventHandler<GameMessageEvent>()
@@ -103,6 +104,8 @@ object Events {
     @JvmField val ON_PACKET = EventHandler<PacketEvent>()
     @JvmField val ON_PARTICLE = EventHandler<ParticleEvent>()
     @JvmField val ON_SOUND = EventHandler<PlaySoundEvent>()
+    /** The whole sound packet (position included); returning true mutes it. */
+    @JvmField val ON_SOUND_PACKET = EventHandler<SoundPacketEvent>()
 
     @JvmStatic fun gameMessage(text: Component) { ON_GAME_MESSAGE.invoke { it.onMessage(text) } }
     @JvmStatic fun worldChange() { ON_WORLD_CHANGE.invoke { it.onWorld() } }
@@ -110,7 +113,8 @@ object Events {
     @JvmStatic fun packet(packet: net.minecraft.network.protocol.Packet<*>): Boolean {
         var cancel = ON_PACKET.invoke { it.onPacket(packet) }
         if (packet is net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket) cancel = ON_PARTICLE.invoke { it.onParticle(packet) } || cancel
-        if (packet is net.minecraft.network.protocol.game.ClientboundSoundPacket) cancel = ON_SOUND.invoke { it.onSound(packet) } || cancel
+        if (packet is net.minecraft.network.protocol.game.ClientboundSoundPacket) cancel = ON_SOUND.invoke { it.onSound(packet.sound.value(), packet.volume, packet.pitch) } || cancel
+        if (packet is net.minecraft.network.protocol.game.ClientboundSoundPacket) cancel = ON_SOUND_PACKET.invoke { it.onSoundPacket(packet) } || cancel
         return cancel
     }
 }
@@ -177,7 +181,7 @@ object Misc {
     @JvmStatic fun addChatMessage(text: Component) { Minecraft.getInstance().gui.hud.getChat().addClientSystemMessage(text) }
 
     /** Shows a title for about {@code ms} milliseconds, replacing whatever's on screen. */
-    @JvmStatic fun forceTitle(title: Component, subtitle: Component, ms: Int) {
+    @JvmStatic @JvmOverloads fun forceTitle(title: Component, subtitle: Component, ms: Int = 2000) {
         val hud = Minecraft.getInstance().gui.hud
         hud.setTimes(2, Math.max(ms / 50 - 6, 1), 4)
         hud.setTitle(title)
@@ -232,6 +236,8 @@ object ItemUtil {
 
 /** Item ids by display name and prices, through KittyAddon's price data. */
 object ItemsDb {
+    @JvmStatic fun isLoaded(): Boolean = true
+    @JvmStatic fun ensureLoaded() { }
     @JvmStatic fun idFor(name: String): String? = com.exkor.kittyaddon.skyblock.ItemValue.idOf(Constants.STRIP_COLOR_REGEX.replace(name, ""))
     /** Item data (tier etc.) isn't loaded in KittyAddon, so callers fall back to their defaults. */
     @JvmStatic fun get(id: String): JsonObject? = null
@@ -261,6 +267,11 @@ object SafeFiles {
     @JvmStatic fun quarantine(file: java.io.File, t: Throwable?) {
         KittyAddon.LOGGER.warn("Couldn't read {}, moved it aside", file, t)
         quarantine(file.toPath())
+    }
+
+    @JvmStatic fun quarantine(path: java.nio.file.Path, t: Throwable?) {
+        KittyAddon.LOGGER.warn("Couldn't read {}, moved it aside", path, t)
+        quarantine(path)
     }
 
     @JvmStatic fun quarantine(path: java.nio.file.Path) {
@@ -311,4 +322,112 @@ object DrawEvents {
 object Http {
     @JvmField val CLIENT: java.net.http.HttpClient = java.net.http.HttpClient.newBuilder()
         .connectTimeout(java.time.Duration.ofSeconds(10)).followRedirects(java.net.http.HttpClient.Redirect.NORMAL).build()
+}
+
+/**
+ * Player profile lookups. FishMod gets these through its own proxy server, which KittyAddon doesn't use, so lookups
+ * return nothing and features that need them (Rift nametag stats) stay empty.
+ */
+object HypixelApi {
+    @JvmStatic fun getMemberByName(name: String, callback: (JsonObject?) -> Unit) = callback(null)
+}
+
+object Roman {
+    private val VALUES = mapOf('I' to 1, 'V' to 5, 'X' to 10, 'L' to 50, 'C' to 100, 'D' to 500, 'M' to 1000)
+
+    @JvmStatic fun toInt(s: String): Int {
+        var total = 0
+        for (i in s.indices) {
+            val v = VALUES[s[i]] ?: return 0
+            val next = if (i + 1 < s.length) VALUES[s[i + 1]] ?: 0 else 0
+            total += if (v < next) -v else v
+        }
+        return total
+    }
+}
+
+/** FishMod's sound helper: named presets and plays gated by KittyAddon's Sounds setting. */
+object SoundManager {
+    private val PRESETS: Map<String, Any> = linkedMapOf(
+        "Note: Pling" to net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING, "Note: Harp" to net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HARP,
+        "Note: Bell" to net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL, "Note: Bass" to net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BASS,
+        "Blaze Hit" to net.minecraft.sounds.SoundEvents.BLAZE_HURT, "Fire Ignite" to net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE,
+        "Orb Pickup" to net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP, "Item Break" to net.minecraft.sounds.SoundEvents.ITEM_BREAK,
+        "Guardian Hit" to net.minecraft.sounds.SoundEvents.GUARDIAN_HURT, "Anvil Land" to net.minecraft.sounds.SoundEvents.ANVIL_LAND,
+        "Amethyst" to net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, "Arrow Hit" to net.minecraft.sounds.SoundEvents.ARROW_HIT,
+        "Arrow Hit Player" to net.minecraft.sounds.SoundEvents.ARROW_HIT_PLAYER, "Bow Shoot" to net.minecraft.sounds.SoundEvents.ARROW_SHOOT,
+        "Crit" to net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_CRIT, "Levelup" to net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP,
+        "Villager Yes" to net.minecraft.sounds.SoundEvents.VILLAGER_YES, "Dispenser" to net.minecraft.sounds.SoundEvents.DISPENSER_DISPENSE,
+        "Totem" to net.minecraft.sounds.SoundEvents.TOTEM_USE,
+    )
+
+    val allSoundIds: List<String> by lazy { net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.keySet().map { it.toString() }.sorted() }
+    val shortlist: List<String> = listOf("minecraft:block.note_block.pling", "minecraft:block.note_block.harp", "minecraft:block.note_block.bell",
+        "minecraft:entity.experience_orb.pickup", "minecraft:entity.player.levelup", "minecraft:block.anvil.land")
+
+    private fun resolve(v: Any?): SoundEvent = when (v) {
+        is SoundEvent -> v
+        is net.minecraft.core.Holder<*> -> v.value() as SoundEvent
+        else -> net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value()
+    }
+
+    @JvmStatic fun preset(name: String?): SoundEvent {
+        if (name.isNullOrBlank()) return net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value()
+        PRESETS[name]?.let { return resolve(it) }
+        val id = net.minecraft.resources.Identifier.tryParse(if (':' in name) name else "minecraft:$name")
+        return id?.let { net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.getOptional(it).orElse(null) } ?: net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value()
+    }
+
+    private val lastPlayed = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    @JvmStatic @JvmOverloads fun play(sound: SoundEvent, volume: Float = 1f, pitch: Float = 1f, key: String? = null, debounceMs: Long = 0L): Boolean {
+        if (key != null && debounceMs > 0L) {
+            val now = System.currentTimeMillis()
+            val prev = lastPlayed[key]
+            if (prev != null && now - prev < debounceMs) return false
+            lastPlayed[key] = now
+        }
+        Misc.sendSound(sound, volume, pitch)
+        return true
+    }
+
+    @JvmStatic @JvmOverloads fun play2D(sound: SoundEvent, volume: Float = 1f, pitch: Float = 1f, key: String? = null, debounceMs: Long = 0L): Boolean =
+        play(sound, volume, pitch, key, debounceMs)
+
+    @JvmStatic @JvmOverloads fun ping(key: String? = null, debounceMs: Long = 0L): Boolean =
+        play(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_PLING.value(), 1f, 2f, key, debounceMs)
+}
+
+/** An item's SkyBlock custom data tag. */
+fun ItemStack.fishmodCustomDataTag(): net.minecraft.nbt.CompoundTag? = get(DataComponents.CUSTOM_DATA)?.copyTag()
+
+/** 26.3 split particle speed per axis; Hypixel sends the same value on each. Shadowed by the member on 26.2. */
+val net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket.maxSpeed: Float
+    get() = com.exkor.kittyaddon.compat.Mc.particleSpeed(this)
+
+/** Whether the entity's arm is mid-swing. Shadowed by the member field on 26.2. */
+val net.minecraft.world.entity.LivingEntity.swinging: Boolean
+    get() = com.exkor.kittyaddon.compat.Mc.isSwinging(this)
+
+/** Runs tasks a number of ticks later on the client thread. */
+object Scheduler {
+    private class Task(val runnable: Runnable, var ticks: Int)
+    private val tasks = ArrayList<Task>()
+
+    @JvmStatic fun scheduleTask(runnable: Runnable, ticks: Int) { synchronized(tasks) { tasks.add(Task(runnable, ticks)) } }
+
+    @JvmStatic fun tick() {
+        val due = ArrayList<Task>()
+        synchronized(tasks) {
+            val it = tasks.iterator()
+            while (it.hasNext()) { val t = it.next(); if (--t.ticks <= 0) { due += t; it.remove() } }
+        }
+        for (t in due) try { t.runnable.run() } catch (e: Throwable) { KittyAddon.LOGGER.warn("Scheduled task failed", e) }
+    }
+}
+
+/** The key category for feature keybinds (Diana warps etc.). */
+object Keybinds {
+    private val CATEGORY by lazy { net.minecraft.client.KeyMapping.Category.register(com.exkor.kittyaddon.KittyAddon.id("features")) }
+    @JvmStatic fun category(): net.minecraft.client.KeyMapping.Category = CATEGORY
 }
