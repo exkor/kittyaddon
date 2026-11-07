@@ -1,6 +1,6 @@
 package com.exkor.kittyaddon.mixin.version;
 
-import com.exkor.kittyaddon.fishgui.MenuOverlay;
+import com.exkor.kittyaddon.menu.MenuOverlay;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

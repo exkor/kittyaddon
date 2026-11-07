@@ -5,7 +5,6 @@ import com.exkor.kittyaddon.compat.Mc;
 import com.exkor.kittyaddon.animation.ChestReveal;
 import com.exkor.kittyaddon.animation.Overlay;
 import com.exkor.kittyaddon.config.KittyConfig;
-import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.ClientHud;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.hud.BossHelperHud;
@@ -77,7 +76,7 @@ public class KittyAddon implements ClientModInitializer {
 			}
 			while (CLICK_GUI.consumeClick()) {
 				if (client.gui.screen() == null) {
-					client.gui.setScreen(ClickGui.open());
+					client.gui.setScreen(new com.exkor.kittyaddon.menu.KittyMenuScreen());
 				}
 			}
 			// Sidebar four times a second: often enough for boss spawn/kill times, cheap enough to not matter
@@ -121,7 +120,8 @@ public class KittyAddon implements ClientModInitializer {
 		PawCursor.register();
 		ChinaHat.register();
 		Cosmetics.register();
-		com.exkor.kittyaddon.fm.Features.init();
+		com.exkor.kittyaddon.features.Features.init();
+		com.exkor.kittyaddon.KittyClient.init();
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Kitty.flush());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> Kitty.flush());
 

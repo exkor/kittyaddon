@@ -18,8 +18,9 @@ import org.joml.Matrix3x2fStack;
 public class TrophyFishScreen extends Screen {
 	private static final int TOP = 64;
 	private static final int ROW = 24;
-	private static final int PINK = 0xFF4FA3;
-	private static final int PINK_PALE = 0xFFB3D9;
+	// Accent colors follow the settings menu's UI Customization
+	private static int pink() { return com.exkor.kittyaddon.menu.ScreenTheme.accentRgb(); }
+	private static int pinkPale() { return com.exkor.kittyaddon.menu.ScreenTheme.accentPaleRgb(); }
 	private static final int[] TIER_COLORS = {0xFF8A6A4A, 0xFFC0C0C0, 0xFFFFAA00, 0xFF55FFFF};
 
 	private double scroll;
@@ -35,7 +36,7 @@ public class TrophyFishScreen extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		graphics.fillGradient(0, 0, width, height, 0xF00B0A0D, 0xF0140A12);
+		graphics.fillGradient(0, 0, width, height, com.exkor.kittyaddon.menu.ScreenTheme.backdropTop(), com.exkor.kittyaddon.menu.ScreenTheme.backdropBottom());
 	}
 
 	@Override
@@ -45,7 +46,7 @@ public class TrophyFishScreen extends Screen {
 		pose.pushMatrix();
 		pose.translate(width / 2F, 8);
 		pose.scale(1.6F, 1.6F);
-		graphics.centeredText(font, Component.literal("TROPHY FISH").withStyle(ChatFormatting.BOLD), 0, 0, 0xFF000000 | PINK);
+		graphics.centeredText(font, Component.literal("TROPHY FISH").withStyle(ChatFormatting.BOLD), 0, 0, 0xFF000000 | pink());
 		pose.popMatrix();
 
 		List<String> fish = TrophyFish.names();
@@ -58,11 +59,11 @@ public class TrophyFishScreen extends Screen {
 		int total = fish.size() * TrophyFish.TIERS.size();
 		int barWidth = 200;
 		int barX = width / 2 - barWidth / 2;
-		graphics.fill(barX, 30, barX + barWidth, 38, 0xC0141216);
-		graphics.fill(barX, 30, barX + (int) (barWidth * (total == 0 ? 0 : have / (double) total)), 38, 0xFF000000 | PINK);
-		graphics.outline(barX, 30, barWidth, 8, 0xFF5A2840);
-		graphics.text(font, have + " / " + total + " tiers caught", barX + barWidth + 6, 30, 0xFF000000 | PINK_PALE, true);
-		graphics.fill(0, TOP - 6, width, TOP - 5, 0xFF000000 | PINK);
+		graphics.fill(barX, 30, barX + barWidth, 38, (0xC0000000 | com.exkor.kittyaddon.menu.ScreenTheme.cardBgRgb()));
+		graphics.fill(barX, 30, barX + (int) (barWidth * (total == 0 ? 0 : have / (double) total)), 38, 0xFF000000 | pink());
+		graphics.outline(barX, 30, barWidth, 8, com.exkor.kittyaddon.menu.ScreenTheme.TRACK);
+		graphics.text(font, have + " / " + total + " tiers caught", barX + barWidth + 6, 30, 0xFF000000 | pinkPale(), true);
+		graphics.fill(0, TOP - 6, width, TOP - 5, 0xFF000000 | pink());
 
 		int tableWidth = Math.min(width - 20, 420);
 		int left = (width - tableWidth) / 2;
@@ -106,7 +107,7 @@ public class TrophyFishScreen extends Screen {
 	/** Catches since the last Gold or Diamond of this fish against the pity limit. */
 	private void drawPity(GuiGraphicsExtractor graphics, int x, int y, int barWidth, int since, int pity, int color) {
 		float progress = Math.min(since / (float) pity, 1F);
-		graphics.fill(x, y + 9, x + barWidth, y + 13, 0xC0141216);
+		graphics.fill(x, y + 9, x + barWidth, y + 13, (0xC0000000 | com.exkor.kittyaddon.menu.ScreenTheme.cardBgRgb()));
 		graphics.fill(x, y + 9, x + (int) (barWidth * progress), y + 13, color);
 		String text = since + "/" + pity;
 		graphics.text(font, text, x, y - 1, progress >= 0.8F ? color : 0xFFAAAAAA, true);

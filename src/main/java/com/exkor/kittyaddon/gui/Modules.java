@@ -5,7 +5,6 @@ import java.util.Locale;
 
 import com.exkor.kittyaddon.animation.DropTier;
 import com.exkor.kittyaddon.config.KittyConfig;
-import com.exkor.kittyaddon.config.KittyConfig.Accent;
 import com.exkor.kittyaddon.config.KittyConfig.CasePick;
 import com.exkor.kittyaddon.config.KittyConfig.Popup;
 import com.exkor.kittyaddon.gui.Module.Category;
@@ -79,14 +78,14 @@ public final class Modules {
 							new Setting.Bool("Boss", "Outline your own boss", () -> cfg().bossHighlight, v -> cfg().bossHighlight = v),
 							new Setting.Bool("Minibosses", "Outline slayer minibosses", () -> cfg().minibossHighlight, v -> cfg().minibossHighlight = v))),
 			new Module("SlayerProfit", Category.SLAYER, "Bosses, quest costs, drop value and profit per hour (move it with Edit HUD)",
-					() -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfit,
-					v -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfit = v, List.of(
+					() -> com.exkor.kittyaddon.features.slayer.SlayerProfitSettings.slayerProfit,
+					v -> com.exkor.kittyaddon.features.slayer.SlayerProfitSettings.slayerProfit = v, List.of(
 							new Setting.Bool("PerHour", "Profit and bosses per hour",
-									() -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitPerHour,
-									v -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitPerHour = v),
+									() -> com.exkor.kittyaddon.features.slayer.SlayerProfitSettings.slayerProfitPerHour,
+									v -> com.exkor.kittyaddon.features.slayer.SlayerProfitSettings.slayerProfitPerHour = v),
 							new Setting.Bool("Drops", "List the most valuable drops",
-									() -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitShowDrops,
-									v -> com.exkor.kittyaddon.fm.slayer.SlayerProfitSettings.slayerProfitShowDrops = v))),
+									() -> com.exkor.kittyaddon.features.slayer.SlayerProfitSettings.slayerProfitShowDrops,
+									v -> com.exkor.kittyaddon.features.slayer.SlayerProfitSettings.slayerProfitShowDrops = v))),
 			new Module("BossHelper", Category.SLAYER, "Voidgloom beacons/heads/hits, Blaze attunement + dagger, Rift twinclaws/steak/ichor",
 					() -> cfg().bossHelper, v -> cfg().bossHelper = v, List.of()),
 			new Module("RngMeter", Category.SLAYER, "Progress toward your selected slayer RNG meter drop",
@@ -190,6 +189,7 @@ public final class Modules {
 							new Setting.Choice<>("Size", "Pixel size", List.of(1, 2, 3, 4),
 									() -> cfg().kittyScale, v -> cfg().kittyScale = v, v -> v + "x"),
 							new Setting.Bool("Name", "Show its name above it", () -> cfg().kittyShowName, v -> cfg().kittyShowName = v),
+							new Setting.Bool("OnMenus", "Sits on top of chests and other menus you open", () -> cfg().kittyOnMenus, v -> cfg().kittyOnMenus = v),
 							new Setting.Bool("CatCase", "Cat-shaped case with cat-eared reel cards", () -> cfg().kittyCase, v -> cfg().kittyCase = v),
 							new Setting.Bool("PawDrops", "Paw prints and a yarn title instead of confetti", () -> cfg().kittyDrops, v -> cfg().kittyDrops = v),
 							new Setting.Bool("Meows", "Meows, purrs and yowls instead of the drop and case sounds", () -> cfg().kittySounds, v -> cfg().kittySounds = v))),
@@ -197,11 +197,10 @@ public final class Modules {
 
 			new Module("ClickGUI", Category.CLIENT, "This menu. Open with Right Shift or /kittyaddon",
 					() -> true, null, List.of(
-							new Setting.Choice<>("Color", "Accent color", List.of(Accent.values()),
-									() -> cfg().accent, v -> cfg().accent = v, a -> a.label),
+							new Setting.ColorPick("Color", "Accent color for the HUD", () -> cfg().accentColor, v -> cfg().accentColor = v),
+							new Setting.Bool("Rainbow", "Scrolling rainbow instead of the color", () -> cfg().accentRainbow, v -> cfg().accentRainbow = v),
 							new Setting.Number("RainbowSpeed", "Seconds per rainbow cycle", 1, 10, 0.5,
 									() -> cfg().rainbowSeconds, v -> cfg().rainbowSeconds = (float) v, v -> String.format(Locale.ROOT, "%.1fs", v)),
-							new Setting.Bool("KittyTheme", "Pastel panels with cat ears and paw print toggles", () -> cfg().kittyTheme, v -> cfg().kittyTheme = v),
 							new Setting.Bool("PawCursor", "Paw print cursor in KittyAddon screens", () -> cfg().pawCursor, v -> cfg().pawCursor = v))),
 			new Module("Overdue", Category.DROPS, "Attempts since your last rare drop vs. its odds (/kittyaddon overdue)",
 					() -> cfg().overdueHud, v -> cfg().overdueHud = v, List.of()),

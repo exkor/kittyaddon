@@ -19,7 +19,6 @@ import com.exkor.kittyaddon.config.KittyConfig;
 import com.exkor.kittyaddon.skyblock.DropChances;
 import com.exkor.kittyaddon.skyblock.FarmingTracker;
 import com.exkor.kittyaddon.skyblock.DropLog;
-import com.exkor.kittyaddon.gui.ClickGui;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.gui.KillStatsScreen;
 import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
@@ -70,7 +69,7 @@ final class KittyAddonCommand {
 				.then(literal("overdue").executes(KittyAddonCommand::overdue))
 				.then(literal("fishing").executes(KittyAddonCommand::fishing))
 				.then(literal("slayer").then(literal("reset").executes(ctx -> {
-					com.exkor.kittyaddon.fm.slayer.SlayerProfit.reset();
+					com.exkor.kittyaddon.features.slayer.SlayerProfit.reset();
 					ctx.getSource().sendFeedback(Component.literal("Slayer profit session reset").withStyle(ChatFormatting.GREEN));
 					return 1;
 				})))
@@ -99,10 +98,10 @@ final class KittyAddonCommand {
 										})))
 						.then(argument("mood", StringArgumentType.word())
 								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[] {"happy", "wild", "pet", "sleep",
-										"scared", "sad", "walk", "butterfly", "hungry", "levelup"}, builder))
+										"scared", "sad", "walk", "butterfly", "hungry", "levelup", "gift", "knock", "dead", "inquisitor", "kuudra", "medal"}, builder))
 								.executes(ctx -> {
 									if (!Kitty.preview(StringArgumentType.getString(ctx, "mood"))) {
-										ctx.getSource().sendError(Component.literal("Moods: happy, wild, pet, sleep, scared, sad, walk, butterfly, hungry, levelup"));
+										ctx.getSource().sendError(Component.literal("Moods: happy, wild, pet, sleep, scared, sad, walk, butterfly, hungry, levelup, gift, knock, dead, inquisitor, kuudra, medal"));
 										return 0;
 									}
 									return 1;
@@ -166,7 +165,7 @@ final class KittyAddonCommand {
 	}
 
 	private static int openConfig(CommandContext<FabricClientCommandSource> ctx) {
-		KittyAddon.openNextTick(ClickGui.open());
+		KittyAddon.openNextTick(new com.exkor.kittyaddon.menu.KittyMenuScreen());
 		return 1;
 	}
 

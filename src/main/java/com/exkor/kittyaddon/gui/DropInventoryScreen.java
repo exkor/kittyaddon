@@ -37,8 +37,9 @@ public class DropInventoryScreen extends Screen {
 	private static final int CARD_HEIGHT = 68;
 	private static final int GAP = 6;
 	private static final int TOP = 58;
-	private static final int PINK = 0xFF4FA3;
-	private static final int PINK_PALE = 0xFFB3D9;
+	// Accent colors follow the settings menu's UI Customization
+	private static int pink() { return com.exkor.kittyaddon.menu.ScreenTheme.accentRgb(); }
+	private static int pinkPale() { return com.exkor.kittyaddon.menu.ScreenTheme.accentPaleRgb(); }
 	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMM d yyyy, HH:mm", Locale.ROOT);
 
 	private enum Sort {
@@ -145,7 +146,7 @@ public class DropInventoryScreen extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		graphics.fillGradient(0, 0, width, height, 0xF00B0A0D, 0xF0140A12);
+		graphics.fillGradient(0, 0, width, height, com.exkor.kittyaddon.menu.ScreenTheme.backdropTop(), com.exkor.kittyaddon.menu.ScreenTheme.backdropBottom());
 	}
 
 	@Override
@@ -153,18 +154,18 @@ public class DropInventoryScreen extends Screen {
 		super.extractRenderState(graphics, mouseX, mouseY, delta);
 
 		pose(graphics, width / 2F, 8, 1.6F);
-		graphics.centeredText(font, Component.literal("KITTY INVENTORY").withStyle(ChatFormatting.BOLD), 0, 0, 0xFF000000 | PINK);
+		graphics.centeredText(font, Component.literal("KITTY INVENTORY").withStyle(ChatFormatting.BOLD), 0, 0, 0xFF000000 | pink());
 		graphics.pose().popMatrix();
 		String stats = String.format(Locale.ROOT, "%,d drops  ·  %,d unique  ·  worth ~%s coins when dropped",
 				totalDrops, stacks.size(), Prices.formatCoins(totalValue));
-		graphics.centeredText(font, stats, width / 2, 22, 0xFF000000 | PINK_PALE);
-		graphics.fill(0, TOP - 6, width, TOP - 5, 0xFF000000 | PINK);
+		graphics.centeredText(font, stats, width / 2, 22, 0xFF000000 | pinkPale());
+		graphics.fill(0, TOP - 6, width, TOP - 5, 0xFF000000 | pink());
 
 		if (shown.isEmpty()) {
 			String empty = stacks.isEmpty()
 					? "No drops logged yet. They're recorded on SkyBlock (not in singleplayer)."
 					: "No " + filter.label.toLowerCase(Locale.ROOT) + " yet.";
-			graphics.centeredText(font, empty, width / 2, TOP + 30, 0xFF8A5C74);
+			graphics.centeredText(font, empty, width / 2, TOP + 30, com.exkor.kittyaddon.menu.ScreenTheme.SUBTEXT_COLOR);
 			return;
 		}
 
@@ -196,7 +197,7 @@ public class DropInventoryScreen extends Screen {
 
 	private void drawCard(GuiGraphicsExtractor graphics, Stack stack, int x, int y, boolean hover) {
 		int color = stack.gold() ? Grades.GOLD : Grades.color(stack.tier());
-		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, stack.gold() ? 0xFF2E2716 : 0xFF141216);
+		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, stack.gold() ? 0xFF2E2716 : (0xFF000000 | com.exkor.kittyaddon.menu.ScreenTheme.cardBgRgb()));
 		graphics.fillGradient(x, y + CARD_HEIGHT / 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0, 0x60000000 | color & 0xFFFFFF);
 		graphics.fill(x, y + CARD_HEIGHT - 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0xFF000000 | color);
 
@@ -209,7 +210,7 @@ public class DropInventoryScreen extends Screen {
 
 		if (stack.count() > 1) {
 			String count = "×" + stack.count();
-			graphics.text(font, count, x + CARD_WIDTH - 3 - font.width(count), y + 3, 0xFF000000 | PINK_PALE, true);
+			graphics.text(font, count, x + CARD_WIDTH - 3 - font.width(count), y + 3, 0xFF000000 | pinkPale(), true);
 		}
 		if (stack.gold()) {
 			graphics.text(font, "★", x + 3, y + 3, 0xFF000000 | Grades.GOLD, true);
@@ -223,7 +224,7 @@ public class DropInventoryScreen extends Screen {
 		graphics.pose().popMatrix();
 
 		if (hover) {
-			graphics.outline(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF000000 | PINK);
+			graphics.outline(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF000000 | pink());
 		}
 	}
 

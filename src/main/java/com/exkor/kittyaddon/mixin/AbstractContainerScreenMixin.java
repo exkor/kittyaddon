@@ -1,6 +1,6 @@
 package com.exkor.kittyaddon.mixin;
 
-import com.exkor.kittyaddon.fm.DrawEvents;
+import com.exkor.kittyaddon.features.DrawEvents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;

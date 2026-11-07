@@ -9,9 +9,11 @@
 	"icon": "assets/kittyaddon/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["com.exkor.kittyaddon.KittyAddon"]
+		"client": ["com.exkor.kittyaddon.KittyAddon"],
+		"modmenu": ["com.exkor.kittyaddon.ui.clickgui.ModMenuIntegration"]
 	},
-	"mixins": ["kittyaddon.mixins.json", "kittyaddon.version.mixins.json"],
+	"mixins": ["kittyaddon.mixins.json", "kittyaddon.version.mixins.json", "kittyaddon.hooks.mixins.json"],
+	"accessWidener": "kittyaddon.accesswidener",
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "${minecraft_range}",

@@ -7,8 +7,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 
 import com.exkor.kittyaddon.config.KittyConfig;
-import com.exkor.kittyaddon.gui.ClickGui;
-import com.exkor.kittyaddon.fishgui.KittyMenuScreen;
+import com.exkor.kittyaddon.menu.KittyMenuScreen;
 import com.exkor.kittyaddon.gui.DropInventoryScreen;
 import com.exkor.kittyaddon.gui.KillStatsScreen;
 import com.exkor.kittyaddon.gui.SlayerCollectionScreen;
@@ -60,7 +59,7 @@ public final class PawCursor {
 	}
 
 	private static boolean isKittyScreen(Screen screen) {
-		return screen instanceof ClickGui || screen instanceof KittyMenuScreen || screen instanceof KittyScreen || screen instanceof DropInventoryScreen
+		return screen instanceof KittyMenuScreen || screen instanceof KittyScreen || screen instanceof DropInventoryScreen
 				|| screen instanceof SlayerCollectionScreen || screen instanceof KillStatsScreen || screen instanceof TrophyFishScreen;
 	}
 
@@ -75,10 +74,7 @@ public final class PawCursor {
 	}
 
 	private static void draw(GuiGraphicsExtractor graphics, int x, int y) {
-		int pink = 0xFF000000 | KittyConfig.get().accent.rgb;
-		if (KittyConfig.get().accent == KittyConfig.Accent.RAINBOW) {
-			pink = 0xFFFF7FBF;
-		}
+		int pink = 0xFF000000 | (KittyConfig.get().accentRainbow ? 0xFF7FBF : KittyConfig.get().accentColor);
 		for (int r = 0; r < PAW.length; r++) {
 			for (int c = 0; c < PAW[r].length(); c++) {
 				int color = switch (PAW[r].charAt(c)) {

@@ -1,6 +1,6 @@
 package com.exkor.kittyaddon.mixin;
 
-import com.exkor.kittyaddon.fm.Features;
+import com.exkor.kittyaddon.features.Features;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;

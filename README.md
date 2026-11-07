@@ -1,6 +1,6 @@
 # KittyAddon
 
-Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3 and 26.2). Purely visual: no automation.
+Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3 and 26.2). Every feature is off by default.
 
 - Tiered rare drop animations (rare → RNGesus) with real odds, item popup and live price
 - Pet drops tiered per rarity, Rare Crops (Harvest Feast, Cropie, ...) on a per-crop scale
@@ -23,9 +23,15 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3 and 26.2). Purely vi
   cheers when your slayer boss dies, stares at it during the fight, hides when you're low and sulks when a drop is
   very overdue. Drops, kills and catches feed it and give XP: levels (up to 20) unlock coats (tabby, calico,
   tuxedo, Siamese, rainbow) and hats (bow, wizard, witch); a RNGesus drop unlocks a crown and a Necron drop a
-  Necron helmet. Click it with chat open to pet it, drag it to move it. It also rides the case in case openings.
+  Necron helmet. Coats also unlock early from milestones (25 slayer bosses, 25 rare sea creatures, 50 dungeon runs, a
+  Diamond trophy fish, an RNGesus drop). It cheers rare sea creatures and Gold / Diamond trophy fish, is sad when you
+  die in a dungeon, brings you a gift every 40-80 minutes of play, and now and then knocks something off the screen.
+  It cheers Minos Inquisitors, Kuudra kills and Jacob's contest medals, and sits on top of chests and other menus you
+  open. Playing during the Spooky Festival unlocks the Pumpkin coat, and the Season of Jerry the Frost coat and a
+  Santa hat.
+  Click it with chat open to pet it, drag it to move it. It also rides the case in case openings.
   `/kittyaddon kitty` opens its stats and wardrobe
-- Kitty theme for the click GUI (pastel panels with cat ears, paw print toggles) and a paw print cursor
+- A paw print cursor in KittyAddon screens
 - Kitty styles (Kitty module settings): a cat-shaped case (face, whiskers, collar bell lock, fish key, cat-eared
   reel cards), paw print trails with a yarn-spelled title for drop animations, and a sound pack of meows, purrs
   and yowls for drops and case openings
@@ -39,12 +45,21 @@ Client-side Fabric mod for Hypixel SkyBlock (Minecraft 26.3 and 26.2). Purely vi
   an aura ring at your feet and a custom cape (solid, gradient, rainbow, kitty paws), each with its own color or
   rainbow; the halo and aura flare on rare drops
 - World tab (client-side): sky and fog tint, fullbright, weather override (clear / rain / thunder) and a time changer
-- Settings menu (Right Shift): columns of feature cards with switches, dropdowns, sliders, color pickers and search,
-  adapted from FishMod's /fm menu. The old draggable panels are still there (Client > ClickGUI > Style, or the Panels button)
-- Mining, Rift, Kuudra, Diana and Garden columns adapted from FishMod (Crystal Nucleus boxes, mineshaft pity, fossil
-  solver, commissions, Rift helpers, Kuudra splits/supplies/build, Diana burrow guessing and rare mobs, visitor
-  shopping list, crop milestones and more). Move their HUDs with Edit HUD in the menu
+- Settings menu (Right Shift): columns of feature cards with switches, dropdowns, sliders, color pickers and search
+- Mining, Rift, Kuudra, Diana and Garden columns (Crystal Nucleus boxes, mineshaft pity, fossil solver, commissions,
+  Rift helpers, Kuudra splits/supplies/build, Diana burrow guessing and rare mobs, visitor shopping list, crop
+  milestones and more)
+- Edit HUD (in the menu, or `/kittyaddon hud`) moves and resizes every HUD, with a live preview
 - Slayer profit tracker: bosses, quest costs, drop value and profit per hour (`/kittyaddon slayer reset`)
+- Fishing profit tracker: what lands in your inventory and sacks while fishing, its value and coins per hour
+- Experiment solvers for Chronomatron, Ultrasequencer and Superpairs
+- Minion helper: storage fill, stored value, fuel left and coins per hour since you last emptied it, in its menu
+- Bestiary HUD: progress for the mobs around you, read from the `/be` menu
+- Item prices on tooltips: bazaar sell / buy or the lowest BIN, NPC sell price and the stack total
+- Bazaar flips: margin after tax and weekly volume on bazaar items, and `/kittyaddon flips` for the best flips right now
+- Auction helper: how a BIN listing compares to the lowest BIN, with deals highlighted
+- Skill tracker: XP per hour for the skill you're training and the time to your next level
+- Level & Emblem: show your SkyBlock level, its color and your emblem as anything you like in chat and the tab list, or hide everyone's (only you see it)
 - Accent colors / rainbow, watermark and ArrayList HUD
 
 ## Requirements
@@ -60,7 +75,7 @@ Fabric API and Fabric Language Kotlin for your Minecraft version.
 ```
 
 Each Minecraft version's dependencies are in `versions/<mc>.properties`. The few classes that differ between
-versions (`compat/Mc` and the sky and clock mixins) live in `src/mc/<mc>/`; everything else is shared.
+versions (`compat/`, the sky and clock mixins and a few feature mixins) live in `src/mc/<mc>/`; everything else is shared.
 
 ## Drop data
 
@@ -70,7 +85,7 @@ repo (sea creature catch messages). Rerun after big SkyBlock updates.
 
 ## Commands
 
-- `/kittyaddon` or `/kittyaddon config` - click GUI, same as Right Shift (saved to `config/kittyaddon.json`)
+- `/kittyaddon` or `/kittyaddon config` - settings menu, same as Right Shift (saved to `config/kittyaddon.json`)
 - `/kittyaddon drops` - drop inventory screen (`drops chat` / `drops all` print it in chat; log in `config/kittyaddon/drops.jsonl`)
 - `/kittyaddon slayers` - slayer drop collection
 - `/kittyaddon kills` - slayer kill time stats
@@ -80,13 +95,18 @@ repo (sea creature catch messages). Rerun after big SkyBlock updates.
 - `/kittyaddon farming reset` - start a new farming session
 - `/kittyaddon kitty` - your cat's stats and wardrobe (`config/kittyaddon/kitty.json`)
 - `/kittyaddon kitty name <name>` - name your cat
-- `/kittyaddon kitty <mood>` - preview a mood: happy, wild, pet, sleep, scared, sad, walk, butterfly, hungry, levelup
+- `/kittyaddon kitty <mood>` - preview a mood: happy, wild, pet, sleep, scared, sad, walk, butterfly, hungry, levelup,
+  gift, knock, dead, inquisitor, kuudra, medal
 - `/kittyaddon testdrop [tier] [item]` - preview a drop animation
 - `/kittyaddon testcatch [double] [sea creature]` - preview a rare sea creature alert
 - `/kittyaddon testcase [floor item]` - preview a case opening (F1-F7, M1-M7, or K1-K5 for Kuudra)
 - `/kittyaddon simulate <chat line>` - run a fake chat message through drop detection (`&` for colors)
+- `/kittyaddon hud` - Edit HUD
+- `/kittyaddon flips` - the best bazaar flips right now (Bazaar Flips has to be on)
+- `/kittyaddon config load|create|delete <name>` - switch between saved feature setups (`config/kittyaddon/configs/`)
+- `/kittyaddon config export` / `import` - copy all your settings to the clipboard as one string, or load one
+- `/kittyaddon diana`, `crown`, `mutations` - see `/kittyaddon help`
 
 ## Credits
 
-The settings menu, its renderer and the Mining, Rift, Kuudra, Diana and Garden features are adapted from [FishMod](https://github.com/Redfish247/FishModDungeons) (CC0 1.0).
 The Inter font is under the SIL Open Font License (`assets/kittyaddon/fonts/Inter-OFL.txt`).

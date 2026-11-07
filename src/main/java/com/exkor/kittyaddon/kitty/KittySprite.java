@@ -286,17 +286,30 @@ public final class KittySprite {
 
 	/** Fur colors and patterns. */
 	public enum Coat {
-		BLACK("Black", 0x26232B, 0x1A171E, 0x3A3540, 0x6A5470, 0xC8F25A, 0),
-		PINK("Pink", 0xFF8FC4, 0xE86AA6, 0xFFD0E6, 0x5A1F3C, 0x3BA3FF, 0),
-		ORANGE("Orange", 0xF29A3A, 0xD47A22, 0xFFE2C0, 0x4A2A10, 0x6CD45A, 0),
-		WHITE("White", 0xF4F2F0, 0xD8D4D0, 0xFFFFFF, 0x4A4A55, 0x4AA8FF, 0),
-		GRAY("Gray", 0x8A8A96, 0x6E6E7A, 0xC4C4CC, 0x2A2A33, 0xFFD23A, 0),
-		TABBY("Tabby", 0xE8913A, 0xC8742A, 0xFFE2C0, 0x4A2A10, 0x6CD45A, 4),
-		CALICO("Calico", 0xF6F2EC, 0xDAD4CC, 0xFFFFFF, 0x3A3030, 0xE0A030, 8),
-		TUXEDO("Tuxedo", 0x1E1C22, 0x141216, 0xF4F4F4, 0x5A5A66, 0x8AE05A, 12),
-		SIAMESE("Siamese", 0xF0E2C8, 0xD8C8AA, 0xFFF6E6, 0x3A2A20, 0x4A9CFF, 15),
-		RAINBOW("Rainbow", 0xFF8FC4, 0xE070A8, 0xFFFFFF, 0x3A2048, 0xFFFFFF, 20);
+		BLACK("Nori", "Black", 0x26232B, 0x1A171E, 0x3A3540, 0x6A5470, 0xC8F25A, 0),
+		PINK("Sakura", "Pink", 0xFF8FC4, 0xE86AA6, 0xFFD0E6, 0x5A1F3C, 0x3BA3FF, 0),
+		ORANGE("Mango", "Orange", 0xF29A3A, 0xD47A22, 0xFFE2C0, 0x4A2A10, 0x6CD45A, 0),
+		WHITE("Aika", "White", 0xF4F2F0, 0xD8D4D0, 0xFFFFFF, 0x4A4A55, 0x4AA8FF, 0),
+		GRAY("Lumi", "Gray", 0x8A8A96, 0x6E6E7A, 0xC4C4CC, 0x2A2A33, 0xFFD23A, 0),
+		TABBY("Biscuit", "Tabby", 0xE8913A, 0xC8742A, 0xFFE2C0, 0x4A2A10, 0x6CD45A, 4),
+		CALICO("Pippa", "Calico", 0xF6F2EC, 0xDAD4CC, 0xFFFFFF, 0x3A3030, 0xE0A030, 8),
+		TUXEDO("Oreo", "Tuxedo", 0x1E1C22, 0x141216, 0xF4F4F4, 0x5A5A66, 0x8AE05A, 12),
+		SIAMESE("Suki", "Siamese", 0xF0E2C8, 0xD8C8AA, 0xFFF6E6, 0x3A2A20, 0x4A9CFF, 15),
+		RAINBOW("Prism", "Rainbow", 0xFF8FC4, 0xE070A8, 0xFFFFFF, 0x3A2048, 0xFFFFFF, 20),
+		// Seasonal: unlocked by playing during a SkyBlock event, not by level
+		PUMPKIN("Jack", "Pumpkin", 0xF07A1A, 0xC85A10, 0xFFC060, 0x2A1408, 0xB0FF3A, Integer.MAX_VALUE),
+		FROST("Yuki", "Frost", 0xDCEFFF, 0xB0D4F0, 0xFFFFFF, 0x3A5A7A, 0x7AE0FF, Integer.MAX_VALUE);
 
+		/** The level of a coat that's unlocked by an event instead. */
+		public static final int SEASONAL = Integer.MAX_VALUE;
+
+		public boolean seasonal() {
+			return level == SEASONAL;
+		}
+
+		/** The cat's name in this coat. */
+		public final String nickname;
+		/** What the coat is (White, Tabby, ...). */
 		public final String label;
 		final int body;
 		final int shade;
@@ -306,7 +319,8 @@ public final class KittySprite {
 		/** Kitty level needed to wear it (0 for the starter coats). */
 		public final int level;
 
-		Coat(String label, int body, int shade, int tuft, int outline, int eye, int level) {
+		Coat(String nickname, String label, int body, int shade, int tuft, int outline, int eye, int level) {
+			this.nickname = nickname;
 			this.label = label;
 			this.body = body;
 			this.shade = shade;
@@ -350,6 +364,20 @@ public final class KittySprite {
 					boolean point = type == 'F' || type == 'T'
 							|| (walking ? r <= 1 || r >= 3 && r <= 4 && c >= 15 : r <= 1 || r >= 4 && r <= 7 && c >= 4 && c <= 9);
 					return point ? 0x5A4030 : base;
+				}
+				case PUMPKIN -> {
+					// Pumpkin ribs down the body, and a glowing stem tuft
+					if (type == 'C' || type == 'F') {
+						return base;
+					}
+					return c % 4 == 1 ? 0xB04E0C : base;
+				}
+				case FROST -> {
+					// Frost sparkles that twinkle across the fur
+					if (type != 'C' && type != 'F' && Math.floorMod(r * 7 + c * 13 + (int) (now / 260), 29) == 0) {
+						return 0xFFFFFF;
+					}
+					return base;
 				}
 				case RAINBOW -> {
 					float hue = ((now / 30F + c * 9 + r * 5) % 360) / 360F;
@@ -395,7 +423,15 @@ public final class KittySprite {
 				".hhhhhhhhhhhh.",
 				".hjjjjjjjjjjh.",
 				"hh..........hh",
-		}, 0, -3);
+		}, 0, -3),
+		SANTA_HAT("Santa Hat", "Play during the Season of Jerry", new String[] {
+				"..........ww..",
+				".........qq...",
+				"........qqq...",
+				".......qqqq...",
+				".....qqqqqq...",
+				"..wwwwwwwwww..",
+		}, 0, -5);
 
 		public final String label;
 		/** How it's unlocked, for the wardrobe. */
@@ -452,6 +488,8 @@ public final class KittySprite {
 				case 'u' -> 0x3F8CFF;
 				case 'h' -> 0x2B1B3A;
 				case 'j' -> 0xB05CFF;
+				case 'q' -> 0xD8263A;
+				case 'w' -> 0xF6F6F6;
 				default -> 0xFF00FF;
 			};
 		}

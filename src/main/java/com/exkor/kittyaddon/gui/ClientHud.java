@@ -58,21 +58,24 @@ public final class ClientHud {
 	private static void renderArrayList(GuiGraphicsExtractor graphics, Font font, float dt) {
 		List<Module> shown = Modules.ALL.stream()
 				.filter(Module::isToggleable)
-				.sorted(Comparator.comparingInt((Module m) -> font.width(m.name())).reversed())
+				.sorted(Comparator.comparingInt((Module m) -> font.width(m.label())).reversed())
 				.toList();
 
 		int screenWidth = graphics.guiWidth();
+		// Rows past the bottom edge are dropped rather than drawn off screen
+		int bottom = graphics.guiHeight() - 11;
 		float y = 2;
 		for (Module module : shown) {
 			float target = module.isEnabled() ? 1F : 0F;
 			float progress = slide.getOrDefault(module.name(), target);
 			progress += Math.signum(target - progress) * Math.min(Math.abs(target - progress), dt * 6F);
 			slide.put(module.name(), progress);
-			if (progress <= 0.01F) {
+			if (progress <= 0.01F || y > bottom) {
 				continue;
 			}
 
-			int textWidth = font.width(module.name());
+			String label = module.label();
+			int textWidth = font.width(label);
 			float eased = 1F - (1F - progress) * (1F - progress);
 			int right = screenWidth - 2 + (int) ((1F - eased) * (textWidth + 6));
 			int left = right - textWidth - 4;
@@ -81,7 +84,7 @@ public final class ClientHud {
 
 			graphics.fill(left, top, right, top + 11, 0x90000000);
 			graphics.fill(right, top, right + 1, top + 11, 0xFF000000 | accent);
-			graphics.text(font, module.name(), left + 2, top + 2, 0xFF000000 | accent, true);
+			graphics.text(font, label, left + 2, top + 2, 0xFF000000 | accent, true);
 			y += 11 * eased;
 		}
 	}

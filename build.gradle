@@ -1,6 +1,7 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'org.jetbrains.kotlin.jvm' version "${kotlin_version}"
+	id 'org.jetbrains.kotlin.plugin.serialization' version "${kotlin_version}"
 	id 'maven-publish'
 }
 
@@ -15,19 +16,28 @@ version = "${project.mod_version}+${mc}"
 sourceSets {
 	main {
 		java.srcDir "src/mc/${mc}/java"
+		kotlin.srcDir "src/mc/${mc}/kotlin"
 		resources.srcDir "src/mc/${mc}/resources"
 	}
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	maven { url "https://maven.terraformersmc.com/releases/" }
+	maven { url "https://api.modrinth.com/maven" }
+	maven {
+		url "https://maven.teamresourceful.com/repository/thatgravyboat/"
+		content { includeGroup "me.owdding" }
+	}
+}
+
+// Libraries shipped inside the jar
+configurations {
+	bundled
+	implementation.extendsFrom bundled
 }
 
 loom {
+	accessWidenerPath = file("src/main/resources/kittyaddon.accesswidener")
 	// Older versions get their own run folder so their saves aren't opened by (and upgraded to) the newest one
 	runConfigs.configureEach {
 		runDir = project.findProperty("run_dir") ?: "run"
@@ -48,6 +58,29 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	// The FishMod-style menu is Kotlin
 	implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+
+	compileOnly "maven.modrinth:iris:${project.iris_version}"
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	bundled "io.github.classgraph:classgraph:${project.classgraph_version}"
+	bundled("me.owdding:item-data-fixer:${project.datafixer_version}") {
+		capabilities { requireCapability("me.owdding:item-data-fixer-${project.minecraft_version}") }
+	}
+	bundled "io.ktor:ktor-client-okhttp-jvm:${project.ktor_version}"
+	bundled "io.ktor:ktor-client-content-negotiation-jvm:${project.ktor_version}"
+	bundled "io.ktor:ktor-client-encoding:${project.ktor_version}"
+	bundled "io.ktor:ktor-serialization-kotlinx-json-jvm:${project.ktor_version}"
+}
+
+// Nest every bundled library (and what it pulls in) in the jar
+afterEvaluate {
+	configurations.bundled.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+		def id = artifact.moduleVersion.id
+		def dep = dependencies.add("include", "${id.group}:${id.name}:${id.version}")
+		if ("${id.group}:${id.name}" == "me.owdding:item-data-fixer") {
+			dep.capabilities { requireCapability("me.owdding:item-data-fixer-${project.minecraft_version}") }
+		}
+	}
 }
 
 processResources {

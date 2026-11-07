@@ -1,6 +1,6 @@
 package com.exkor.kittyaddon.mixin;
 
-import com.exkor.kittyaddon.fm.Events;
+import com.exkor.kittyaddon.features.Events;
 import io.netty.channel.ChannelHandlerContext;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;

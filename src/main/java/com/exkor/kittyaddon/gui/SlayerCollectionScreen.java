@@ -34,8 +34,9 @@ public class SlayerCollectionScreen extends Screen {
 	private static final int CARD_HEIGHT = 68;
 	private static final int GAP = 6;
 	private static final int TOP = 74;
-	private static final int PINK = 0xFF4FA3;
-	private static final int PINK_PALE = 0xFFB3D9;
+	// Accent colors follow the settings menu's UI Customization
+	private static int pink() { return com.exkor.kittyaddon.menu.ScreenTheme.accentRgb(); }
+	private static int pinkPale() { return com.exkor.kittyaddon.menu.ScreenTheme.accentPaleRgb(); }
 	private static final double MAX_CHANCE = 10;
 
 	/** @param odds tier name to chance, e.g. "V" to 0.0136 */
@@ -109,7 +110,7 @@ public class SlayerCollectionScreen extends Screen {
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		graphics.fillGradient(0, 0, width, height, 0xF00B0A0D, 0xF0140A12);
+		graphics.fillGradient(0, 0, width, height, com.exkor.kittyaddon.menu.ScreenTheme.backdropTop(), com.exkor.kittyaddon.menu.ScreenTheme.backdropBottom());
 	}
 
 	@Override
@@ -121,18 +122,18 @@ public class SlayerCollectionScreen extends Screen {
 		pose.translate(width / 2F, 8);
 		pose.scale(1.6F, 1.6F);
 		graphics.centeredText(font, Component.literal(type.toUpperCase(Locale.ROOT) + " COLLECTION").withStyle(ChatFormatting.BOLD),
-				0, 0, 0xFF000000 | PINK);
+				0, 0, 0xFF000000 | pink());
 		pose.popMatrix();
 
 		// Completion bar
 		long have = drops.stream().filter(d -> d.count() > 0).count();
 		int barWidth = 200;
 		int barX = width / 2 - barWidth / 2;
-		graphics.fill(barX, 54, barX + barWidth, 62, 0xC0141216);
-		graphics.fill(barX, 54, barX + (int) (barWidth * (drops.isEmpty() ? 0 : have / (double) drops.size())), 62, 0xFF000000 | PINK);
-		graphics.outline(barX, 54, barWidth, 8, 0xFF5A2840);
-		graphics.text(font, have + " / " + drops.size() + " collected", barX + barWidth + 6, 54, 0xFF000000 | PINK_PALE, true);
-		graphics.fill(0, TOP - 6, width, TOP - 5, 0xFF000000 | PINK);
+		graphics.fill(barX, 54, barX + barWidth, 62, (0xC0000000 | com.exkor.kittyaddon.menu.ScreenTheme.cardBgRgb()));
+		graphics.fill(barX, 54, barX + (int) (barWidth * (drops.isEmpty() ? 0 : have / (double) drops.size())), 62, 0xFF000000 | pink());
+		graphics.outline(barX, 54, barWidth, 8, com.exkor.kittyaddon.menu.ScreenTheme.TRACK);
+		graphics.text(font, have + " / " + drops.size() + " collected", barX + barWidth + 6, 54, 0xFF000000 | pinkPale(), true);
+		graphics.fill(0, TOP - 6, width, TOP - 5, 0xFF000000 | pink());
 
 		int columns = Math.max(1, (width - 20 + GAP) / (CARD_WIDTH + GAP));
 		int gridWidth = columns * (CARD_WIDTH + GAP) - GAP;
@@ -165,7 +166,7 @@ public class SlayerCollectionScreen extends Screen {
 	private void drawCard(GuiGraphicsExtractor graphics, Drop drop, int x, int y, boolean hover) {
 		boolean have = drop.count() > 0;
 		int color = drop.gold() ? Grades.GOLD : Grades.color(drop.tier());
-		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, drop.gold() && have ? 0xFF2E2716 : 0xFF141216);
+		graphics.fill(x, y, x + CARD_WIDTH, y + CARD_HEIGHT, drop.gold() && have ? 0xFF2E2716 : (0xFF000000 | com.exkor.kittyaddon.menu.ScreenTheme.cardBgRgb()));
 		graphics.fillGradient(x, y + CARD_HEIGHT / 3, x + CARD_WIDTH, y + CARD_HEIGHT, 0, (have ? 0x60000000 : 0x25000000) | color & 0xFFFFFF);
 		graphics.fill(x, y + CARD_HEIGHT - 3, x + CARD_WIDTH, y + CARD_HEIGHT, (have ? 0xFF000000 : 0x60000000) | color);
 
@@ -180,7 +181,7 @@ public class SlayerCollectionScreen extends Screen {
 			graphics.text(font, "✔", x + 3, y + 3, 0xFF55FF55, true);
 			if (drop.count() > 1) {
 				String count = "×" + drop.count();
-				graphics.text(font, count, x + CARD_WIDTH - 3 - font.width(count), y + 3, 0xFF000000 | PINK_PALE, true);
+				graphics.text(font, count, x + CARD_WIDTH - 3 - font.width(count), y + 3, 0xFF000000 | pinkPale(), true);
 			}
 		} else {
 			// Not collected yet: darken the icon and mark it
@@ -188,7 +189,7 @@ public class SlayerCollectionScreen extends Screen {
 			pose.pushMatrix();
 			pose.translate(x + CARD_WIDTH / 2F, y + 16);
 			pose.scale(2F, 2F);
-			graphics.centeredText(font, "?", 0, 0, 0xFF8A5C74);
+			graphics.centeredText(font, "?", 0, 0, com.exkor.kittyaddon.menu.ScreenTheme.SUBTEXT_COLOR);
 			pose.popMatrix();
 		}
 
@@ -201,7 +202,7 @@ public class SlayerCollectionScreen extends Screen {
 		pose.popMatrix();
 
 		if (hover) {
-			graphics.outline(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF000000 | PINK);
+			graphics.outline(x - 1, y - 1, CARD_WIDTH + 2, CARD_HEIGHT + 2, 0xFF000000 | pink());
 		}
 	}
 
@@ -216,7 +217,7 @@ public class SlayerCollectionScreen extends Screen {
 		drop.odds().forEach((tier, chance) -> lines.add(
 				Component.literal("Tier " + tier + ": " + RareDropTracker.formatChance(chance)).withStyle(ChatFormatting.GRAY)));
 		if (drop.meterGoal() != null) {
-			lines.add(Component.literal(String.format(Locale.ROOT, "RNG meter: %,d XP", drop.meterGoal())).withColor(PINK));
+			lines.add(Component.literal(String.format(Locale.ROOT, "RNG meter: %,d XP", drop.meterGoal())).withColor(pink()));
 		}
 		Double price = Prices.get(DropChances.id(drop.item()));
 		if (price != null) {

@@ -135,7 +135,7 @@ public final class SlayerMobs {
 		if (pest != -1) {
 			return pest;
 		}
-		int feature = com.exkor.kittyaddon.fm.Features.outlineColor(entity);
+		int feature = com.exkor.kittyaddon.features.Features.outlineColor(entity);
 		if (feature != -1) {
 			return feature;
 		}

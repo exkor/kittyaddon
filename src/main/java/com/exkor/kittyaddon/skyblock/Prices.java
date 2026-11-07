@@ -36,6 +36,8 @@ public final class Prices {
 	/** Instant-buy prices, for what something costs rather than what it sells for. */
 	private static volatile Map<String, Double> bazaarBuy = Map.of();
 	private static volatile Map<String, Double> lowestBin = Map.of();
+	/** Each bazaar product's instant-sell and instant-buy price and how much moved each way over the last week. */
+	private static volatile Map<String, Product> products = Map.of();
 	private static long nextRefreshMs;
 	private static boolean refreshing;
 
@@ -70,6 +72,36 @@ public final class Prices {
 			price = bazaarBuy.get("ENCHANTMENT_" + id.replace(';', '_'));
 		}
 		return price != null ? price : lowestBin.get(id);
+	}
+
+	/** A bazaar product: instant sell and buy prices, and the items sold and bought over the last 7 days. */
+	public record Product(String id, double sell, double buy, long sellWeek, long buyWeek) {
+		/** Coins made flipping one item: buy order at the sell price, sell offer at the buy price (before tax). */
+		public double margin() {
+			return buy - sell;
+		}
+	}
+
+	/** The bazaar product for an id (books as ENCHANTMENT_SMITE_6), or {@code null} if it isn't on the bazaar. */
+	public static Product bazaar(String id) {
+		refreshIfStale();
+		if (id == null || id.isEmpty()) {
+			return null;
+		}
+		Product product = products.get(id);
+		return product != null ? product : products.get("ENCHANTMENT_" + id.replace(';', '_'));
+	}
+
+	/** Every bazaar product, for finding flips. */
+	public static java.util.Collection<Product> bazaarProducts() {
+		refreshIfStale();
+		return products.values();
+	}
+
+	/** Lowest BIN only (NEU-style ids like "SMITE;6" or "ENDER_DRAGON;4"), or {@code null}. */
+	public static Double lowestBin(String id) {
+		refreshIfStale();
+		return id == null ? null : lowestBin.get(id);
 	}
 
 	public static synchronized void refreshIfStale() {
@@ -118,6 +150,7 @@ public final class Prices {
 	private static Map<String, Double> parseBazaar(String body) {
 		Map<String, Double> prices = new HashMap<>();
 		Map<String, Double> buyPrices = new HashMap<>();
+		Map<String, Product> parsedProducts = new HashMap<>();
 		if (body == null) {
 			return prices;
 		}
@@ -134,9 +167,12 @@ public final class Prices {
 				if (buy > 0) {
 					buyPrices.put(product.getKey(), buy);
 				}
+				parsedProducts.put(product.getKey(), new Product(product.getKey(), sell, buy,
+						quick.get("sellMovingWeek").getAsLong(), quick.get("buyMovingWeek").getAsLong()));
 			}
 			if (!buyPrices.isEmpty()) {
 				bazaarBuy = buyPrices;
+				Prices.products = parsedProducts;
 			}
 		} catch (Exception e) {
 			KittyAddon.LOGGER.warn("Couldn't parse bazaar prices", e);

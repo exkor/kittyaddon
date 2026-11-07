@@ -4,8 +4,6 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.Map;
 
 import com.exkor.kittyaddon.KittyAddon;
 import com.exkor.kittyaddon.animation.DropTier;
@@ -19,7 +17,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /** Settings, saved to config/kittyaddon.json. Edited in game with the click GUI (Right Shift or /kittyaddon). */
 public final class KittyConfig {
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("kittyaddon.json");
+	public static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("kittyaddon.json");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static KittyConfig instance = new KittyConfig();
 
@@ -29,7 +27,7 @@ public final class KittyConfig {
 	/** How a reward chest's case opening picks the item to land on. */
 	public enum CasePick { PRICE, RARITY }
 
-	/** Click GUI and HUD accent color. */
+	/** The old accent presets; only read from older config files and turned into accentColor / accentRainbow. */
 	public enum Accent {
 		RED("Red", 0xE0303A),
 		PINK("Pink", 0xFF5FA8),
@@ -49,63 +47,42 @@ public final class KittyConfig {
 		}
 	}
 
-	/** Settings screen layout: draggable category panels, or one window with a category sidebar and search. */
-	public enum GuiStyle {
-		MENU("Menu"), PANELS("Panels");
-
-		public final String label;
-
-		GuiStyle(String label) {
-			this.label = label;
-		}
-	}
-
-	/** Click GUI panel position and whether it's collapsed. */
-	public static final class PanelState {
-		public int x;
-		public int y;
-		public boolean collapsed;
-
-		public PanelState(int x, int y) {
-			this.x = x;
-			this.y = y;
-		}
-	}
-
 	// Drop animations
-	public boolean dropAnimations = true;
+	public boolean dropAnimations = false;
 	public DropTier minimumTier = DropTier.RARE;
 	public boolean sounds = true;
 	public boolean screenShake = true;
 	public Popup itemPopup = Popup.RNGESUS;
 	public boolean showOdds = true;
 	public boolean showPrice = true;
-	public boolean cropAnimations = true;
+	public boolean cropAnimations = false;
 	/** Rare Crop chances are multiplied by this before tiering, since crops break far faster than mobs die. */
 	public int cropMultiplier = 100;
 
 	// Dungeon chests
-	public boolean caseOpening = true;
+	public boolean caseOpening = false;
 	public boolean hideChestRewards = true;
 	public CasePick casePick = CasePick.PRICE;
 	/** Case, key and lid animation before the reel. */
 	public boolean caseIntro = true;
 	public float spinSeconds = 5.5F;
 	/** Value, cost and profit panel next to reward chests. */
-	public boolean chestProfit = true;
+	public boolean chestProfit = false;
 	/** Same for every chest in the Croesus run menu, with the best one outlined. */
 	public boolean croesusProfit = true;
 
 	// HUD
-	public boolean watermark = true;
-	public boolean arrayList = true;
-	public boolean infoHud = true;
+	public boolean watermark = false;
+	public boolean arrayList = false;
+	public boolean infoHud = false;
 
 	// Kitty
-	public boolean kitty = true;
+	public boolean kitty = false;
 	public KittySprite.Coat kittyCoat = KittySprite.Coat.BLACK;
 	public KittySprite.Accessory kittyAccessory = KittySprite.Accessory.NONE;
 	public KittySprite.Corner kittyCorner = KittySprite.Corner.BOTTOM_RIGHT;
+	/** It also sits on top of chests and other menus you open. */
+	public boolean kittyOnMenus = true;
 	public int kittyScale = 2;
 	/** Dragged position (left edge and feet) as fractions of the screen, or -1 to sit in the corner. */
 	public float kittyX = -1;
@@ -114,7 +91,6 @@ public final class KittyConfig {
 	/** Paw print cursor in the mod's screens. */
 	public boolean pawCursor = true;
 	/** Pastel cat-eared look for the click GUI. */
-	public boolean kittyTheme = false;
 	/** Meows and purrs instead of the drop and case opening sounds. */
 	public boolean kittySounds = false;
 	/** Cat-shaped case with cat-eared reel cards. */
@@ -123,11 +99,12 @@ public final class KittyConfig {
 	public boolean kittyDrops = false;
 
 	// Client
-	public Accent accent = Accent.RED;
+	/** HUD accent (watermark, ArrayList, chest profit and visitor panels, paw cursor). */
+	public int accentColor = 0xE0303A;
+	public boolean accentRainbow = false;
+	public Accent accent = null;
 	public float rainbowSeconds = 4F;
-	public Map<String, PanelState> panels = new HashMap<>();
-	public GuiStyle guiStyle = GuiStyle.MENU;
-	// Menu look (the FishMod-style menu's UI Customization card)
+	// Menu look (the menu's UI Customization card)
 	public String fmColumnOrder = "";
 	public String fmFoldedColumns = "";
 	public boolean fmAnimations = true;
@@ -145,20 +122,20 @@ public final class KittyConfig {
 	public int guiScaleMain = 100;
 	/** The menu's selected sidebar category (a Module.Category name, or empty for all). */
 	public String menuCategory = "";
-	public boolean logDrops = true;
-	public boolean overdueHud = true;
+	public boolean logDrops = false;
+	public boolean overdueHud = false;
 
 	// Slayer
-	public boolean bossAlerts = true;
+	public boolean bossAlerts = false;
 	public boolean bossTimer = true;
-	public boolean rngMeterHud = true;
+	public boolean rngMeterHud = false;
 	/** Case opening when the slayer RNG meter pays out. */
 	public boolean rngCase = true;
-	public boolean bossHighlight = true;
-	public boolean minibossHighlight = true;
+	public boolean bossHighlight = false;
+	public boolean minibossHighlight = false;
 	public boolean minibossAlerts = true;
 	/** Voidgloom, Inferno Demonlord and Riftstalker mechanic helpers. */
-	public boolean bossHelper = true;
+	public boolean bossHelper = false;
 
 	// China hat
 	public boolean chinaHat = false;
@@ -175,14 +152,14 @@ public final class KittyConfig {
 	public boolean chinaHatOthers = false;
 
 	// Garden
-	public boolean farmingHud = true;
-	public boolean pestHelper = true;
+	public boolean farmingHud = false;
+	public boolean pestHelper = false;
 	public boolean pestHighlight = true;
 	public boolean pestArrow = true;
-	public boolean visitorHelper = true;
+	public boolean visitorHelper = false;
 	/** Most coins per copper a visitor can cost and still be called "worth it". */
 	public float visitorCoinsPerCopper = 5_000;
-	public boolean contestTracker = true;
+	public boolean contestTracker = false;
 	public boolean contestAlert = true;
 
 	// Character cosmetics (only you see them)
@@ -229,10 +206,10 @@ public final class KittyConfig {
 
 	// Fishing
 	/** Drop animation when you catch a rare sea creature. */
-	public boolean seaCreatureAlerts = true;
+	public boolean seaCreatureAlerts = false;
 	public boolean mythicOnly = false;
 	/** Drop animation for Gold and Diamond trophy fish. */
-	public boolean trophyAlerts = true;
+	public boolean trophyAlerts = false;
 
 	public static KittyConfig get() {
 		return instance;
@@ -261,8 +238,10 @@ public final class KittyConfig {
 		if (instance.casePick == null) {
 			instance.casePick = CasePick.PRICE;
 		}
-		if (instance.accent == null) {
-			instance.accent = Accent.RED;
+		if (instance.accent != null) {
+			if (instance.accent == Accent.RAINBOW) instance.accentRainbow = true;
+			else instance.accentColor = instance.accent.rgb;
+			instance.accent = null;
 		}
 		if (instance.kittyCoat == null) {
 			instance.kittyCoat = KittySprite.Coat.BLACK;
@@ -285,31 +264,32 @@ public final class KittyConfig {
 		if (instance.weather == null) {
 			instance.weather = Environment.Weather.CLEAR;
 		}
-		if (instance.guiStyle == null) {
-			instance.guiStyle = GuiStyle.MENU;
-		}
 		if (instance.fmColumnOrder == null) {
 			instance.fmColumnOrder = "";
 		}
 		if (instance.fmFoldedColumns == null) {
 			instance.fmFoldedColumns = "";
 		}
-		if (instance.fmBgPreset == null) {
-			instance.fmBgPreset = "Dark Glass";
+		// The old background presets became the color they stood for; the menu only has a color picker now
+		if (instance.fmBgPreset != null && !instance.fmBgPreset.equals("Custom")) {
+			instance.fmBgCustomColor = switch (instance.fmBgPreset) {
+				case "Deep Blue" -> 0xFF0F1E3D;
+				case "Crimson" -> 0xFF3D0F14;
+				case "Violet" -> 0xFF2A0F3D;
+				default -> 0xFF14181D;
+			};
 		}
+		instance.fmBgPreset = "Custom";
 		if (instance.fmExitStyle == null) {
 			instance.fmExitStyle = "Floor Fall";
 		}
 		if (instance.menuCategory == null) {
 			instance.menuCategory = "";
 		}
-		if (instance.panels == null) {
-			instance.panels = new HashMap<>();
-		}
 	}
 
 	public static void save() {
-		com.exkor.kittyaddon.fm.FmConfig.save();
+		com.exkor.kittyaddon.features.FmConfig.save();
 		try (Writer writer = Files.newBufferedWriter(FILE)) {
 			GSON.toJson(instance, writer);
 		} catch (Exception e) {

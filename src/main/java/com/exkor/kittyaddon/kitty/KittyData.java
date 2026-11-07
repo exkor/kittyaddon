@@ -5,6 +5,8 @@ import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 
 import com.exkor.kittyaddon.KittyAddon;
@@ -35,6 +37,14 @@ public final class KittyData {
 	public String luckiestTier;
 	public String luckiestOdds;
 	public Set<String> unlocked = new HashSet<>();
+	// Milestones that unlock coats early
+	public int bossesKilled;
+	public int rareCatches;
+	public int diamondTrophies;
+	public int dungeonRuns;
+	public boolean rngesus;
+	/** Gifts it's brought you, by name. */
+	public Map<String, Integer> gifts = new LinkedHashMap<>();
 
 	private static KittyData instance = new KittyData();
 
@@ -65,13 +75,54 @@ public final class KittyData {
 	}
 
 	public boolean hasCoat(KittySprite.Coat coat) {
-		return level() >= coat.level;
+		return coat.seasonal() ? unlocked.contains("COAT_" + coat.name()) : level() >= coat.level || milestoneDone(coat);
+	}
+
+	/** The milestone that unlocks a coat before its level, or {@code null} for the starter coats. */
+	public static String milestone(KittySprite.Coat coat) {
+		return switch (coat) {
+			case TABBY -> "Kill 25 slayer bosses";
+			case CALICO -> "Catch 25 rare sea creatures";
+			case TUXEDO -> "Finish 50 dungeon runs";
+			case SIAMESE -> "Catch a Diamond trophy fish";
+			case RAINBOW -> "Get an RNGesus drop";
+			case PUMPKIN -> "Play during the Spooky Festival";
+			case FROST -> "Play during the Season of Jerry";
+			default -> null;
+		};
+	}
+
+	/** Progress toward a coat's milestone, like "12/25", or {@code null}. */
+	public String milestoneProgress(KittySprite.Coat coat) {
+		return switch (coat) {
+			case TABBY -> Math.min(bossesKilled, 25) + "/25";
+			case CALICO -> Math.min(rareCatches, 25) + "/25";
+			case TUXEDO -> Math.min(dungeonRuns, 50) + "/50";
+			case SIAMESE -> Math.min(diamondTrophies, 1) + "/1";
+			case RAINBOW -> (rngesus ? 1 : 0) + "/1";
+			default -> null;
+		};
+	}
+
+	public boolean milestoneDone(KittySprite.Coat coat) {
+		return switch (coat) {
+			case TABBY -> bossesKilled >= 25;
+			case CALICO -> rareCatches >= 25;
+			case TUXEDO -> dungeonRuns >= 50;
+			case SIAMESE -> diamondTrophies >= 1;
+			case RAINBOW -> rngesus;
+			default -> false;
+		};
+	}
+
+	public int giftCount() {
+		return gifts.values().stream().mapToInt(Integer::intValue).sum();
 	}
 
 	public boolean hasAccessory(KittySprite.Accessory accessory) {
 		return switch (accessory) {
 			case NONE -> true;
-			case CROWN, NECRON_HELMET -> unlocked.contains(accessory.name());
+			case CROWN, NECRON_HELMET, SANTA_HAT -> unlocked.contains(accessory.name());
 			default -> level() >= accessory.level();
 		};
 	}
@@ -100,6 +151,9 @@ public final class KittyData {
 		}
 		if (instance.unlocked == null) {
 			instance.unlocked = new HashSet<>();
+		}
+		if (instance.gifts == null) {
+			instance.gifts = new LinkedHashMap<>();
 		}
 		if (instance.name == null || instance.name.isBlank()) {
 			instance.name = "Kitty";
