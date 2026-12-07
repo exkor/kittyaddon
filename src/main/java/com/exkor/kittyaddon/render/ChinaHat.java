@@ -49,7 +49,11 @@ public final class ChinaHat extends RenderLayer<AvatarRenderState, PlayerModel> 
 		boolean you = state.id == client.player.getId();
 		// Another KittyAddon player's own hat, shared through Cosmetics Sync, comes before yours on everyone
 		KittyConfig theirs = you ? null : CosmeticsSync.cosmetics(state.id);
-		if (theirs != null && theirs.chinaHat) {
+		if (theirs != null) {
+			// They run KittyAddon: show their own hat, or none if they turned it off ("Others" is only for players without it)
+			if (!theirs.chinaHat) {
+				return;
+			}
 			config = theirs;
 		} else if (!config.chinaHat || !you && !config.chinaHatOthers) {
 			return;

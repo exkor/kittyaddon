@@ -62,7 +62,12 @@ object MiningSettings {
     @ConfigValue @JvmField var miningProfitCategory: String = "Combined"
     @ConfigValue @JvmField var miningProfitSort: String = "Most Profit"
     @ConfigValue @JvmField var miningProfitLines: Int = 25
-    @ConfigValue @JvmField var miningProfitPriceMode: String = "Sell Offer"
+    @ConfigValue @JvmField var miningProfitPriceMode: String = "Instant Sell"
+    @ConfigValue @JvmField var miningProfitPauseIdle: Boolean = true
+    @ConfigValue @JvmField var miningProfitInventory: Boolean = true
+    @ConfigValue @JvmField var miningProfitCosts: Boolean = true
+    @ConfigValue @JvmField var miningProfitHighlight: Boolean = true
+    @ConfigValue @JvmField var miningProfitRateGraph: Boolean = true
     @ConfigValue @JvmField var miningProfitShowPowder: Boolean = true
     @ConfigValue @JvmField var miningProfitShowSources: Boolean = true
     @ConfigValue @JvmField var miningProfitAfkSec: Int = 60
@@ -91,6 +96,16 @@ object MiningSettings {
     @ConfigValue @JvmField var miningSkyMallHudX: Int = 200
     @ConfigValue @JvmField var miningSkyMallHudY: Int = 120
     @ConfigValue @JvmField var miningSkyMallHudScale: Double = 1.0
+
+    // Fiesta Flask
+    @ConfigValue @JvmField var miningFiestaFlask: Boolean = false
+    @ConfigValue @JvmField var miningFiestaFlaskMs: Long = 0
+    @ConfigValue @JvmField var miningFiestaFlaskOnlyMining: Boolean = false
+    @ConfigValue @JvmField var miningFiestaFlaskTitle: Boolean = true
+    @ConfigValue @JvmField var miningFiestaFlaskWarnMin: Int = 5
+    @ConfigValue @JvmField var miningFiestaFlaskHudX: Int = 200
+    @ConfigValue @JvmField var miningFiestaFlaskHudY: Int = 140
+    @ConfigValue @JvmField var miningFiestaFlaskHudScale: Double = 1.0
 
     // Commissions
     @ConfigValue @JvmField var miningCommissions: Boolean = false

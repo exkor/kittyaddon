@@ -34,6 +34,8 @@ object Mining {
 
     @JvmStatic var area: String = ""; private set
     @JvmStatic var sidebar: List<String> = emptyList(); private set
+    // Cole's Mining Fiesta running, from the sidebar or tab list (not "starts in"/"next" lines)
+    @JvmStatic var fiestaActive: Boolean = false; private set
     private class Target(val ms: Long, val state: BlockState)
     private val recentTargets = HashMap<BlockPos, Target>()
     private var lastSwingMs = 0L
@@ -68,6 +70,7 @@ object Mining {
         Commissions.init()
         PowderChests.init()
         Corpses.init()
+        FiestaFlask.init()
     }
 
     private fun onTick(mc: Minecraft) {
@@ -75,6 +78,8 @@ object Mining {
         if (tick++ % 20 == 0) {
             sidebar = sidebarLines(mc)
             area = sidebar.firstOrNull { it.startsWith("⏣") || it.startsWith("ф") }?.drop(1)?.trim() ?: ""
+            fun fiestaLine(s: String) = s.contains("Mining Fiesta", true) && !s.contains("Starts", true) && !s.contains("Next", true)
+            fiestaActive = sidebar.any(::fiestaLine) || TabListCache.entries.any { fiestaLine(it.stripped) }
         }
         if (!inMiningIsland()) return
         // Block under the crosshair while attacking = a block we're mining

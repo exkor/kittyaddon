@@ -65,14 +65,24 @@ object MiningMenu {
         val profit = Feature("Mining Profit Tracker", S::miningProfit)
         profit.sub.add(DropdownSetting("Category", "", MiningProfitTracker.CATEGORIES, { S.miningProfitCategory }, { v -> S.miningProfitCategory = v }))
         profit.sub.add(DropdownSetting("Sort", "", MiningProfitTracker.SORTS, { S.miningProfitSort }, { v -> S.miningProfitSort = v }))
-        profit.sub.add(DropdownSetting("Tracker", "", arrayOf("Session", "Total"), { S.miningProfitMode }, { v -> S.miningProfitMode = v }))
+        profit.sub.add(DropdownSetting("Tracker", "Fiesta = everything earned during Mining Fiestas", MiningProfitTracker.MODES, { S.miningProfitMode }, { v -> S.miningProfitMode = v }))
         profit.sub.add(SliderIntSetting("Visible Lines", "Scroll over the HUD in your inventory for the rest", S::miningProfitLines, 5, 25))
         profit.sub.add(ToggleSetting("Show Powder", "", S::miningProfitShowPowder))
         profit.sub.add(ToggleSetting("Show Sources", "Per-source counts after merged items", S::miningProfitShowSources))
-        profit.sub.add(DropdownSetting("Bazaar Price", "", arrayOf("Sell Offer", "Insta Sell"), { S.miningProfitPriceMode }, { v -> S.miningProfitPriceMode = v }))
-        profit.sub.add(SliderIntSetting("AFK Timeout (s)", "", S::miningProfitAfkSec, 10, 900, 5))
+        profit.sub.add(DropdownSetting("Price Source", "Falls back to lowest BIN", MiningProfitTracker.PRICE_SOURCES, { S.miningProfitPriceMode }, { v -> S.miningProfitPriceMode = v }))
+        profit.sub.add(ToggleSetting("Inventory Drops", "Count mining items that land in your inventory, not just sacks", S::miningProfitInventory))
+        profit.sub.add(ToggleSetting("Count Costs", "Subtract corpse keys, fossil scrap and Fiesta Flasks", S::miningProfitCosts))
+        profit.sub.add(ToggleSetting("Highlight Changes", "Flash an item's count when it goes up", S::miningProfitHighlight))
+        profit.sub.add(ToggleSetting("Rate Graph", "Profit/h over the last hour (Session view)", S::miningProfitRateGraph))
+        profit.sub.add(ToggleSetting("Pause When Idle", "Stop uptime after no activity; the idle time is taken back off", S::miningProfitPauseIdle))
+        profit.sub.add(SliderIntSetting("Pause After (s)", "", S::miningProfitAfkSec, 15, 900, 15).gatedBy { S.miningProfitPauseIdle })
         profit.sub.add(ButtonSetting("Reset Session", "", "Reset") { MiningProfitTracker.resetSession() })
+        profit.sub.add(ButtonSetting("Reset Today", "", "Reset") { MiningProfitTracker.resetToday() })
         profit.sub.add(ButtonSetting("Reset Total", "", "Reset") { MiningProfitTracker.resetTotal() })
+        profit.sub.add(ButtonSetting("Reset Fiesta", "", "Reset") { MiningProfitTracker.resetFiesta() })
+        profit.sub.add(ButtonSetting("Clear History", "Past sessions list", "Clear") { MiningProfitTracker.clearHistory() })
+        profit.sub.add(ButtonSetting("Unhide All Items", "", "Unhide") { MiningProfitTracker.clearHidden() })
+        profit.sub.add(ButtonSetting("Clear Custom Prices", "", "Clear") { MiningProfitTracker.clearPrices() })
         col.features.add(profit)
 
         val ab = Feature("Mining Abilities", S::miningAbilities)
@@ -90,6 +100,14 @@ object MiningMenu {
         ab.sub.add(ToggleSetting("Maniac Miner HUD", "Blocks broken during Maniac Miner", S::miningManiac))
         ab.sub.add(ToggleSetting("SkyMall HUD", "Current SkyMall perk (from chat)", S::miningSkyMall))
         col.features.add(ab)
+
+        val flask = Feature("Fiesta Flask Timer", S::miningFiestaFlask)
+        flask.sub.add(ToggleSetting("Only On Mining Islands", "Hide the HUD elsewhere", S::miningFiestaFlaskOnlyMining))
+        flask.sub.add(ToggleSetting("Titles", "Low-time warning and expired title", S::miningFiestaFlaskTitle))
+        flask.sub.add(SliderIntSetting("Warn At (min)", "0 = no warning", S::miningFiestaFlaskWarnMin, 0, 30).gatedBy { S.miningFiestaFlaskTitle })
+        flask.sub.add(ButtonSetting("Start Timer", "Set to 60:00 if it didn't pick up your flask", "Start") { FiestaFlask.start() })
+        flask.sub.add(ButtonSetting("Clear Timer", "", "Clear") { S.miningFiestaFlaskMs = 0 })
+        col.features.add(flask)
 
         val comm = Feature("Commissions", S::miningCommissions)
         comm.sub.add(ToggleSetting("Commission HUD", "Current commissions from the tab list", S::miningCommHud))
@@ -131,6 +149,7 @@ object MiningMenu {
         "Fossil Excavator Solver" -> "Highlights the best slot to excavate"
         "Mining Profit Tracker" -> "Corpses, mining, fossils, nucleus and chest profit"
         "Mining Abilities" -> "Ready title, Pickobulus overlay, Maniac Miner, SkyMall"
+        "Fiesta Flask Timer" -> "Time left on your Fiesta Flask, paused outside a Mining Fiesta"
         "Commissions" -> "Commission HUD, completed title and menu highlight"
         "Powder Chest Overlay" -> "Boxes and lines to Crystal Hollows treasure chests"
         "Corpse Announcer" -> "Party chat once per corpse you see in a mineshaft"
