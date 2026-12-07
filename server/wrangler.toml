@@ -1,0 +1,16 @@
+name = "kittyaddon-cosmetics"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "Relay"
+
+# SQLite-backed Durable Objects are the ones the free plan allows
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Relay"]
+
+# Mod updates: public/updates/<minecraft version>/latest.json and the jar it names, put there by release.sh
+[assets]
+directory = "./public"

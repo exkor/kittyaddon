@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.node/
+public/updates/
+src/mojang-keys.json

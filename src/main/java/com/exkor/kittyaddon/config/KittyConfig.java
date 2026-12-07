@@ -162,7 +162,7 @@ public final class KittyConfig {
 	public boolean contestTracker = false;
 	public boolean contestAlert = true;
 
-	// Character cosmetics (only you see them)
+	// Character cosmetics (shared with other KittyAddon players by Cosmetics Sync)
 	public boolean halo = false;
 	public int haloColor = 0xFFE07A;
 	public boolean haloRainbow = false;
@@ -184,6 +184,7 @@ public final class KittyConfig {
 	public int auraColor = 0xFF4FA3;
 	public boolean auraRainbow = false;
 	public float auraSize = 0.7F;
+	// The old cape; moved into Cosmetics Sync's cape (and turned off here) on the first launch after the change
 	public boolean cape = false;
 	public Cosmetics.CapeStyle capeStyle = Cosmetics.CapeStyle.GRADIENT;
 	public int capeColor = 0xFF4FA3;

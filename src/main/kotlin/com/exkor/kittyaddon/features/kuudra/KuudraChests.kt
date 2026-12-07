@@ -77,7 +77,7 @@ object KuudraChests {
 
         MiningHuds.reg("Kuudra Chest Value", "kuudra_chest_value", 150, 60,
             { S.kuudraChestValueX }, { S.kuudraChestValueX = it }, { S.kuudraChestValueY }, { S.kuudraChestValueY = it },
-            { S.kuudraChestValueScale }, { S.kuudraChestValueScale = it }, { (S.kuudraChestsMaster && S.kuudraChestValue) }) { emptyList() }
+            { S.kuudraChestValueScale }, { S.kuudraChestValueScale = it }, { (S.kuudraChestsMaster && S.kuudraChestValue) }, { S.kuudraChestsMaster && S.kuudraChestValue }) { emptyList() }
     }
 
     private fun lore(s: ItemStack): List<String> = s.get(DataComponents.LORE)?.lines()?.map { Mining.strip(it.string).trim() } ?: emptyList()

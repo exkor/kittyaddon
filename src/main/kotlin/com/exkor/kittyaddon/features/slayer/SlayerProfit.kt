@@ -43,7 +43,7 @@ object SlayerProfit {
         MiningHuds.reg("Slayer Profit", "slayer_profit", 150, 70,
             { S.slayerProfitHudX }, { S.slayerProfitHudX = it }, { S.slayerProfitHudY }, { S.slayerProfitHudY = it },
             { S.slayerProfitHudScale }, { S.slayerProfitHudScale = it },
-            { S.slayerProfit && (Slayer.quest() != null || com.exkor.kittyaddon.features.HudEditor.isOpen()) && (kills > 0 || drops.isNotEmpty()) }, ::lines)
+            { S.slayerProfit && (Slayer.quest() != null || com.exkor.kittyaddon.features.HudEditor.isOpen()) && (kills > 0 || drops.isNotEmpty()) }, { S.slayerProfit }, ::lines)
     }
 
     /** A boss died ({@code bossTier} like "Revenant Horror IV"). */

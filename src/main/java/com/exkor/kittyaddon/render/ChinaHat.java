@@ -9,6 +9,7 @@ import com.mojang.math.Axis;
 
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.Minecraft;
+import com.exkor.kittyaddon.features.impl.misc.CosmeticsSync;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -42,10 +43,15 @@ public final class ChinaHat extends RenderLayer<AvatarRenderState, PlayerModel> 
 	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
 		KittyConfig config = KittyConfig.get();
 		Minecraft client = Minecraft.getInstance();
-		if (!config.chinaHat || state.isInvisible || client.player == null) {
+		if (state.isInvisible || client.player == null) {
 			return;
 		}
-		if (state.id != client.player.getId() && !config.chinaHatOthers) {
+		boolean you = state.id == client.player.getId();
+		// Another KittyAddon player's own hat, shared through Cosmetics Sync, comes before yours on everyone
+		KittyConfig theirs = you ? null : CosmeticsSync.cosmetics(state.id);
+		if (theirs != null && theirs.chinaHat) {
+			config = theirs;
+		} else if (!config.chinaHat || !you && !config.chinaHatOthers) {
 			return;
 		}
 

@@ -174,9 +174,9 @@ object MiningHuds {
     fun reg(
         name: String, id: String, w: Int, h: Int,
         gx: () -> Int, sx: (Int) -> Unit, gy: () -> Int, sy: (Int) -> Unit,
-        gs: () -> Double, ss: (Double) -> Unit, on: () -> Boolean, lines: () -> List<String>,
+        gs: () -> Double, ss: (Double) -> Unit, on: () -> Boolean, enabled: (() -> Boolean)? = null, lines: () -> List<String>,
     ) {
-        HudEditor.register(name, gx, sx, gy, sy, w, h, gs, ss, on)
+        HudEditor.register(name, gx, sx, gy, sy, w, h, gs, ss, on, enabled)
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("kittyaddon", id)) { ctx, _ ->
             if (!HudEditor.isOpen() && on()) draw(ctx, lines(), gx(), gy(), gs())
         }

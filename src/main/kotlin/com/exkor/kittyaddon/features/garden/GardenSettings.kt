@@ -130,6 +130,11 @@ object GardenSettings {
     @ConfigValue @JvmField var gardenGreenhouseOpacity: Int = 60
     @ConfigValue @JvmField var gardenGreenhouseSpotColor: Int = 0xFF55FF55.toInt()
     @ConfigValue @JvmField var gardenGreenhouseWrongColor: Int = 0xFFFF5555.toInt()
+    // What the pasted layout still needs, as a list on screen
+    @ConfigValue @JvmField var gardenGreenhouseHud: Boolean = true
+    @ConfigValue @JvmField var gardenGreenhouseHudX: Int = 5
+    @ConfigValue @JvmField var gardenGreenhouseHudY: Int = 120
+    @ConfigValue @JvmField var gardenGreenhouseHudScale: Double = 1.0
     // The pasted layout (as turned/flipped) and the north west corner of the greenhouse it was pasted on
     @ConfigValue @JvmField var gardenGreenhouseGrid: String = ""
     @ConfigValue @JvmField var gardenGreenhouseX: Int = 0

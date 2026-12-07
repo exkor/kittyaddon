@@ -111,6 +111,7 @@ object GardenMenu {
         gh.sub.add(SliderIntSetting("Ghost Opacity %", "How solid the missing crop heads look", S::gardenGreenhouseOpacity, 10, 100))
         gh.sub.add(ColorPickerSetting("Mutation Spot Colour", "", S::gardenGreenhouseSpotColor))
         gh.sub.add(ColorPickerSetting("Wrong Crop Colour", "", S::gardenGreenhouseWrongColor))
+        gh.sub.add(ToggleSetting("Items Needed HUD", "Lists the crops the layout still needs and how many you have (move it with Edit HUD)", S::gardenGreenhouseHud))
         gh.sub.add(ButtonSetting("Paste From Clipboard", "Or /ka greenhouse paste [link]", "Paste") { Greenhouse.paste(null) })
         gh.sub.add(ButtonSetting("Layout Presets", "Save links by name, then /ka greenhouse paste <name>", "Edit") { GreenhousePresetsScreen.open() })
         gh.sub.add(ButtonSetting("Clear Layout", "Or /ka greenhouse clear", "Clear") { Greenhouse.clear() })

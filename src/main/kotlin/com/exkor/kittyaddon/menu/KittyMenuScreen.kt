@@ -123,7 +123,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
                 { MenuSettings.fmExitStyle },
                 { v -> MenuSettings.fmExitStyle = v }).gatedBy { MenuSettings.fmAnimations })
             f.sub.add(SubcategoryHeader("Size"))
-            f.sub.add(SliderIntSetting("Menu Scale %", "100% = default size", MenuSettings::guiScaleMain, 50, 150, 5))
+            f.sub.add(SliderIntSetting("Menu Scale %", "100% = default size; applies when you let go", MenuSettings::guiScaleMain, 50, 150, 5).applyOnRelease())
             tabs.getValue(MenuLayout.GENERAL).features.add(0, f)
         }
         columns.addAll(tabs.values.filter { it.features.isNotEmpty() })
@@ -1193,6 +1193,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
         }
 
     private fun releaseInner(click: MouseButtonEvent): Boolean {
+        activeSlider?.endDrag()
         activeSlider = null
         activeColor?.endDrag()
         activeColor = null
@@ -1547,6 +1548,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
         open fun onClick(mx: Int, my: Int, leftX: Int, rightX: Int, settingY: Int, button: Int): Boolean = false
         open fun onScroll(mx: Int, my: Int, leftX: Int, rightX: Int, settingY: Int, dir: Int): Boolean = false
         open fun onDrag(mx: Int, sx: Int, sliderW: Int) {}
+        open fun endDrag() {}
         open fun getHeight(): Int = ITEM_HEIGHT
 
         protected fun fit(s: String, maxW: Int): String {
@@ -1620,6 +1622,13 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
     class SliderIntSetting(name: String, desc: String, val getter: () -> Int, val setter: (Int) -> Unit, val min: Int, val max: Int, val step: Int = 1) : Setting(name, desc) {
         constructor(name: String, desc: String, prop: KMutableProperty0<Int>, min: Int, max: Int, step: Int = 1) : this(name, desc, { prop.get() }, { prop.set(it) }, min, max, step)
 
+        // With applyOnRelease, the value only shows while dragging and is set when the mouse lets go
+        // (for settings like the menu scale, where applying mid-drag moves the slider out from under the mouse)
+        private var applyOnRelease = false
+        private var pending: Int? = null
+        fun applyOnRelease(): SliderIntSetting { applyOnRelease = true; return this }
+        private fun shown() = pending ?: getter()
+
         init {
             MenuDiag.check(max > min, "KittyMenuScreen.31") { "int slider '$name' has empty range $min..$max" }
         }
@@ -1635,16 +1644,21 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
             val slx = leftX + 2
             val slw = rightX - leftX - 4
             val sly = sy + SLIDER_CTRL_Y
-            val pct = (getter() - min).toFloat() / (max - min)
+            val pct = (shown() - min).toFloat() / (max - min)
             pill(ctx, slx, sly, slx + slw, sly + SLIDER_H, SLIDER_BG)
             val fillW = (slw * pct).toInt()
             if (fillW > 0) pill(ctx, slx, sly, slx + Math.max(fillW, SLIDER_H), sly + SLIDER_H, SLIDER_FILL)
-            val v = getter().toString()
+            val v = shown().toString()
             st(ctx, tr, v, slx + slw - stw(tr, v), sy + 2, SUBTEXT_COLOR)
         }
         override fun onDrag(mx: Int, sx: Int, sliderW: Int) {
             val pct = Mth.clamp((mx - sx).toFloat() / sliderW, 0f, 1f)
-            setter(snap(min + (pct * (max - min)).toInt()))
+            val v = snap(min + (pct * (max - min)).toInt())
+            if (applyOnRelease) pending = v else setter(v)
+        }
+        override fun endDrag() {
+            pending?.let { if (it != getter()) setter(it) }
+            pending = null
         }
     }
 
@@ -2120,7 +2134,7 @@ class KittyMenuScreen : Screen(Component.literal("KittyAddon")), HasUiOverlay {
             }
         }
 
-        fun endDrag() { dragging = 0 }
+        override fun endDrag() { dragging = 0 }
 
         override fun onClick(mx: Int, my: Int, leftX: Int, rightX: Int, sy: Int, btn: Int): Boolean {
             val by = sy + (ITEM_HEIGHT - PILL_H) / 2

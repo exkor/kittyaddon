@@ -1,5 +1,5 @@
-// HUD positions for the island features: every registered HUD shows as a box; drag to move, scroll to resize, right
-// click to reset.
+// HUD positions for the island features: every HUD that's turned on shows as a box; drag to move, scroll to resize,
+// right click to reset.
 package com.exkor.kittyaddon.features
 
 import net.minecraft.client.Minecraft
@@ -14,6 +14,11 @@ object HudEditor {
         val w: () -> Int, val h: () -> Int, val gs: () -> Double, val ss: (Double) -> Unit, val on: () -> Boolean,
         /** Draws the HUD's example content at its spot, if it has one; otherwise the editor shows its name. */
         val preview: ((GuiGraphicsExtractor) -> Unit)? = null,
+        /**
+         * Whether the HUD is turned on in the menu. [on] also asks whether it shows right now (in the Garden, during a
+         * quest), so a HUD that's on but has nothing to show still gets a box to move.
+         */
+        val enabled: () -> Boolean = on,
     ) {
         // Read when the editor first opens: some HUDs work their position out from the window, which doesn't exist yet at startup
         var defaultX = 0; var defaultY = 0
@@ -24,14 +29,15 @@ object HudEditor {
     @JvmField val huds = ArrayList<Hud>()
 
     @JvmStatic fun register(name: String, gx: () -> Int, sx: (Int) -> Unit, gy: () -> Int, sy: (Int) -> Unit,
-            w: Int, h: Int, gs: () -> Double, ss: (Double) -> Unit, on: () -> Boolean) {
-        huds += Hud(name, gx, sx, gy, sy, { w }, { h }, gs, ss, on)
+            w: Int, h: Int, gs: () -> Double, ss: (Double) -> Unit, on: () -> Boolean, enabled: (() -> Boolean)? = null) {
+        huds += Hud(name, gx, sx, gy, sy, { w }, { h }, gs, ss, on, null, enabled ?: on)
     }
 
     /** A HUD whose size can change (it's measured while drawing its example), with a live preview. */
     @JvmStatic fun register(name: String, gx: () -> Int, sx: (Int) -> Unit, gy: () -> Int, sy: (Int) -> Unit,
-            w: () -> Int, h: () -> Int, gs: () -> Double, ss: (Double) -> Unit, on: () -> Boolean, preview: (GuiGraphicsExtractor) -> Unit) {
-        huds += Hud(name, gx, sx, gy, sy, w, h, gs, ss, on, preview)
+            w: () -> Int, h: () -> Int, gs: () -> Double, ss: (Double) -> Unit, on: () -> Boolean, enabled: (() -> Boolean)? = null,
+            preview: (GuiGraphicsExtractor) -> Unit) {
+        huds += Hud(name, gx, sx, gy, sy, w, h, gs, ss, on, preview, enabled ?: on)
     }
 
     @JvmStatic fun isOpen(): Boolean = Minecraft.getInstance().gui.screen() is EditorScreen
@@ -55,6 +61,7 @@ object HudEditor {
         override fun extractRenderState(ctx: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
             ctx.centeredText(font, "Drag to move · Scroll to resize · Right click to reset · Esc when done", width / 2, 8, -1)
             for (h in huds) {
+                if (!h.enabled()) continue
                 val (x, y, w, bh) = box(h).let { listOf(it[0], it[1], it[2], it[3]) }
                 val hover = mouseX in x until x + w && mouseY in y until y + bh
                 ctx.fill(x, y, x + w, y + bh, if (hover || h === dragging) 0x70FF5FA8 else 0x50000000)
@@ -66,7 +73,7 @@ object HudEditor {
             super.extractRenderState(ctx, mouseX, mouseY, delta)
         }
 
-        private fun at(mx: Double, my: Double): Hud? = huds.lastOrNull { val b = box(it); mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3] }
+        private fun at(mx: Double, my: Double): Hud? = huds.lastOrNull { if (!it.enabled()) return@lastOrNull false; val b = box(it); mx >= b[0] && mx < b[0] + b[2] && my >= b[1] && my < b[1] + b[3] }
 
         override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
             val h = at(event.x(), event.y()) ?: return super.mouseClicked(event, doubleClick)

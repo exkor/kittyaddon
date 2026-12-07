@@ -100,7 +100,7 @@ public final class Modules {
 			new Module("TrophyFish", Category.FISHING, "Animation for Gold and Diamond trophy fish, collection and pity (/kittyaddon trophy)",
 					() -> cfg().trophyAlerts, v -> cfg().trophyAlerts = v, List.of()),
 
-			new Module("ChinaHat", Category.RENDER, "A cone hat floating over your head in third person (only you see it)",
+			new Module("ChinaHat", Category.RENDER, "A cone hat floating over your head in third person",
 					() -> cfg().chinaHat, v -> cfg().chinaHat = v, List.of(
 							new Setting.Bool("Wireframe", "Outline only, brim and spokes", () -> cfg().chinaHatWireframe, v -> cfg().chinaHatWireframe = v),
 							new Setting.ColorPick("Color", "Hat color (click to open the picker)", () -> cfg().chinaHatColor, v -> cfg().chinaHatColor = v),
@@ -115,7 +115,7 @@ public final class Modules {
 							new Setting.Choice<>("Segments", "Smoothness (fewer = low-poly)", List.of(6, 8, 12, 16, 24, 32, 48, 64),
 									() -> cfg().chinaHatSegments, v -> cfg().chinaHatSegments = v, String::valueOf),
 							new Setting.Bool("Spin", "Slowly rotate", () -> cfg().chinaHatSpin, v -> cfg().chinaHatSpin = v),
-							new Setting.Bool("Others", "Also show it on other players", () -> cfg().chinaHatOthers, v -> cfg().chinaHatOthers = v))),
+							new Setting.Bool("Others", "Also show your hat on players without KittyAddon", () -> cfg().chinaHatOthers, v -> cfg().chinaHatOthers = v))),
 
 			new Module("Halo", Category.RENDER, "A glowing ring over your head that flares on rare drops",
 					() -> cfg().halo, v -> cfg().halo = v, List.of(
@@ -148,12 +148,6 @@ public final class Modules {
 							new Setting.Bool("Rainbow", "Rainbow ring", () -> cfg().auraRainbow, v -> cfg().auraRainbow = v),
 							new Setting.Number("Size", "Ring radius", 0.3, 1.5, 0.05, () -> cfg().auraSize, v -> cfg().auraSize = (float) v,
 									v -> String.format(Locale.ROOT, "%.2f", v)))),
-			new Module("Cape", Category.RENDER, "A custom cape (replaces yours, only you see it)",
-					() -> cfg().cape, v -> cfg().cape = v, List.of(
-							new Setting.Choice<>("Style", "Solid, two-color gradient, rainbow or kitty paws", List.of(Cosmetics.CapeStyle.values()),
-									() -> cfg().capeStyle, v -> cfg().capeStyle = v, c -> c.name().charAt(0) + c.name().substring(1).toLowerCase(Locale.ROOT)),
-							new Setting.ColorPick("Color", "Main color", () -> cfg().capeColor, v -> cfg().capeColor = v),
-							new Setting.ColorPick("Color2", "Bottom color for Gradient", () -> cfg().capeColor2, v -> cfg().capeColor2 = v))),
 
 			new Module("SkyTint", Category.WORLD, "Tint the sky and fog (client-side)",
 					() -> cfg().environment, v -> cfg().environment = v, List.of(

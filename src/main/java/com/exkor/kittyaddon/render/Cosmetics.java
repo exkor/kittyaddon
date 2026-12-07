@@ -11,10 +11,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -28,10 +28,14 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
+import com.exkor.kittyaddon.features.impl.misc.CosmeticsSync;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Cosmetics on your character, only visible to you: a halo, cat ears, wings, a glowing ring at your feet and a
- * custom cape (render layers that follow the player model), plus a particle trail behind you. Each has its own
+ * Cosmetics on your character: a halo, cat ears, wings and a glowing ring at your feet (render layers that follow
+ * the player model), plus a particle trail behind you. Other KittyAddon players see them, and you see theirs, with
+ * Cosmetics Sync. The cape is Cosmetics Sync's, in /ka custom. Each has its own
  * color or rainbow; the halo and aura flare up when you get a rare drop.
  */
 public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel> {
@@ -39,11 +43,13 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 
 	public enum TrailType { HEARTS, SPARKLES, DUST, FLAMES, NOTES, CHERRY, CLOUDS }
 
+	/** The old cape's styles, still read from the config so a cape set up before carries over to Cosmetics Sync's. */
 	public enum CapeStyle { SOLID, GRADIENT, RAINBOW, KITTY }
 
 	private static long pulseStart = -100_000;
 	private static float pulseStrength;
-	private static Vec3 lastTrailPos;
+	// Where each player with a trail was last tick, by entity id
+	private static final Map<Integer, Vec3> lastTrailPos = new HashMap<>();
 	private static int trailTicks;
 
 	private Cosmetics(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
@@ -57,8 +63,6 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 				helper.register(new Cosmetics((RenderLayerParent<AvatarRenderState, PlayerModel>) (Object) avatar));
 			}
 		});
-		// Our cape replaces your own one
-		LivingEntityFeatureRenderEvents.ALLOW_CAPE_RENDER.register(state -> !(KittyConfig.get().cape && isYou(state)));
 	}
 
 	/** Makes the halo and aura flare up, more for rarer drops. */
@@ -87,19 +91,22 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 		return Mth.hsvToRgb(((now % (long) period) / period + offset) % 1F, 0.7F, 1F);
 	}
 
+	/** Whose cosmetics these are: yours, or another KittyAddon player's shared through Cosmetics Sync. */
+	private static KittyConfig settingsFor(AvatarRenderState state) {
+		return isYou(state) ? KittyConfig.get() : CosmeticsSync.cosmetics(state.id);
+	}
+
 	@Override
 	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
-		KittyConfig config = KittyConfig.get();
-		if (state.isInvisible || !isYou(state)) {
+		KittyConfig config = settingsFor(state);
+		if (state.isInvisible || config == null) {
 			return;
 		}
 		long now = Util.getMillis();
-		float pulse = pulse(now);
+		// Only your own drops flare yours
+		float pulse = isYou(state) ? pulse(now) : 0F;
 		if (config.aura) {
 			renderAura(poseStack, collector, config, now, pulse);
-		}
-		if (config.cape) {
-			renderCape(poseStack, collector, config, state, now);
 		}
 		if (config.wings) {
 			renderWings(poseStack, collector, config, state, now);
@@ -264,66 +271,33 @@ public final class Cosmetics extends RenderLayer<AvatarRenderState, PlayerModel>
 		poseStack.popPose();
 	}
 
-	// ---- Cape ----
-
-	private static final String[] PAW = {".X.X.", "X...X", ".XXX.", ".XXX."};
-
-	private void renderCape(PoseStack poseStack, SubmitNodeCollector collector, KittyConfig config, AvatarRenderState state, long now) {
-		poseStack.pushPose();
-		getParentModel().body.translateAndRotate(poseStack);
-		poseStack.translate(0F, 0F, 0.135F);
-		// Same sway as the vanilla cape
-		Mc.rotate(poseStack, Axis.XP.rotationDegrees(6F + state.capeLean / 2F + state.capeFlap));
-		Mc.rotate(poseStack, Axis.ZP.rotationDegrees(state.capeLean2 / 2F));
-		collector.submitCustomGeometry(poseStack, RenderTypes.debugQuads(), (pose, quads) -> {
-			int columns = 10;
-			int rows = 16;
-			float cell = 1F / 16F;
-			for (int r = 0; r < rows; r++) {
-				for (int c = 0; c < columns; c++) {
-					int rgb = capeColor(config, r, c, rows, now);
-					float x0 = -0.3125F + c * cell;
-					float y0 = r * cell;
-					quads.addVertex(pose, x0, y0, 0).setColor(0xFF000000 | rgb);
-					quads.addVertex(pose, x0 + cell, y0, 0).setColor(0xFF000000 | rgb);
-					quads.addVertex(pose, x0 + cell, y0 + cell, 0).setColor(0xFF000000 | rgb);
-					quads.addVertex(pose, x0, y0 + cell, 0).setColor(0xFF000000 | rgb);
-				}
-			}
-		});
-		poseStack.popPose();
-	}
-
-	private static int capeColor(KittyConfig config, int r, int c, int rows, long now) {
-		return switch (config.capeStyle == null ? CapeStyle.SOLID : config.capeStyle) {
-			case SOLID -> config.capeColor;
-			case GRADIENT -> lerp(config.capeColor, config.capeColor2, r / (float) (rows - 1));
-			case RAINBOW -> color(true, 0, now, r / (float) rows * 0.6F);
-			case KITTY -> {
-				// Pink with black paw prints, staggered
-				int pr = r % 8;
-				int pc = (c + (r / 8) * 5) % 10;
-				boolean paw = pr < PAW.length && pc < 5 && PAW[pr].charAt(pc) == 'X';
-				yield paw ? 0x26232B : (r + c) % 2 == 0 ? 0xFF8FC4 : 0xFF9ACB;
-			}
-		};
-	}
-
 	// ---- Trail ----
 
-	/** Called every client tick: drops particles behind you while you move. */
+	/** Called every client tick: drops particles behind you, and other KittyAddon players with a trail, as you move. */
 	public static void tick() {
-		KittyConfig config = KittyConfig.get();
 		Minecraft client = Minecraft.getInstance();
-		LocalPlayer player = client.player;
-		if (!config.trail || player == null || client.level == null || player.isInvisible()) {
-			lastTrailPos = null;
+		LocalPlayer you = client.player;
+		if (you == null || client.level == null) {
+			lastTrailPos.clear();
 			return;
 		}
+		trailTicks++;
+		for (AbstractClientPlayer player : client.level.players()) {
+			KittyConfig config = player == you ? KittyConfig.get() : CosmeticsSync.cosmetics(player.getId());
+			if (config == null || !config.trail || player.isInvisible()) {
+				lastTrailPos.remove(player.getId());
+				continue;
+			}
+			trail(client, player, config);
+		}
+		lastTrailPos.keySet().removeIf(id -> client.level.getEntity(id) == null);
+	}
+
+	private static void trail(Minecraft client, AbstractClientPlayer player, KittyConfig config) {
 		Vec3 pos = player.position();
-		boolean moving = lastTrailPos != null && pos.distanceToSqr(lastTrailPos) > 0.0004;
-		lastTrailPos = pos;
-		if (!moving || config.trailSprintOnly && !player.isSprinting() || ++trailTicks % 2 != 0) {
+		Vec3 last = lastTrailPos.put(player.getId(), pos);
+		boolean moving = last != null && pos.distanceToSqr(last) > 0.0004;
+		if (!moving || config.trailSprintOnly && !player.isSprinting() || trailTicks % 2 != 0) {
 			return;
 		}
 		ThreadLocalRandom random = ThreadLocalRandom.current();

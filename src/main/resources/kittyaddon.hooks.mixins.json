@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.exkor.kittyaddon.mixin.hooks",
+	"compatibilityLevel": "JAVA_25",
+	"plugin": "com.exkor.kittyaddon.init.AutoMixinDiscovery",
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

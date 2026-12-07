@@ -52,7 +52,8 @@ object DianaTitles {
     fun init() {
         for (s in listOf(rare, warp)) {
             HudEditor.register(s.name, { s.x() }, { v -> s.sx(v) }, { s.y() }, { v -> s.sy(v) }, s.w, s.h,
-                { s.gs() }, { v -> s.ss(v) }, { true })
+                { s.gs() }, { v -> s.ss(v) }, { true },
+                if (s === warp) { { DianaSettings.dianaWarpTitle } } else { { DianaSettings.dianaRareMobs || DianaSettings.dianaReceiveRareMob } })
             HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("kittyaddon", s.id)) { ctx, _ ->
                 if (!HudEditor.isOpen()) {
                     val a = s.alpha(System.currentTimeMillis())

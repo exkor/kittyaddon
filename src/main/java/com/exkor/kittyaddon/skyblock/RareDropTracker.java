@@ -35,6 +35,14 @@ public final class RareDropTracker {
 
 	private static final Pattern TRAILING_NOTE = Pattern.compile("\\s+\\([^)]*\\)$");
 
+	/** Farming drops: "RARE DROP! You dropped 24x Enchanted Sugar!" */
+	private static final Pattern YOU_DROPPED = Pattern.compile("^You dropped (?:\\d+x\\s+)?(.+?)!?$");
+	private static final Pattern COUNT = Pattern.compile("^\\d+x\\s+");
+	private static final Pattern TRAILING_COUNT = Pattern.compile("\\s+x\\d+$");
+	/** "Enchanted Book (Blessing 6)": Hypixel writes the level as a number, the drop data as a roman numeral. */
+	private static final Pattern BOOK = Pattern.compile("^Enchanted Book \\((.+?) (\\d+)\\)");
+	private static final String[] ROMAN = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
+
 	/** Someone else's chest loot: "RARE REWARD! [MVP+] Name found a Necron's Handle in their Bedrock Chest!" Ignored. */
 	private static final Pattern OTHERS_REWARD = Pattern.compile("^RARE REWARD! .+? found an? .+ in their .+ Chest!$");
 
@@ -67,16 +75,9 @@ public final class RareDropTracker {
 
 		Matcher drop = DROP.matcher(text);
 		if (drop.matches()) {
-			String item = drop.group("wrapped") != null ? drop.group("wrapped") : drop.group("plain");
+			String item = itemName(drop.group("wrapped") != null ? drop.group("wrapped") : drop.group("plain"));
 			// Pet rarities have very different odds, so look up "LEGENDARY Ender Dragon" before "Ender Dragon"
 			String rarity = drop.group("rarity");
-			if (DropChances.get(item) == null) {
-				// Notes like "RARE CROP! Cropie (Armor Set Bonus)"
-				String stripped = TRAILING_NOTE.matcher(item).replaceFirst("");
-				if (DropChances.get(stripped) != null) {
-					item = stripped;
-				}
-			}
 			String key = rarity != null && DropChances.get(rarity + " " + item) != null ? rarity + " " + item : item;
 			play(message, item, key, DropTier.fromPrefix(drop.group(1)), false);
 			return true;
@@ -96,6 +97,35 @@ public final class RareDropTracker {
 			return true;
 		}
 		return false;
+	}
+
+	/**
+	 * Just the item from a drop message's text: no "You dropped 24x ...!", no count, and none of the notes after it
+	 * like "(+151.4)" (farming fortune), "(automatically donated)" or "(Armor Set Bonus)", nor a count after it
+	 * ("x6"). Names that really end in brackets are kept: known items, and enchanted books with their enchant.
+	 */
+	static String itemName(String raw) {
+		String item = raw.trim();
+		Matcher dropped = YOU_DROPPED.matcher(item);
+		if (dropped.matches()) {
+			item = dropped.group(1);
+		}
+		item = COUNT.matcher(item).replaceFirst("");
+		Matcher book = BOOK.matcher(item);
+		if (book.find()) {
+			// The enchant is the item, so it's kept even when the drop data doesn't know it
+			int level = Integer.parseInt(book.group(2));
+			return "Enchanted Book (" + book.group(1) + " " + (level < ROMAN.length ? ROMAN[level] : book.group(2)) + ")";
+		}
+		while (DropChances.get(item) == null) {
+			Matcher note = TRAILING_NOTE.matcher(item);
+			if (!note.find() || note.start() == 0) {
+				break;
+			}
+			item = item.substring(0, note.start());
+		}
+		// "Compacted Moonflower x6"
+		return TRAILING_COUNT.matcher(item).replaceFirst("");
 	}
 
 	/** Runs a fake message through detection without logging it. */

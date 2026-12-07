@@ -20,6 +20,8 @@ object GardenTitles {
         Garden.hud("Garden Titles", "garden_titles", 160, 24,
             { S.gardenTitleX }, { S.gardenTitleX = it }, { S.gardenTitleY }, { S.gardenTitleY = it },
             { S.gardenTitleScale }, { S.gardenTitleScale = it },
-            { System.currentTimeMillis() < until }) { lines }
+            { System.currentTimeMillis() < until },
+            // The titles come from these alerts
+            { S.gardenComposterWarn || S.gardenPestTitle || S.gardenVisitorSixthWarn && S.gardenVisitorTimer }) { lines }
     }
 }
